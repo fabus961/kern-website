@@ -66,6 +66,20 @@ footer{height:33px;border-top:1px solid var(--line);background:var(--bar);paddin
 #dialogBody .primary+p{margin-top:16px}
 @media(max-width:1250px){#steps{display:none}nav button{padding-inline:9px}}
 @media(max-width:1000px){nav{overflow-x:auto}#sources button,#views button{font-size:12px;padding-inline:7px}#views button svg,#sources button[data-key] svg{display:none}}
+
+#codeText:focus-visible,.node:focus-visible,#problem:focus-visible,dialog textarea:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+#problem button{display:block;margin-top:16px}
+#list{padding:18px}
+.nodeList{padding:0;margin:12px 0;list-style:none}
+.nodeList li{display:grid;grid-template-columns: minmax(100px,32%) 1fr;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0;font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.nodeList button{font:inherit;white-space:normal;color:var(--mint);justify-content:flex-start;text-align:left}
+.nodeList small{display:block;color:var(--sub);font:13px/1.5 system-ui}
+#views{overflow-x:auto}
+@media(max-width:380px){header{flex-wrap:wrap;height:auto;padding-block:6px}.selectWrap select{max-width:102px}}
+@media(forced-colors:active){#colors{visibility:hidden}#codeText{color:CanvasText;caret-color:CanvasText}}
+header{flex-wrap:wrap;height:auto;min-height:57px;padding-block:6px}
+nav{overflow-x:auto}
+@media(min-width:841px){header{min-height:68px}}
 footer a{color:var(--mint);font:500 13px system-ui;flex:none}footer{min-height:36px}@media(max-width:600px){footer{flex-wrap:wrap;height:auto;padding-block:9px}#state{min-width:0}}
 </style>
 </head>
@@ -98,21 +112,22 @@ footer a{color:var(--mint);font:500 13px system-ui;flex:none}footer{min-height:3
 </header>
 <main>
 <section id="editor">
-  <nav id="sources"><button data-key="program" class="selected"><svg><use href="#code"/></svg>Programm</button><button data-key="input">Eingaben</button><button data-key="context">Laufzeit</button><button data-key="patch">Patch</button><span class="grow"></span><button id="copyBtn" title="Inhalt kopieren" aria-label="Inhalt kopieren"><svg><use href="#copy"/></svg></button></nav>
+  <nav id="sources" aria-label="Quelltext und Eingaben"><button data-key="program" class="selected"><svg><use href="#code"/></svg>Programm</button><button data-key="input">Eingaben</button><button data-key="context">Laufzeit</button><button data-key="patch">Patch</button><span class="grow"></span><button id="copyBtn" title="Inhalt kopieren" aria-label="Inhalt kopieren"><svg><use href="#copy"/></svg></button></nav>
   <div id="codeArea">
-    <div id="gutter"></div>
+    <div id="gutter" aria-hidden="true"></div>
     <pre id="colors" aria-hidden="true"></pre>
     <textarea id="codeText" wrap="off" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Kern-Programm"></textarea>
   </div>
   <div class="editorBottom"><span id="cursor"></span><span class="grow"></span><span id="size"></span><button class="outline" id="resetBtn" hidden>Startwerte</button><button class="outline" id="sampleBtn" hidden>Testwerte laden</button><button class="outline" id="patchBtn" hidden>Patch anwenden</button></div>
 </section>
 <section id="inspector">
-  <nav id="views"><button data-key="graph" class="selected"><svg><use href="#flow"/></svg>Datenfluss</button><button data-key="trace">Protokoll</button><button data-key="tests">Tests <span id="score"></span></button><button id="binary">Bytecode</button><span class="grow"></span><span id="steps"></span></nav>
+  <nav id="views" aria-label="Ergebnisansicht"><button data-key="graph" class="selected"><svg><use href="#flow"/></svg>Datenfluss</button><button data-key="list">Liste</button><button data-key="trace">Protokoll</button><button data-key="tests">Tests <span id="score"></span></button><button id="binary">Bytecode</button><span class="grow"></span><span id="steps"></span></nav>
   <div id="pane">
     <div id="graph"></div>
+    <div id="list" hidden></div>
     <div id="trace" hidden></div>
     <div id="tests" hidden></div>
-    <div id="problem" role="alert" hidden></div>
+    <div id="problem" role="alert" tabindex="-1" hidden></div>
   </div>
   <div id="results">
     <div class="resultTop"><h2>Ausgaben</h2><div class="grow"></div><button id="outCopy" class="icon" title="Ausgaben kopieren" aria-label="Ausgaben kopieren"><svg><use href="#copy"/></svg></button></div>
@@ -122,7 +137,7 @@ footer a{color:var(--mint);font:500 13px system-ui;flex:none}footer{min-height:3
 </section>
 </main>
 <footer><span id="state" role="status"></span><span class="grow"></span><span class="dot"></span> Lokal &amp; offline <i></i> Kern 1.0<i></i><a href="https://kern-graph.fabus961.chatgpt.site/">Kern</a><a href="https://kern-graph.fabus961.chatgpt.site/impressum/">Impressum</a></footer>
-<dialog id="modal"><div class="heading"><h2 id="modalTitle"></h2><span class="grow"></span><button id="dismiss" aria-label="Schließen"><svg><use href="#close"/></svg></button></div><div id="dialogBody"></div></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="heading"><h2 id="modalTitle"></h2><span class="grow"></span><button id="dismiss" aria-label="Schließen"><svg><use href="#close"/></svg></button></div><div id="dialogBody"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 (()=>{
@@ -460,7 +475,12 @@ function parse(text) {
   text=text.slice(bom);
   let obj;
   try { obj=JSON.parse(text); } catch (e) {
-    const offset=e.message.match(/position (\d+)/)?.[1]??(/end of JSON/i.test(e.message)?text.length:undefined);
+    let offset=e.message.match(/position (\d+)/)?.[1]??(/end of JSON/i.test(e.message)?text.length:undefined);
+    const lineColumn=e.message.match(/line (\d+) column (\d+)/i);
+    if(offset===undefined&&lineColumn){
+      const lines=text.match(/[^\r\n]*(?:\r\n?|\n|$)/g);
+      offset=lines.slice(0,Number(lineColumn[1])-1).join('').length+Number(lineColumn[2])-1;
+    }
     throw Object.assign(new Error('Ungültiges JSON'),{name:'KernError',code:'JSON',path:'',
       ...(offset!==undefined?{location:position(source,bom+Number(offset))}:{})});
   }
@@ -1147,7 +1167,10 @@ function paint(){
 function selectTab(key,force=false){
   if(!force) positions[tab]=[editor.scrollTop,editor.scrollLeft,editor.selectionStart];
   tab=key;
-  for(const b of $('sources').querySelectorAll('[data-key]'))b.classList.toggle('selected',b.dataset.key===key);
+  for(const b of $('sources').querySelectorAll('[data-key]')){
+    b.classList.toggle('selected',b.dataset.key===key);
+    b.setAttribute('aria-pressed',String(b.dataset.key===key));
+  }
   editor.value=texts[key];editor.setAttribute('aria-label',({program:'Kern-Programm',input:'Eingaben',context:'Zustand und Mock-Daten',patch:'Patch'})[tab]);
   $('sampleBtn').hidden=tab!=='input';
   $('resetBtn').hidden=tab!=='context';
@@ -1231,9 +1254,6 @@ editor.oninput=()=>{
   if(tab==='program')modified=true;
   if(tab!=='patch'){ dirty=true;state('Änderungen noch nicht ausgeführt','changed');$('tip').textContent='Die Anzeige zeigt den letzten Lauf.' }
 };
-editor.addEventListener('keydown',e=>{
-  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');editor.oninput()}
-});
 editor.onscroll=syncScroll;editor.onkeyup=cursor;editor.onclick=cursor;
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('modal').open){e.preventDefault();execute(true)}
@@ -1264,13 +1284,14 @@ function editInput(k){
       Kern.run(last.p,input,readContext());$('modal').close();setInput(input);
     }catch(e){error.textContent=err(e)}
   },'primary'));
-  field.focus();field.select();
+  field.setAttribute('aria-label',k+' als JSON');field.focus();field.select();
 }
 function locate(k){
   if(dirty){notify('Bitte zuerst die Änderungen ausführen.');return}
-  selectTab('program');const hit=new RegExp('"'+k+'"\\s*:\\s*\\[').exec(editor.value);
+  selectTab('program');
+  const hit=Kern.diagnose(editor.value,{code:'ID',path:'/let/'+k}).location;
   if(hit){
-    const from=hit.index, to=editor.value.indexOf('\n',from);
+    const from=hit.offset, to=editor.value.indexOf('\n',from);
     editor.focus();editor.setSelectionRange(from,to<0?editor.value.length:to);
     const row=editor.value.slice(0,from).split('\n').length;
     editor.scrollTop=Math.max(0,parseFloat(getComputedStyle(editor).lineHeight)*(row-5));cursor();
@@ -1340,14 +1361,35 @@ function drawGraph(){
     g.append(b);
   }
 }
+function nodeList(panel){
+  const {shape,result,input}=last;
+  const values=new Map(result.trace.map(t=>[t.id,t.value]));
+  const sources={...input,...result.sources};
+  const rows=el('ul','nodeList');
+  for(const k of [...Object.keys(sources),...Object.keys(shape.nodes)]){
+    const node=Object.hasOwn(shape.nodes,k)?shape.nodes[k]:null;
+    const external=!node&&!Object.hasOwn(input,k);
+    const value=node?values.get(k):sources[k];
+    const label=node?node.op+(node.fn?' '+node.fn:''):external?'Laufzeit':'Eingabe';
+    const action=button(k,()=>node?locate(k):external?selectTab('context'):editInput(k));
+    const details=el('span','',label+' · '+(value===undefined?'übersprungen':fit(json(value),90)));
+    if(node)details.append(el('small','',node.deps.length?'Abhängig von '+node.deps.join(', '):'Keine Abhängigkeiten'));
+    const row=el('li');row.append(action,details);rows.append(row);
+  }
+  panel.append(el('h2','','Knoten und Abhängigkeiten'),rows);
+}
 function renderView(){
-  for(const b of $('views').querySelectorAll('[data-key]'))b.classList.toggle('selected',b.dataset.key===view);
-  for(const key of ['graph','trace','tests'])$(key).hidden=!last||view!==key;
+  for(const b of $('views').querySelectorAll('[data-key]')){
+    b.classList.toggle('selected',b.dataset.key===view);
+    b.setAttribute('aria-pressed',String(b.dataset.key===view));
+  }
+  for(const key of ['graph','trace','tests','list'])$(key).hidden=!last||view!==key;
   $('problem').hidden=!!last;
   if(!last)return;
   const {result,p,checks}=last;
   if(view==='graph')return drawGraph();
   const panel=$(view);panel.replaceChildren();
+  if(view==='list')return nodeList(panel);
   if(view==='trace'){
     panel.append(el('h2','','Ausgeführte Knoten im Hauptprogramm'));
     for(const [i,t] of result.trace.entries()){
@@ -1402,11 +1444,21 @@ function execute(advance=false){
   }catch(e){
     if(stage==='Programm'||e.path?.includes('/let/'))e=Kern.diagnose(texts.program,e);
     $('problem').textContent=stage+'\n\n'+err(e);
+    if(e.location&&stage==='Programm'){
+      const source=texts.program;
+      const go=button('Zur Fehlerstelle',()=>{
+        if(texts.program!==source)return notify('Bitte erneut ausführen.');
+        selectTab('program');editor.focus();editor.setSelectionRange(e.location.offset,e.location.offset+1);
+        editor.scrollTop=Math.max(0,(e.location.line-4)*parseFloat(getComputedStyle(editor).lineHeight));cursor();
+      });
+      $('problem').append(go);
+    }
     $('tip').textContent='Korrigiere das Programm oder die Eingaben und führe es erneut aus.';
     state('Fehler · '+stage,'error');
   }
   $('focus').disabled=$('outCopy').disabled=!last;
   renderView();
+  if(!last&&advance)$('problem').focus();
 }
 $('sampleBtn').onclick=()=>{
   try{

@@ -97,7 +97,12 @@ export function parse(text) {
   text=text.slice(bom);
   let obj;
   try { obj=JSON.parse(text); } catch (e) {
-    const offset=e.message.match(/position (\d+)/)?.[1]??(/end of JSON/i.test(e.message)?text.length:undefined);
+    let offset=e.message.match(/position (\d+)/)?.[1]??(/end of JSON/i.test(e.message)?text.length:undefined);
+    const lineColumn=e.message.match(/line (\d+) column (\d+)/i);
+    if(offset===undefined&&lineColumn){
+      const lines=text.match(/[^\r\n]*(?:\r\n?|\n|$)/g);
+      offset=lines.slice(0,Number(lineColumn[1])-1).join('').length+Number(lineColumn[2])-1;
+    }
     throw Object.assign(new Error('Ungültiges JSON'),{name:'KernError',code:'JSON',path:'',
       ...(offset!==undefined?{location:position(source,bom+Number(offset))}:{})});
   }
