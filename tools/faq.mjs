@@ -22,9 +22,9 @@ export function faq(en) {
         ],
         [
           'Does Kern make AI-generated code more reliable?',
-          'The tests check specific examples. A change can pass them and still be wrong elsewhere. The <a href="' +
+          'A small <a href="' +
             repo +
-            '/blob/main/ROADMAP.md">research roadmap</a> describes how to measure reliability and context use.',
+            '/blob/main/docs/decisions/pilot-patches.md">pilot study</a> found that one model solved three of four edits with a preselected slice and none with the full graph. Four tasks cannot establish a general advantage.',
         ],
         [
           'Can I use Kern commercially?',
@@ -54,9 +54,9 @@ export function faq(en) {
         ],
         [
           'Wird KI-generierter Code damit zuverlässiger?',
-          'Die Tests prüfen konkrete Beispiele. Eine Änderung kann alle Tests bestehen und in anderen Fällen trotzdem falsch sein. Die <a href="' +
+          'In einem <a href="' +
             repo +
-            '/blob/main/ROADMAP.md">Roadmap</a> beschreibt, wie wir Zuverlässigkeit und Kontextbedarf messen wollen.',
+            '/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',

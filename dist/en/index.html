@@ -170,15 +170,16 @@
 <details><summary>Does Kern need a language model?</summary><p>No. The interpreter, compiler and browser editor run without an AI account. An agent can generate a program or suggest a patch. Kern checks and runs it locally.</p></details>
 <details><summary>How is this different from plain JSON?</summary><p>JSON supplies the syntax. Kern defines the types and executable operations. For example, <code>["gt","$sizeMB",50]</code> compares an input with 50. A reference connects this node to other values in the graph.</p></details>
 <details><summary>Do I need Node.js?</summary><p>You can run the playground and editor in a browser. The command line requires Node.js 20 or later. Follow the <a href="https://github.com/fabus961/kern#readme">repository instructions</a> to run the local demo.</p></details>
-<details><summary>Does Kern make AI-generated code more reliable?</summary><p>The tests check specific examples. A change can pass them and still be wrong elsewhere. The <a href="https://github.com/fabus961/kern/blob/main/ROADMAP.md">research roadmap</a> describes how to measure reliability and context use.</p></details>
+<details><summary>Does Kern make AI-generated code more reliable?</summary><p>A small <a href="https://github.com/fabus961/kern/blob/main/docs/decisions/pilot-patches.md">pilot study</a> found that one model solved three of four edits with a preselected slice and none with the full graph. Four tasks cannot establish a general advantage.</p></details>
 <details><summary>Can I use Kern commercially?</summary><p>The <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT license</a> allows commercial use. Keep the copyright and permission notice with copies or substantial portions of the software.</p></details></div>
  </div></section>
     <section id="roadmap" class="band"><div class="wrap closing">
       <div class="eyebrow">Roadmap</div>
       <h2>Shape the future of Kern.</h2>
-      <p>Can an agent edit a rule with less context and still preserve its behavior? Help us design experiments, test the language or contribute an example.</p>
+      <p>Explore the first 24 model runs. Help us test how well agents preserve other outputs when editing a rule.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span>View roadmap</span></a>
+        <a class="btn" href="https://github.com/fabus961/kern/blob/main/docs/decisions/pilot-patches.md"><span>Pilot results</span></a>
         <a class="btn" href="https://github.com/fabus961/kern/blob/main/CONTRIBUTING.md"><svg><use href="#git"/></svg><span>Contribute on GitHub</span></a>
       </div>
     </div></section>

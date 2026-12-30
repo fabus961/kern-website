@@ -170,15 +170,16 @@
 <details><summary>Brauche ich dafür ein Sprachmodell?</summary><p>Nein. Interpreter, Compiler und Browser-Editor funktionieren ohne KI-Konto. Ein Agent kann ein Programm erzeugen oder einen Patch vorschlagen. Kern prüft die Änderung und führt das Programm lokal aus.</p></details>
 <details><summary>Was unterscheidet Kern von gewöhnlichem JSON?</summary><p>JSON liefert die Schreibweise. Kern legt die Typen und ausführbaren Operationen fest. So vergleicht <code>["gt","$sizeMB",50]</code> eine Eingabe mit 50. Referenzen verbinden die Werte im Graphen.</p></details>
 <details><summary>Muss ich Node.js installieren?</summary><p>Playground und Editor laufen im Browser. Für die Kommandozeile brauchst du Node.js ab Version 20. Die <a href="https://github.com/fabus961/kern#readme">Anleitung im Repository</a> zeigt den lokalen Start.</p></details>
-<details><summary>Wird KI-generierter Code damit zuverlässiger?</summary><p>Die Tests prüfen konkrete Beispiele. Eine Änderung kann alle Tests bestehen und in anderen Fällen trotzdem falsch sein. Die <a href="https://github.com/fabus961/kern/blob/main/ROADMAP.md">Roadmap</a> beschreibt, wie wir Zuverlässigkeit und Kontextbedarf messen wollen.</p></details>
+<details><summary>Wird KI-generierter Code damit zuverlässiger?</summary><p>In einem <a href="https://github.com/fabus961/kern/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil.</p></details>
 <details><summary>Darf ich Kern kommerziell nutzen?</summary><p>Die <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT-Lizenz</a> erlaubt die kommerzielle Nutzung. Bewahre den Urheberrechts- und Lizenzhinweis in Kopien oder wesentlichen Teilen der Software auf.</p></details></div>
  </div></section>
     <section id="roadmap" class="band"><div class="wrap closing">
       <div class="eyebrow">Roadmap</div>
       <h2>Gestalte Kern mit.</h2>
-      <p>Kann ein Agent eine Regel mit weniger Kontext zuverlässig ändern? Hilf uns, das zu messen, die Sprache zu testen oder neue Beispiele zu entwickeln.</p>
+      <p>Sieh dir die ersten 24 Modellläufe an. Hilf uns zu prüfen, wie zuverlässig ein Agent eine Regel ändert und dabei andere Ausgaben erhält.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span>Zur Roadmap</span></a>
+        <a class="btn" href="https://github.com/fabus961/kern/blob/main/docs/decisions/pilot-patches.md"><span>Pilotergebnisse</span></a>
         <a class="btn" href="https://github.com/fabus961/kern/blob/main/CONTRIBUTING.md"><svg><use href="#git"/></svg><span>Auf GitHub mitmachen</span></a>
       </div>
     </div></section>
