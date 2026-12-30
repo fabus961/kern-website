@@ -1530,7 +1530,9 @@ function execute(advance=false){
     state(checks.failed?'Programm ausgeführt · Tests fehlgeschlagen':'✓ Ausgeführt · '+Object.keys(shape.nodes).length+' Knoten',checks.failed?'error':'');
   }catch(e){
     if(stage==='Programm'||e.path?.includes('/let/'))e=Kern.diagnose(texts.program,e);
-    $('problem').textContent=stage+'\n\n'+err(e);
+    const diagnostic=err(e);
+    $('problem').setAttribute('aria-label',stage+' · '+diagnostic);
+    $('problem').textContent=stage+'\n\n'+diagnostic;
     if(e.location&&stage==='Programm'){
       const source=texts.program;
       const go=button('Zur Fehlerstelle',()=>{
@@ -1541,7 +1543,8 @@ function execute(advance=false){
       $('problem').append(go);
     }
     $('tip').textContent='Korrigiere das Programm oder die Eingaben und führe es erneut aus.';
-    state('Fehler · '+stage,'error');
+    const where=e.location?' · Zeile '+e.location.line+' · Spalte '+e.location.column:'';
+    state('Fehler · '+stage+where,'error');
   }
   $('focus').disabled=$('outCopy').disabled=!last;
   renderView();
