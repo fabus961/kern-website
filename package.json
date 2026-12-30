@@ -1,0 +1,14 @@
+{
+  "name": "kern-website",
+  "private": true,
+  "description": "Kern project site with an interactive, local bytecode playground",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "sync:kern": "node tools/sync-kern.mjs",
+    "test": "node --test",
+    "verify": "node --test"
+  }
+}

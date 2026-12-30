@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a0b">
+  <title>Kern — Eine Programmiersprache für KI-Agenten</title>
+  <meta name="description" content="Schreibe ausführbare Graphen, teste einzelne Änderungen und verfolge jeden Schritt. Probiere die Open-Source-Sprache Kern direkt im Browser aus.">
+  <meta property="og:title" content="Kern — Eine Programmiersprache für KI-Agenten">
+  <meta property="og:description" content="Vom typisierten Graphen zum ausführbaren Bytecode. Mit eingebauten Tests und einem interaktiven Playground.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 40"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.71 1.27 3.38.98.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.79.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.54-.84l11.34 7.2a1 1 0 0 1 0 1.68l-11.34 7.2A1 1 0 0 1 6 19.2Z" fill="currentColor"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3.5-2-6.5-2-10-1v14c3.5-1 6.5-1 10 1 3.5-2 6.5-2 10-1V5c-3.5-1-6.5-1-10 1v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5.2A2.2 2.2 0 0 0 13.3 3H5.2A2.2 2.2 0 0 0 3 5.2v8.1a2.2 2.2 0 0 0 2.2 2.2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.6 5-5.6 14 0 19 5.6-5 5.6-14 0-19Z"/></symbol>
+    <symbol id="console" viewBox="0 0 24 24"><path d="m3 6 6 6-6 6m9 0h9"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+    <symbol id="nodes" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 12c5 0 2-7 7-7m-7 7c5 0 2 7 7 7"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-16a3.5 3.5 0 0 1 0 7m1 2.5a7 7 0 0 1 5 6.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview" aria-label="Kern"><svg><use href="#mark"/></svg>Kern</a>
+      <nav id="navigation" aria-label="Navigation">
+        <a href="#overview" aria-current="location" data-en="Overview">Überblick</a>
+        <a href="#playground">Playground</a>
+        <a href="#docs" data-en="Documentation">Dokumentation</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <div class="tools">
+        <button id="language" aria-label="Switch to English" title="English"><svg><use href="#globe"/></svg><span>DE</span></button>
+        <a class="btn small github" href="https://github.com/fabus961/kern" aria-label="GitHub"><svg><use href="#git"/></svg><span>GitHub</span></a>
+        <button id="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menü" data-label="Menu"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="overview">
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="versionline"><a href="https://github.com/fabus961/kern/blob/main/CHANGELOG.md" id="version">v1.0.0</a><span>Open Source</span></div>
+          <h1><span data-en="Code that AI">Code, den KI</span><br><em data-en="understands.">versteht.</em></h1>
+          <p data-en="Kern is a programming language for AI agents. Typed graphs and built-in tests make every change easy to verify.">Kern ist eine Programmiersprache für KI-Agenten. Typisierte Graphen und integrierte Tests machen jede Änderung überprüfbar.</p>
+          <div class="actions">
+            <a class="btn primary" href="#playground"><svg><use href="#play"/></svg><span data-en="Try Kern">Jetzt ausprobieren</span></a>
+            <a class="btn" href="#docs"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></a>
+          </div>
+          <button class="clone" data-copy="clone" aria-label="Git-Befehl kopieren" data-label="Copy Git command"><span>$</span><code><span>git clone </span>https://github.com/fabus961/kern.git</code><svg><use href="#copy"/></svg></button>
+        </div>
+        <div class="art" aria-hidden="true">
+          <img src="assets/core.webp" width="1402" height="1122" fetchpriority="high" alt="">
+          <div class="tag graph">Graph</div><div class="tag byte">Bytecode</div><div class="tag vm">VM</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="band">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="eyebrow"><svg><use href="#console"/></svg>Playground</div>
+          <h2 data-en="Kern in action">Kern in Aktion</h2></div>
+          <div class="segments" id="samples" role="group" aria-label="Beispiel" data-label="Example">
+            <button data-example="upload" aria-pressed="true" data-en="Upload planner">Upload-Planer</button>
+            <button data-example="batch" aria-pressed="false" data-en="File batch">Dateistapel</button>
+            <button data-example="monitor" aria-pressed="false">API-Monitor</button>
+          </div>
+        </div>
+        <noscript>Für die interaktiven Beispiele brauchst du JavaScript. Das Handbuch und der Quellcode sind unten verlinkt.</noscript>
+        <div class="studio">
+          <div class="source">
+            <div class="pane-head">
+              <div role="group" aria-label="Ansicht" data-label="View" class="views">
+                <button data-view="code" aria-pressed="true">upload.kern.json</button>
+                <button data-view="trace" aria-pressed="false">Trace</button>
+                <button data-view="bytes" aria-pressed="false">Bytecode</button>
+              </div>
+              <button data-copy="source" aria-label="Inhalt kopieren" data-label="Copy contents"><svg><use href="#copy"/></svg></button>
+            </div>
+            <pre id="source" tabindex="0" aria-label="Programm" data-label="Program"></pre>
+          </div>
+          <div class="controls">
+            <div class="input-header"><label for="field" id="field-label"></label><button id="reset" data-en="Reset">Zurücksetzen</button></div>
+            <p id="hint"></p>
+            <div class="input-line"><input id="field" type="text" autocomplete="off" spellcheck="false" aria-describedby="hint"><span id="unit"></span></div>
+            <input id="slider" type="range" min="0" max="500" step="1" aria-labelledby="field-label">
+            <div class="cases" id="presets"></div>
+            <div class="input-header"><span data-en="Result">Ergebnis</span><span id="steps"></span></div>
+            <pre id="output" aria-live="polite"></pre>
+          </div>
+          <div class="studio-footer">
+            <span id="tests"></span><span id="bytes"></span>
+            <a href="editor.html"><svg><use href="#console"/></svg><span data-en="Open full editor (DE)">Vollständigen Editor öffnen</span></a>
+          </div>
+        </div>
+        <p class="studio-note" data-en="All examples run locally in your browser. The API monitor uses sample data.">Alle Beispiele laufen lokal in deinem Browser. Der API-Monitor verwendet Beispieldaten.</p>
+      </div>
+    </section>
+
+    <section id="patch" class="band"><div class="wrap split">
+      <div>
+        <div class="eyebrow"><svg><use href="#nodes"/></svg>Graph Patches</div>
+        <h2 data-en="One node changes the decision.">Ein Knoten ändert die Entscheidung.</h2>
+        <p data-en="The upload planner splits files larger than 50 MB. What if an agent changes the comparison to “50 MB or more”? Try both patches against the original tests.">Der Upload-Planer teilt Dateien über 50 MB auf. Was passiert, wenn ein Agent daraus „ab 50 MB“ macht? Prüfe beide Änderungen mit den Originaltests.</p>
+      </div>
+      <div class="patch-demo">
+        <div class="patch-title"><svg><use href="#nodes"/></svg>upload.kern.json <span>/let/chunked</span></div>
+        <div class="diff"><code id="old"></code><code id="new"></code></div>
+        <div class="patch-actions"><button class="btn small" data-patch="ge" aria-pressed="true" data-en="50 MB or more">Ab 50 MB</button><button class="btn small" data-patch="lt" aria-pressed="false" data-en="Over 50 MB">Über 50 MB</button></div>
+        <p id="verdict" aria-live="polite"></p>
+      </div>
+    </div></section>
+
+    <section id="docs" class="band"><div class="wrap split">
+      <div><div class="eyebrow"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></div>
+        <h2 data-en="Start with Kern">Einstieg in Kern</h2>
+        <p data-en="Take the full editor offline as a single HTML file. The guides and editor are currently in German.">Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
+        <a href="editor.html" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span data-en="Download offline editor">Offline-Editor herunterladen</span></a>
+      </div>
+      <div class="resource-list">
+        <a href="https://github.com/fabus961/kern/blob/main/docs/users/README.md"><svg><use href="#book"/></svg><div><h3 data-en="User guide">Benutzerhandbuch</h3><span data-en="First program, editor and command line">Erstes Programm, Editor und Kommandozeile</span></div></a>
+        <a href="https://github.com/fabus961/kern/blob/main/docs/ai/README.md"><svg><use href="#nodes"/></svg><div><h3 data-en="AI documentation">KI-Dokumentation</h3><span data-en="Model context, prompts and safe edits">Modellkontext, Prompts und Änderungen prüfen</span></div></a>
+        <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md"><svg><use href="#chip"/></svg><div><h3 data-en="Bytecode and runtime">Bytecode und Laufzeit</h3><span data-en="Binary format and virtual machine">Binärformat und virtuelle Maschine</span></div></a>
+        <a href="https://github.com/fabus961/kern/blob/main/docs/roles/README.md"><svg><use href="#people"/></svg><div><h3 data-en="Project roles">Projektrollen</h3><span data-en="From language design to quality assurance">Vom Sprachdesign bis zur Qualitätssicherung</span></div></a>
+      </div>
+    </div></section>
+
+    <section id="roadmap" class="band"><div class="wrap closing">
+      <div class="eyebrow">Roadmap</div>
+      <h2 data-en="Shape the future of Kern.">Gestalte Kern mit.</h2>
+      <p data-en="Can an agent edit a rule with less context and still preserve its behavior? Help us design experiments, test the language or contribute an example.">Kann ein Agent eine Regel mit weniger Kontext zuverlässig ändern? Hilf uns, das zu messen, die Sprache zu testen oder neue Beispiele zu entwickeln.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span data-en="View roadmap">Zur Roadmap</span></a>
+        <a class="btn" href="https://github.com/fabus961/kern/blob/main/CONTRIBUTING.md"><svg><use href="#git"/></svg><span data-en="Contribute on GitHub">Auf GitHub mitmachen</span></a>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="#overview"><svg><use href="#mark"/></svg>Kern</a>
+    <a href="https://github.com/fabus961/kern/blob/main/LICENSE" data-en="MIT License">MIT-Lizenz</a>
+    <a href="https://github.com/fabus961/kern/blob/main/SECURITY.md" data-en="Security">Sicherheit</a>
+    <a href="https://github.com/fabus961/kern-website" data-en="Website source">Website-Code</a>
+    <a href="https://github.com/fabus961/kern" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+  </div></footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>

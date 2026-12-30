@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+dist/kern/* linguist-vendored=true
+dist/editor.html linguist-generated=true
