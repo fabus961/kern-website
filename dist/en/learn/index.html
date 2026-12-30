@@ -86,7 +86,7 @@
 <p>Try 50 MB. This time <code>if</code> selects 1. Kern skips <code>ratio</code> and <code>pieces</code>, so the same four-node program runs in two steps. <a href="/en/operations/#gt">Try the comparison on its own</a> and change the limit.</p>
 
 <h2>Catch a change at the boundary</h2>
-<p>Paste this change into <strong>Patch</strong> and select <strong>Patch anwenden</strong>. The patch asks Kern to replace “greater than” with “greater than or equal to”.</p>
+<p>Paste this change into <strong>Patch</strong> and select <strong>Patch prüfen</strong>. The patch asks Kern to replace “greater than” with “greater than or equal to”.</p>
 <pre tabindex="0"><code class="language-json">[{
   "id": "chunked",
   "was": ["gt", "$sizeMB", 50],
@@ -94,6 +94,8 @@
 }]</code></pre>
 <p>Kern checks the old instruction against <code>was</code>, then runs the tests on the proposed version. Exactly 50 MB would now yield five parts. The first test expects one, so Kern rejects the patch. The other two cases alone would have missed the change.</p>
 <p>The <code>num</code> type also permits zero and negative values. Enter <code>0</code> and <code>-1</code> in the file size field in the <a href="../#playground">interactive playground</a>. The <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">full upload planner</a> explicitly rejects them. The <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">language reference (German)</a> covers functions, operators and runtime limits.</p>
+<h2>Reuse the rule in a local module</h2>
+<p>In the project directory, run <code>node cli.mjs link examples/batch.bundle.json</code>. Kern checks the version, the content checksum and four tests before it prints a standalone program. See the <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#lokale-module-einbinden">module guide</a>.</p>
 <a class="btn" href="/en/">Back to Kern</a>
 </main>
 <footer><div class="wrap">

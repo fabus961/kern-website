@@ -86,7 +86,7 @@
 <p>Probiere jetzt 50 MB. Diesmal wählt <code>if</code> den Wert 1. Kern überspringt <code>ratio</code> und <code>pieces</code>. Für dasselbe Programm mit vier Knoten genügen zwei Schritte. <a href="/operationen/#gt">Teste den Vergleich einzeln</a> und ändere die Grenze.</p>
 
 <h2>Wie erkennt ein Test eine geänderte Grenze?</h2>
-<p>Füge diese Änderung unter <strong>Patch</strong> ein und klicke auf <strong>Patch anwenden</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>
+<p>Füge diese Änderung unter <strong>Patch</strong> ein und klicke auf <strong>Patch prüfen</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>
 <pre tabindex="0"><code class="language-json">[{
   "id": "chunked",
   "was": ["gt", "$sizeMB", 50],
@@ -94,6 +94,8 @@
 }]</code></pre>
 <p>Kern vergleicht die bisherige Anweisung mit <code>was</code> und führt die Tests mit der vorgeschlagenen Fassung aus. Genau 50 MB würden jetzt fünf Teile ergeben. Der erste Test erwartet einen Teil, deshalb weist Kern den Patch ab. Mit den beiden anderen Fällen allein wäre die Änderung unentdeckt geblieben.</p>
 <p>Der Typ <code>num</code> erlaubt auch null und negative Werte. Gib im <a href="../#playground">interaktiven Playground</a> die Werte <code>0</code> und <code>-1</code> ins Feld für die Dateigröße ein. Der <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">vollständige Upload-Planer</a> lehnt diese Größen ausdrücklich ab. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">Sprachreferenz</a> erklärt Funktionen, Operationen und Laufzeitgrenzen.</p>
+<h2>Eine Regel als lokales Modul wiederverwenden</h2>
+<p>Führe im Projektordner <code>node cli.mjs link examples/batch.bundle.json</code> aus. Kern prüft die Version, die Prüfsumme des Inhalts und vier Tests. Danach erhältst du ein eigenständiges Programm. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#lokale-module-einbinden">Modulanleitung</a> erklärt den Aufbau.</p>
 <a class="btn" href="/">Zurück zu Kern</a>
 </main>
 <footer><div class="wrap">
