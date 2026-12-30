@@ -660,7 +660,7 @@ export function slice(p,output) {
   return structuredClone(result);
 }
 
-export function patch(p,changes) {
+function candidate(p,changes) {
   analyze(p);
   must(Array.isArray(changes)&&changes.length>0&&changes.length<=LIMIT.nodes,'PATCH','','Nichtleere Liste von Änderungen erwartet');
   const copy=structuredClone(p), touched=new Set();
@@ -680,7 +680,41 @@ export function patch(p,changes) {
     must(own(scope.let,c.id)&&same(scope.let[c.id],c.was),'STALE',path+'/was','Erwarteter Ausgangszustand fehlt');
     scope.let[c.id]=structuredClone(c.set);
   }
-  const report=test(copy);
+  return {copy,report:test(copy)};
+}
+
+// Analyze both graphs. Function and node tables are in dependency order.
+export function previewPatch(p,changes) {
+  const {copy,report}=candidate(p,changes);
+  const outputs=new Set(),next=new Set(),functions=new Set();
+  const touched=new Set(changes.map(c=>(c.fn??'')+'/'+c.id));
+  for (const program of [p,copy]) {
+    const shape=analyze(program),changedReturns=new Set();
+    function scan(scope,info) {
+      const changed=new Set();
+      for(const [k,{deps,fn}] of pairs(info.nodes)){
+        if(touched.has(scope+'/'+k)||changedReturns.has(fn)||deps.some(d=>changed.has(d))){
+          changed.add(k);
+          if(scope)functions.add(scope);
+          if(fn)functions.add(fn);
+        }
+      }
+      return value=>changed.has(ref(value));
+    }
+    for(const [name,info] of pairs(shape.functions)){
+      if(scan(name,info)(program.fn[name].return))changedReturns.add(name);
+    }
+    const affected=scan('',shape);
+    for(const [name,value] of pairs(program.out))if(affected(value))outputs.add(name);
+    for(const [name,field] of pairs(shape.state))if(affected(field.next))next.add(name);
+  }
+  const {passed,failed}=report;
+  return {outputs:[...outputs].sort(),functions:[...functions].sort(),next:[...next].sort(),
+    tests:{passed,failed},warning:passed+failed===0?'NO_TESTS':null};
+}
+
+export function patch(p,changes) {
+  const {copy,report}=candidate(p,changes);
   if (report.failed) {
     const first=report.results.find(t=>!t.ok);
     fail('TEST','/tests/'+first.index,report.failed+' Test(s) fehlgeschlagen');
