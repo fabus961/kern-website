@@ -54,6 +54,8 @@ Prüfe ergänzend mit einem Screenreader. Das Zahlenfeld braucht den sichtbaren 
 
 Bei 51 MB **Im Editor weiterarbeiten** wählen. Prüfe, dass sechs Blöcke erscheinen. Ändere die Eingaben, drücke Escape und kontrolliere den Fokus auf dem auslösenden Link. Beim erneuten Öffnen muss die Änderung erhalten sein. In einer offenen Patchvorschau schließt das erste Escape nur die Vorschau. Die englische Bedienung beginnt mit **Continue in editor**.
 
+Öffne den Editor und ersetze das Programm durch eine einzelne öffnende geschweifte Klammer. Nach **Ausführen** soll die Sprachausgabe die Fehlerposition einmal nennen. Die Statuszeile behält den Text sichtbar. Mit Tab und Enter gelangst du an die Fehlerstelle. Stelle danach das gültige Programm wieder her und prüfe, ob die Statuszeile erfolgreiche Läufe ankündigt.
+
 ## Vergrößerung und Bewegung
 
 1. Starte bei 1280 px Fensterbreite und 100 % Browserzoom. Wiederhole den Ablauf mit 200 % und 400 %. Prüfe zusätzlich eine Ansichtsbreite von 320 CSS-Pixeln. Kontrolliere den tatsächlich verfügbaren Platz im Browser.
