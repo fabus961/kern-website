@@ -46,7 +46,9 @@ export function guide(en) {
 <p>Kern checks the old instruction against <code>was</code>, then runs the tests on the proposed version. Exactly 50 MB would now yield five parts. The first test expects one, so Kern rejects the patch. The other two cases alone would have missed the change.</p>
 <p>The <code>num</code> type also permits zero and negative values. Enter <code>0</code> and <code>-1</code> in the file size field in the <a href="../#playground">interactive playground</a>. The <a href="${repo}/examples/upload.kern.json">full upload planner</a> explicitly rejects them. The <a href="${repo}/docs/users/language.md">language reference (German)</a> covers functions, operators and runtime limits.</p>
 <h2>Reuse the rule in a local module</h2>
-<p>In the project directory, run <code>node cli.mjs link examples/batch.bundle.json</code>. Kern checks the version, the content checksum and four tests before it prints a standalone program. See the <a href="${repo}/docs/users/cli.md#lokale-module-einbinden">module guide</a>.</p>`
+<p>In the project directory, run <code>node cli.mjs link examples/batch.bundle.json</code>. Kern checks the version, the content checksum and four tests before it prints a standalone program. See the <a href="${repo}/docs/users/cli.md#lokale-module-einbinden">module guide</a>.</p>
+<h2>Run compiled rules in Python</h2>
+<p>Compile the batch example once, then call <code>load</code> in Python 3.10 or later. Each run has its own registers. The <a href="${repo}/BYTECODE.md#bytecode-in-python-ausführen">Python example</a> checks a list of file sizes and an empty list.</p>`
 
   return `
 <h2>Was ist Kern?</h2>
@@ -69,5 +71,7 @@ export function guide(en) {
 <p>Kern vergleicht die bisherige Anweisung mit <code>was</code> und führt die Tests mit der vorgeschlagenen Fassung aus. Genau 50 MB würden jetzt fünf Teile ergeben. Der erste Test erwartet einen Teil, deshalb weist Kern den Patch ab. Mit den beiden anderen Fällen allein wäre die Änderung unentdeckt geblieben.</p>
 <p>Der Typ <code>num</code> erlaubt auch null und negative Werte. Gib im <a href="../#playground">interaktiven Playground</a> die Werte <code>0</code> und <code>-1</code> ins Feld für die Dateigröße ein. Der <a href="${repo}/examples/upload.kern.json">vollständige Upload-Planer</a> lehnt diese Größen ausdrücklich ab. Die <a href="${repo}/docs/users/language.md">Sprachreferenz</a> erklärt Funktionen, Operationen und Laufzeitgrenzen.</p>
 <h2>Eine Regel als lokales Modul wiederverwenden</h2>
-<p>Führe im Projektordner <code>node cli.mjs link examples/batch.bundle.json</code> aus. Kern prüft die Version, die Prüfsumme des Inhalts und vier Tests. Danach erhältst du ein eigenständiges Programm. Die <a href="${repo}/docs/users/cli.md#lokale-module-einbinden">Modulanleitung</a> erklärt den Aufbau.</p>`
+<p>Führe im Projektordner <code>node cli.mjs link examples/batch.bundle.json</code> aus. Kern prüft die Version, die Prüfsumme des Inhalts und vier Tests. Danach erhältst du ein eigenständiges Programm. Die <a href="${repo}/docs/users/cli.md#lokale-module-einbinden">Modulanleitung</a> erklärt den Aufbau.</p>
+<h2>Kompilierte Regeln in Python ausführen</h2>
+<p>Kompiliere den Dateistapel einmal und lade ihn in Python ab Version 3.10 mit <code>load</code>. Jeder Lauf erhält eigene Register. Das <a href="${repo}/BYTECODE.md#bytecode-in-python-ausführen">Python-Beispiel</a> prüft eine Liste mit Dateigrößen und eine leere Liste.</p>`
 }

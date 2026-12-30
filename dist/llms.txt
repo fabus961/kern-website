@@ -18,10 +18,10 @@
 
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/3cbd2ba34404c756005c59b4a041c53a611995e3)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/4032ab68a1010e382d45cfa1cec584f08786b90e)
 - [Program generation rules](https://kern-graph.fabus961.chatgpt.site/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/3cbd2ba34404c756005c59b4a041c53a611995e3/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/3cbd2ba34404c756005c59b4a041c53a611995e3/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/3cbd2ba34404c756005c59b4a041c53a611995e3/docs/ai/context.json)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/3cbd2ba34404c756005c59b4a041c53a611995e3/BYTECODE.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/4032ab68a1010e382d45cfa1cec584f08786b90e/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/4032ab68a1010e382d45cfa1cec584f08786b90e/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/4032ab68a1010e382d45cfa1cec584f08786b90e/docs/ai/context.json)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/4032ab68a1010e382d45cfa1cec584f08786b90e/BYTECODE.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)

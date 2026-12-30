@@ -96,6 +96,8 @@
 <p>The <code>num</code> type also permits zero and negative values. Enter <code>0</code> and <code>-1</code> in the file size field in the <a href="../#playground">interactive playground</a>. The <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">full upload planner</a> explicitly rejects them. The <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">language reference (German)</a> covers functions, operators and runtime limits.</p>
 <h2>Reuse the rule in a local module</h2>
 <p>In the project directory, run <code>node cli.mjs link examples/batch.bundle.json</code>. Kern checks the version, the content checksum and four tests before it prints a standalone program. See the <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#lokale-module-einbinden">module guide</a>.</p>
+<h2>Run compiled rules in Python</h2>
+<p>Compile the batch example once, then call <code>load</code> in Python 3.10 or later. Each run has its own registers. The <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md#bytecode-in-python-ausführen">Python example</a> checks a list of file sizes and an empty list.</p>
 <a class="btn" href="/en/">Back to Kern</a>
 </main>
 <footer><div class="wrap">
