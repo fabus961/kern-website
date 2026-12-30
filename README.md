@@ -56,6 +56,8 @@ Die [Referenz](tools/operations.mjs) verwendet die Signaturen der eingebetteten 
 
 Nach Änderungen an Vorlagen zuerst `npm run build` ausführen. `npm run verify` vergleicht die generierten Dateien und testet den Stand. Mit `python3 tools/kit.py --check` prüfst du die Downloads im ZIP. Die [Tests](test/site.test.mjs) prüfen die Beispiele als Quellprogramm und Bytecode, den Offline-Editor sowie lokale Links und Ressourcen.
 
+Die [Browserprüfung](.github/workflows/verify.yml) lädt den in der Website genannten Kern-Commit und vergleicht die Offline-Datei byteweise. Danach startet sie einen lokalen Webserver und testet die Einbettung in Chromium und Firefox. Bei laufendem Webserver auf Port 8080 kannst du den Test mit `node ../kern/tools/browser/site.mjs` wiederholen. Die [Anleitung](https://github.com/fabus961/kern/blob/main/docs/users/editor.md#bedienprüfung) nennt die Browserpakete.
+
 ## Website und Auffindbarkeit
 
 Die deutsche und englische Startseite entstehen aus [der gemeinsamen Vorlage](src/home.html). Die [Anleitung](tools/guide.mjs) und die [FAQ](tools/faq.mjs) liefern auch ohne JavaScript vollständiges HTML. Nach Änderungen erzeugt `npm run build` die Seiten, Sitemap, robots.txt und eine optionale Linkliste für Modellwerkzeuge in llms.txt. `npm run verify` erkennt veraltete Ausgaben und führt die Beispiele aus.

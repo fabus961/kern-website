@@ -27,6 +27,8 @@ npm run verify
 
 Der Build erzeugt die deutsche und englische Markenseite, alle Logo-SVGs, das Favicon und die beiden Token-Dateien. Die Prüfung vergleicht die erzeugten Ausgaben mit dem eingecheckten Stand. Änderungen der öffentlichen URL oder der eingebetteten Kern-Version erfordern zusätzlich [die Synchronisierung des Editors](../../README.md).
 
+Bei Änderungen am Editor beide CI-Läufe prüfen. Kern testet die Offline-Datei, die Website prüft den eingebetteten Editor mit demselben Commit. Kontrolliere nach dem Hochladen die [veröffentlichte Seite](https://kern-graph.fabus961.chatgpt.site/) in beiden Sprachen. Im Lernbeispiel müssen drei Tests bestehen. Die vorgeschlagene Änderung an der 50-MB-Grenze muss bei der Vorschau scheitern.
+
 ## Bild-, PDF- und ZIP-Exporte
 
 Für neue Grafiken verwenden die optionalen Werkzeuge `sharp` und `@napi-rs/canvas`. Das PDF entsteht mit Python, ReportLab, FontTools und Brotli. Nutze eine lokale Umgebung außerhalb der öffentlichen Dateien. Die normalen Website-Besucher laden keine dieser Bibliotheken.
