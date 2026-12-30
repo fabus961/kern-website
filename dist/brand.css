@@ -1,0 +1,358 @@
+/* Shared controls, fonts and navigation are defined in site.css. */
+body.brandbook {
+  background: var(--bg);
+}
+.brandbook main {
+  width: min(85%, 1192px);
+  padding-top: 0;
+}
+.book-intro {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: 4%;
+  align-items: center;
+  padding: clamp(54px, 6vw, 88px) 0;
+}
+.book-intro h1 {
+  font-size: clamp(52px, 5.25vw, 80px);
+  margin-top: 20px;
+  letter-spacing: -0.062em;
+}
+.book-intro p {
+  max-width: 45ch;
+}
+.blueprint {
+  width: 100%;
+  height: auto;
+  display: block;
+  mask-image: radial-gradient(ellipse 66% 80%, #000 46%, transparent 100%);
+}
+.book-actions,
+.book-links,
+.file-list,
+.logo-sample figcaption,
+.copy-color {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brandbook .book-actions {
+  margin-top: 30px;
+}
+.brandbook main .book-actions .btn {
+  margin: 0;
+}
+.book-links {
+  border-block: 1px solid var(--line);
+  padding: 17px 0;
+  gap: 12px clamp(22px, 4vw, 60px);
+}
+.brandbook main .book-links a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  padding: 4px 0;
+}
+.brandbook main .book-links a:is(:hover, :focus-visible) {
+  color: var(--mint);
+}
+.book-section {
+  padding: clamp(48px, 5vw, 76px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.brandbook .book-section h2 {
+  margin-top: 0;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  letter-spacing: -0.045em;
+}
+.brandbook .book-section > p {
+  max-width: 72ch;
+  margin-top: 16px;
+}
+.book-pair,
+.logo-notes,
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 36px;
+}
+.logo-sample {
+  margin: 0;
+}
+.logo-canvas {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.1;
+  min-height: 144px;
+  border-radius: 16px;
+  border: 1px solid #354442;
+}
+.logo-canvas.dark {
+  background: var(--bg);
+}
+.logo-canvas.light {
+  background: var(--ink);
+}
+.logo-canvas img {
+  width: 52%;
+  height: auto;
+}
+.logo-sample figcaption {
+  padding: 14px 0 0;
+  gap: 15px;
+  font-weight: 650;
+}
+.logo-sample figcaption span {
+  margin-right: auto;
+}
+.brandbook main .logo-sample a {
+  font: 500 14px var(--mono);
+  text-decoration: none;
+  padding: 6px 0;
+}
+.logo-notes {
+  gap: 7%;
+}
+.brandbook .logo-notes p,
+.brandbook .type-pair p {
+  font-size: 1rem;
+  margin-top: 9px;
+  color: var(--muted);
+  max-width: 54ch;
+}
+.file-list {
+  gap: 14px 25px;
+  margin-top: 20px;
+  font-weight: 650;
+}
+.brandbook ul.colors {
+  margin-top: 32px;
+  list-style: none;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+.swatch {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px 4px;
+  line-height: 1.38;
+}
+.swatch strong {
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+.swatch-color {
+  aspect-ratio: 2.35;
+  grid-column: 1/-1;
+  border-radius: 12px;
+  border: 1px solid #ffffff26;
+}
+.swatch div span {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.copy-color {
+  gap: 9px;
+  height: 44px;
+  color: var(--ink);
+  padding: 4px;
+}
+.copy-color[hidden] {
+  display: none;
+}
+.brandbook .swatch code {
+  font: 500 0.92rem var(--mono);
+  color: inherit;
+}
+.copy-color svg {
+  width: 17px;
+  height: 17px;
+}
+.colors + .file-list {
+  margin-top: 32px;
+}
+.type-pair {
+  gap: 7%;
+}
+.type-spec {
+  font-size: clamp(2.4rem, 5.35vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--rim);
+  margin-bottom: 20px;
+}
+.type-spec.mono {
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--mint);
+  letter-spacing: -0.045em;
+}
+.brandbook .book-section > .book-caption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 32px;
+}
+.book-section blockquote {
+  margin: 38px 0 32px;
+  padding: 4px 0 5px 26px;
+  border-left: 3px solid var(--mint);
+  font-size: clamp(1.38rem, 2.4vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  max-width: 45ch;
+}
+.brandbook #voice h3 + p {
+  margin-top: 8px;
+}
+.media-preview {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+  margin: 28px 0 12px;
+  border: 1px solid var(--line);
+}
+.chapters-heading {
+  margin-top: 46px;
+}
+.chapters {
+  margin-top: 18px;
+  gap: 0 40px;
+}
+.brandbook main .chapters a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  font-size: 1.04rem;
+  padding: 16px 0;
+}
+.chapters a:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mint);
+}
+@media (max-width: 1160px) {
+  .brandbook main {
+    width: 90%;
+  }
+  .brandbook main .book-actions .btn {
+    font-size: 15px;
+    padding-inline: 16px;
+    min-height: 50px;
+  }
+}
+@media (max-width: 960px) {
+  .book-intro {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 0;
+  }
+  .brandbook ul.colors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brandbook .book-actions {
+    gap: 9px;
+  }
+  .brandbook main .book-actions .btn {
+    font-size: 14px;
+    gap: 7px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 810px) {
+  .brandbook main {
+    width: 89%;
+  }
+  .book-intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 54px 0 20px;
+  }
+  .book-intro h1 {
+    font-size: clamp(40px, 10vw, 62px);
+  }
+  .book-intro p {
+    max-width: 55ch;
+  }
+  .blueprint {
+    max-width: 442px;
+    justify-self: center;
+  }
+  .book-links {
+    gap: 10px 24px;
+  }
+  .book-links a {
+    font-size: 15px;
+  }
+  .book-pair {
+    gap: 20px;
+  }
+  .logo-canvas {
+    aspect-ratio: 1.85;
+  }
+  .logo-canvas img {
+    width: 62%;
+  }
+  .logo-notes,
+  .type-pair {
+    gap: 28px;
+  }
+}
+@media (max-width: 620px) {
+  .book-pair,
+  .logo-notes,
+  .chapters {
+    grid-template-columns: 1fr;
+  }
+  .brandbook ul.colors {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .swatch-color {
+    aspect-ratio: 3.8;
+  }
+  .brandbook .book-actions {
+    margin-top: 22px;
+  }
+  .brandbook main .book-actions .btn {
+    padding-inline: 13px;
+    font-size: 14px;
+    min-height: 46px;
+  }
+  .book-actions .btn svg {
+    width: 16px;
+  }
+  .book-section blockquote {
+    margin: 28px 0;
+    padding-left: 17px;
+  }
+  .book-links {
+    gap: 4px 20px;
+  }
+  .file-list {
+    gap: 12px 20px;
+  }
+  .media-preview {
+    border-radius: 8px;
+  }
+  .type-spec {
+    font-size: clamp(2.65rem, 11vw, 3.5rem);
+  }
+  .type-pair {
+    gap: 36px;
+  }
+}
+@media (max-width: 410px) {
+  .brandbook main .book-actions .btn {
+    width: 100%;
+  }
+}

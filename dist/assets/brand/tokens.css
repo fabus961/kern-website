@@ -1,0 +1,27 @@
+:root {
+  --kern-color-mint: #86F5C5;
+  --kern-color-ink: #060909;
+  --kern-color-chalk: #F6FAF9;
+  --kern-color-pine: #0A674E;
+  --kern-color-slate: #A9B3B4;
+  --kern-color-surface: #0B0F10;
+  --kern-color-control: #647777;
+  --kern-color-line: #22292A;
+  --kern-color-dim: #8D999A;
+  --kern-color-rim: #32403F;
+  --kern-font-sans: "Manrope";
+  --kern-font-mono: "JetBrains Mono";
+  --kern-weight-body: 500;
+  --kern-weight-heading: 700;
+  --kern-weight-wordmark: 800;
+  --kern-radius-button: 10px;
+  --kern-radius-panel: 17px;
+  --kern-space-unit: 4px;
+  --kern-space-small: 8px;
+  --kern-space-regular: 16px;
+  --kern-space-large: 24px;
+  --kern-space-section: 48px;
+  --kern-logo-clear-space-ratio: 0.25;
+  --kern-logo-min-mark: 20px;
+  --kern-logo-min-lockup: 96px;
+}

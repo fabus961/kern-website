@@ -26,3 +26,5 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: npm run verify
+      - name: Check brand kit contents against the source files
+        run: python3 tools/kit.py --check

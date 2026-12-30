@@ -56,8 +56,8 @@ async function render() {
   ctx.drawImage(layer, 442, -21, 820, 820 * image.height / image.width);
   ctx.globalCompositeOperation = 'source-over';
 
-  const mark = readFileSync(asset('mark.svg'), 'utf8').replace('fill="#070b0b"', 'fill="none"');
-  ctx.drawImage(await svg(mark, 170), 53, 142, 170, 170);
+  const lockup = readFileSync(asset('brand/kern-dark.svg'), 'utf8');
+  ctx.drawImage(await svg(lockup, 460), 73, 151, 460, 460 * 40 / 124);
   if (!GlobalFonts.register(readFileSync(asset('fonts/manrope.woff2')), 'ShareManrope')) {
     throw Error('Manrope konnte nicht geladen werden.');
   }
@@ -71,7 +71,6 @@ async function render() {
     ctx.fillText(text, x, y);
     return end;
   }
-  line('Kern', 212, 283, 154, 800, -7, '#f6faf9');
   line('A programming', 79, 386, 46, 580, -1.65, '#dce4e2');
   const end = line('language for ', 79, 446, 46, 580, -1.65, '#dce4e2');
   line('AI agents', end, 446, 46, 740, -1.65, '#86f5c5');

@@ -27,6 +27,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-graph.fabus961.chatgpt.site/#site","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-graph.fabus961.chatgpt.site/#language","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","sameAs":"https://github.com/fabus961/kern","description":"Kern represents programs as typed dataflow graphs in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-graph.fabus961.chatgpt.site/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.0.0","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"}},{"@type":"TechArticle","@id":"https://kern-graph.fabus961.chatgpt.site/en/learn/#page","name":"Learn Kern – Build and test a JSON upload planner","headline":"Learn Kern – Build and test a JSON upload planner","url":"https://kern-graph.fabus961.chatgpt.site/en/learn/","inLanguage":"en","isPartOf":{"@id":"https://kern-graph.fabus961.chatgpt.site/#site"},"about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"},"description":"Write your first Kern program. Follow a file upload decision from input to output and use a boundary test to catch a faulty patch at 50 MB.","image":"https://kern-graph.fabus961.chatgpt.site/assets/share.jpg"}]}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
+
 </head><body class="subpage">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 40 40"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="currentColor"/></symbol>
@@ -61,7 +62,7 @@
 <h2>Why does 51 MB take six parts?</h2>
 <p>Our example accepts positive file sizes. A file up to and including 50 MB goes in one piece. Above that threshold, the planner divides the whole file into parts of at most 10 MB. For 51 MB, that means five full parts and one final megabyte. The program calculates a count without uploading a file.</p>
 <p>Paste this JSON into <strong>Programm</strong> in the <a href="../../editor.html">offline editor (German)</a>. Under <strong>Eingaben</strong>, enter <code>{"sizeMB":51}</code> and select <strong>Ausführen</strong>.</p>
-<pre><code class="language-json">{
+<pre tabindex="0"><code class="language-json">{
   "kern": 1,
   "in": {"sizeMB": "num"},
   "let": {
@@ -81,12 +82,12 @@
 
 <h2>Read the execution trace</h2>
 <p>Open <strong>Protokoll</strong>. The comparison <code>gt</code> returns true. The next two nodes divide 51 by 10 and round 5.1 up to 6. The final <code>if</code> selects 6. The command line returns the result and step count together.</p>
-<pre><code class="language-json">{"out":{"partCount":6},"steps":4}</code></pre>
+<pre tabindex="0"><code class="language-json">{"out":{"partCount":6},"steps":4}</code></pre>
 <p>Try 50 MB. This time <code>if</code> selects 1. Kern skips <code>ratio</code> and <code>pieces</code>, so the same four-node program runs in two steps.</p>
 
 <h2>Catch a change at the boundary</h2>
 <p>Paste this change into <strong>Patch</strong> and select <strong>Patch anwenden</strong>. The patch asks Kern to replace “greater than” with “greater than or equal to”.</p>
-<pre><code class="language-json">[{
+<pre tabindex="0"><code class="language-json">[{
   "id": "chunked",
   "was": ["gt", "$sizeMB", 50],
   "set": ["ge", "$sizeMB", 50]
@@ -97,6 +98,7 @@
 </main>
 <footer><div class="wrap">
     <a class="brand" href="/en/"><svg><use href="#mark"/></svg>Kern</a>
+    <a href="/en/brand/">Brand</a>
     <a href="https://kern-graph.fabus961.chatgpt.site/impressum/">Legal notice</a>
     <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT License</a>
     <a href="https://github.com/fabus961/kern/blob/main/SECURITY.md">Security</a>

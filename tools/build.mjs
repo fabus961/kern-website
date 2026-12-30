@@ -4,6 +4,8 @@ import { join, dirname } from 'node:path'
 import { version, commit } from '../dist/kern/data.js'
 import { origin, pages, metadata, imprint, repo } from './metadata.mjs'
 import { guide } from './guide.mjs'
+import { brand } from './brand.mjs'
+import { generateIdentity } from './identity.mjs'
 import { faq } from './faq.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -30,6 +32,7 @@ function localize(source, en) {
       (_, german, english) => 'aria-label="' + (en ? english : german) + '"',
     )
     .replaceAll('{{imprint}}', imprint)
+    .replaceAll('{{brand}}', en ? '/en/brand/' : '/marke/')
 }
 function language(page) {
   const next = pages.find((candidate) => candidate.kind === page.kind && candidate.lang !== page.lang)
@@ -51,6 +54,7 @@ function language(page) {
 function subpage(page, heading, content) {
   const en = page.lang === 'en'
   const legal = page.kind === 'imprint'
+  const book = page.kind === 'brand'
   const home = en ? '/en/' : '/'
   const head = legal
     ? '<title>Impressum – Kern</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="' +
@@ -71,7 +75,8 @@ function subpage(page, heading, content) {
 ${head}
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
-</head><body class="subpage">
+${book ? '<link rel="stylesheet" href="/brand.css"><script type="module" src="/brand.js"></script>' : ''}
+</head><body class="subpage${book ? ' brandbook' : ''}">
 ${symbols}
 <a class="skip" href="#main">${en ? 'Skip to content' : 'Zum Inhalt'}</a>
 <header><div class="wrap bar">
@@ -80,8 +85,12 @@ ${symbols}
 <a class="btn small" href="${home}#playground"><svg><use href="#play"/></svg>Playground</a></div>
 </div></header>
 <main id="main">
-<div class="eyebrow">${legal ? 'Kern' : en ? 'Tutorial' : 'Anleitung'}</div>
-<h1>${heading}</h1>
+${
+  book
+    ? ''
+    : `<div class="eyebrow">${legal ? 'Kern' : en ? 'Tutorial' : 'Anleitung'}</div>
+<h1>${heading}</h1>`
+}
 ${content}
 <a class="btn" href="${home}">${en ? 'Back to Kern' : 'Zurück zu Kern'}</a>
 </main>
@@ -96,6 +105,7 @@ if (process.argv.includes('--sample-notice')) {
   process.exit(0)
 }
 
+generateIdentity(output)
 for (const page of pages) {
   const en = page.lang === 'en'
   if (page.kind === 'editor') {
@@ -113,11 +123,13 @@ for (const page of pages) {
           .replace('{{version}}', version)
           .replace('{{faq}}', faq(en))
           .replaceAll('{{learn}}', en ? '/en/learn/' : '/lernen/')
-      : subpage(
-          page,
-          en ? 'Learn Kern by building an upload planner' : 'Kern lernen am Beispiel eines Upload-Planers',
-          guide(en),
-        )
+      : page.kind === 'brand'
+        ? subpage(page, null, brand(en))
+        : subpage(
+            page,
+            en ? 'Learn Kern by building an upload planner' : 'Kern lernen am Beispiel eines Upload-Planers',
+            guide(en).replaceAll('<pre>', '<pre tabindex="0">'),
+          )
   if (/\{\{\w+\}\}|data-en=|data-label=/.test(body)) throw Error('Incomplete page ' + page.path)
   output(page.path + 'index.html', body)
 }
@@ -140,6 +152,11 @@ output(
 - [Deutsch und interaktiver Playground](${origin}/)
 - [Build an upload planner](${origin}/en/learn/)
 - [Anleitung auf Deutsch](${origin}/lernen/)
+
+## Brand and media
+
+- [Logo files, press description and visual guidelines](${origin}/en/brand/)
+- [Markenhandbuch und Vorlagen](${origin}/marke/)
 
 ## Reference for the version running here
 

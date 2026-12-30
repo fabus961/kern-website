@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="370" viewBox="0 0 540 370" role="img" aria-label="Kern · 40 + 2 × 10">
+ <defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#719a8a" stroke-width=".6" opacity=".24"/></pattern>
+ <radialGradient id="light"><stop stop-color="#113429"/><stop offset="1" stop-color="#060909"/></radialGradient></defs>
+ <rect width="540" height="370" fill="url(#light)"/><rect width="540" height="370" fill="url(#grid)"/>
+ <g stroke="#679586" fill="none" stroke-width=".9">
+ <rect x="120" y="35" width="300" height="300" stroke-dasharray="4 5"/>
+ <path d="M170 8V358M370 8V358M70 85H470M70 285H470M28 185H512M270 25V345" opacity=".65"/>
+ <circle cx="270" cy="185" r="100" opacity=".55"/>
+ <path d="M112 35h16M120 27v16M412 35h16M420 27v16M112 335h16M120 327v16M412 335h16M420 327v16" stroke="#86F5C5" stroke-width="1.6"/>
+ <path d="M120 61h50m-50 -4v8m50 -8v8M440 85v200m-5 0h10m-10 -200h10" stroke="#86F5C5"/></g>
+ <g font-family="monospace" font-size="16" fill="#86F5C5"><text x="140" y="54">x</text><text x="451" y="191">4x</text></g>
+ <g transform="translate(170 85) scale(5)"><g fill="none" stroke="#86F5C5" stroke-linejoin="round"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="#86F5C5"/></g></g></svg>

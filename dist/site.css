@@ -20,6 +20,8 @@
   --line: #22292a;
   --rim: #32403f;
   --mint: #86f5c5;
+  --pine: #0a674e;
+  --control: #647777;
   --mono: JetBrains, monospace;
   --head: 80px;
   font:
@@ -198,7 +200,7 @@ nav a[aria-current] {
   width: fit-content;
   min-height: 54px;
   padding: 12px 23px;
-  border: 1px solid #34393a;
+  border: 1px solid var(--control);
   border-radius: 10px;
   background: #101414;
   font-size: 16px;
@@ -453,7 +455,7 @@ h2 {
 .segments button[aria-pressed='true'] {
   color: var(--mint);
   background: #19322a;
-  box-shadow: inset 0 0 0 1px #295142;
+  box-shadow: inset 0 -2px 0 var(--mint);
 }
 .studio,
 .patch-demo {
@@ -510,7 +512,8 @@ h2 {
   scrollbar-color: #31403e transparent;
   scrollbar-width: thin;
 }
-#source:focus-visible {
+#source:focus-visible,
+.subpage pre:focus-visible {
   outline-offset: -3px;
 }
 #source div {
@@ -565,7 +568,7 @@ h2 {
   margin: 18px 0 12px;
 }
 #field {
-  border: 1px solid var(--rim);
+  border: 1px solid var(--control);
   border-radius: 8px;
   background: #070a0c;
   color: var(--mint);
@@ -599,7 +602,7 @@ h2 {
 .cases button {
   color: #c5cfce;
   background: #182021;
-  border: 1px solid var(--rim);
+  border: 1px solid var(--control);
   border-radius: 6px;
   padding: 6px 12px;
   font: 500 14px var(--mono);

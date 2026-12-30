@@ -39,6 +39,22 @@ export const pages = [
       'Write your first Kern program. Follow a file upload decision from input to output and use a boundary test to catch a faulty patch at 50 MB.',
   },
   {
+    path: '/marke/',
+    lang: 'de',
+    kind: 'brand',
+    title: 'Kern Brandbook – Logo, Farben und Pressematerial',
+    description:
+      'Lade das Kern-Logo als SVG und PNG, Design-Tokens und Pressebilder herunter. Das Markenhandbuch zeigt Farben, Typografie, Bildsprache und Textbeispiele.',
+  },
+  {
+    path: '/en/brand/',
+    lang: 'en',
+    kind: 'brand',
+    title: 'Kern brand guidelines – Logos, colors and press kit',
+    description:
+      'Download the Kern logo in SVG and PNG, design tokens and media assets. Explore the visual identity, typefaces, press description and usage guidelines.',
+  },
+  {
     path: '/editor',
     lang: 'de',
     kind: 'editor',

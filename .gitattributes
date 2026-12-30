@@ -4,3 +4,10 @@
 dist/kern/* linguist-vendored=true
 dist/editor.html linguist-generated=true
 *.jpg binary
+*.png binary
+*.pdf binary
+*.zip binary
+dist/assets/brand/* linguist-generated=true
+dist/en/** linguist-generated=true
+dist/marke/** linguist-generated=true
+dist/lernen/** linguist-generated=true

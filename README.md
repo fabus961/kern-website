@@ -1,12 +1,27 @@
+[![Kern – Code, den KI versteht. Zur Projektwebsite](dist/assets/brand/repository.jpg)](https://kern-graph.fabus961.chatgpt.site/)
+
 # Kern Website
 
-[Website](https://kern-graph.fabus961.chatgpt.site/) · [Kern lernen](https://kern-graph.fabus961.chatgpt.site/lernen/) · [English](https://kern-graph.fabus961.chatgpt.site/en/)
+[Website](https://kern-graph.fabus961.chatgpt.site/) · [Marke und Presse](https://kern-graph.fabus961.chatgpt.site/marke/) · [Kern lernen](https://kern-graph.fabus961.chatgpt.site/lernen/) · [English](https://kern-graph.fabus961.chatgpt.site/en/)
 
 [![Website prüfen](https://github.com/fabus961/kern-website/actions/workflows/verify.yml/badge.svg)](https://github.com/fabus961/kern-website/actions/workflows/verify.yml)
 
 Die deutsch- und englischsprachige Website für [Kern](https://github.com/fabus961/kern) enthält einen interaktiven Playground. Ändere im Upload-Planer die Dateigröße von 50 auf 51 MB und verfolge im Trace, warum aus einem Teil sechs werden. Der Dateistapel und der API-Monitor laufen ebenfalls lokal im Browser. Der Monitor verwendet Beispieldaten.
 
 [Benutzerhandbuch](https://github.com/fabus961/kern/blob/main/docs/users/README.md) · [KI-Dokumentation](https://github.com/fabus961/kern/blob/main/docs/ai/README.md) · [Roadmap](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
+
+## Markenhandbuch und Vorlagen
+
+Die [Website-Dokumentation](docs/README.md) verbindet das [Markenhandbuch](docs/brand/README.md) mit dem [Styleguide](docs/brand/style.md), den [Komponenten](docs/brand/interface.md) und den [deutschen und englischen Textvorlagen](docs/brand/communications.md).
+
+[![Kern auf dunklem und hellem Grund](dist/assets/brand/lockups.svg)](https://kern-graph.fabus961.chatgpt.site/marke/#logos)
+
+| Du möchtest … | Hier findest du das Material |
+| --- | --- |
+| Kern vorstellen | [Brandbook · PDF](https://kern-graph.fabus961.chatgpt.site/assets/brand/Kern-Brandbook.pdf) · [Presse und Präsentation](docs/brand/communications.md) |
+| Logo und Bilddateien verwenden | [Brand Kit · ZIP](https://kern-graph.fabus961.chatgpt.site/assets/brand/kern-brand-kit.zip) · [Dateiübersicht](docs/brand/kit.md) |
+| Die Gestaltung übernehmen | [CSS](dist/assets/brand/tokens.css) · [JSON](dist/assets/brand/tokens.json) · [Kontraste und Tastatur](docs/brand/accessibility.md) |
+| Eine Änderung einreichen | [Exporte und Prüfungen](docs/brand/maintenance.md) |
 
 ## Lokal starten
 
@@ -31,7 +46,7 @@ npm run verify
 
 [Das Synchronisationsskript](tools/sync-kern.mjs) übernimmt Laufzeit, Beispiele, KI-Anleitung, Lizenz und Offline-Editor. Version und Commit stehen in [data.js](dist/kern/data.js). Für einen anderen Quellpfad verwende `npm run sync:kern -- /pfad/zu/kern`.
 
-Bei reinen Website-Änderungen genügt `npm run verify`. Die [Tests](test/site.test.mjs) prüfen die Beispiele als Quellprogramm und Bytecode, den Offline-Editor sowie lokale Links und Ressourcen.
+Nach Änderungen an Vorlagen zuerst `npm run build` ausführen. `npm run verify` vergleicht die generierten Dateien und testet den Stand. Mit `python3 tools/kit.py --check` prüfst du die Downloads im ZIP. Die [Tests](test/site.test.mjs) prüfen die Beispiele als Quellprogramm und Bytecode, den Offline-Editor sowie lokale Links und Ressourcen.
 
 ## Website und Auffindbarkeit
 

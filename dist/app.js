@@ -257,6 +257,8 @@ function openMenu(open) {
   menu.setAttribute('aria-expanded', open)
   $('#navigation').classList.toggle('open', open)
   $('#toggle use').setAttribute('href', open ? '#close' : '#menu')
+  // The navigation precedes the trigger in the desktop tab order.
+  if (open) $('#navigation a').focus({ preventScroll: true })
 }
 menu.onclick = () => openMenu(menu.getAttribute('aria-expanded') !== 'true')
 document.addEventListener('keydown', (event) => {
@@ -269,8 +271,9 @@ document.addEventListener('click', (event) => {
   if (!menu.contains(event.target)) openMenu(false)
 })
 document.addEventListener('focusin', (event) => {
-  if (!event.target.closest('header')) openMenu(false)
+  if (!event.target.closest('#navigation, #toggle')) openMenu(false)
 })
+window.matchMedia('(max-width: 840px)').addEventListener('change', () => openMenu(false))
 const nav = all('nav a')
 function updateNav() {
   const above = nav.filter((link) => $(link.hash).getBoundingClientRect().top <= window.innerHeight * 0.32)

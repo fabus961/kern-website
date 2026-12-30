@@ -9,12 +9,17 @@
 - [Build an upload planner](https://kern-graph.fabus961.chatgpt.site/en/learn/)
 - [Anleitung auf Deutsch](https://kern-graph.fabus961.chatgpt.site/lernen/)
 
+## Brand and media
+
+- [Logo files, press description and visual guidelines](https://kern-graph.fabus961.chatgpt.site/en/brand/)
+- [Markenhandbuch und Vorlagen](https://kern-graph.fabus961.chatgpt.site/marke/)
+
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/f45f6392e4b8120c012cbe694fb38ab3b6582a4d)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc)
 - [Program generation rules](https://kern-graph.fabus961.chatgpt.site/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/f45f6392e4b8120c012cbe694fb38ab3b6582a4d/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/f45f6392e4b8120c012cbe694fb38ab3b6582a4d/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/f45f6392e4b8120c012cbe694fb38ab3b6582a4d/docs/ai/context.json)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/f45f6392e4b8120c012cbe694fb38ab3b6582a4d/BYTECODE.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/docs/ai/context.json)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/BYTECODE.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
