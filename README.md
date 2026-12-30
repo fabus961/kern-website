@@ -58,6 +58,8 @@ Nach Änderungen an Vorlagen zuerst `npm run build` ausführen. `npm run verify`
 
 Die [Browserprüfung](.github/workflows/verify.yml) lädt den in der Website genannten Kern-Commit und vergleicht die Offline-Datei byteweise. Danach startet sie einen lokalen Webserver und testet die Einbettung in Chromium und Firefox. Bei laufendem Webserver auf Port 8080 kannst du den Test mit `node ../kern/tools/browser/site.mjs` wiederholen. Die [Anleitung](https://github.com/fabus961/kern/blob/main/docs/users/editor.md#bedienprüfung) nennt die Browserpakete.
 
+Führe nach dem Deployment im zugehörigen Kern-Klon `npm run verify:site -- https://kern-graph.fabus961.chatgpt.site` aus. Die Prüfung kontrolliert Commit, Version, Laufzeit, Codec und KI-Anleitung. In beiden Sprachen lädt sie den Editor herunter und prüft nach dem Dateivergleich die Offline-Bedienung sowie den Import unvollständiger Entwürfe. Die lokale CI verwendet denselben Ablauf auf Loopback.
+
 ## Website und Auffindbarkeit
 
 Die deutsche und englische Startseite entstehen aus [der gemeinsamen Vorlage](src/home.html). Die [Anleitung](tools/guide.mjs) und die [FAQ](tools/faq.mjs) liefern auch ohne JavaScript vollständiges HTML. Nach Änderungen erzeugt `npm run build` die Seiten, Sitemap, robots.txt und eine optionale Linkliste für Modellwerkzeuge in llms.txt. `npm run verify` erkennt veraltete Ausgaben und führt die Beispiele aus.

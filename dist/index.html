@@ -32,7 +32,7 @@
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
-  <script type="module" src="/app.js?rev=779c54eeb789a83780bdb1f6149a02932c8d5007"></script>
+  <script type="module" src="/app.js?rev=6dba7d893ac8fd27017e83664b296cae910c5879"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -74,7 +74,7 @@
     <section id="overview">
       <div class="wrap hero">
         <div class="intro">
-          <div class="versionline"><a href="https://github.com/fabus961/kern/blob/779c54eeb789a83780bdb1f6149a02932c8d5007/CHANGELOG.md" id="version">v1.2.0</a><span>Open Source</span></div>
+          <div class="versionline"><a href="https://github.com/fabus961/kern/blob/6dba7d893ac8fd27017e83664b296cae910c5879/CHANGELOG.md" id="version">v1.2.0</a><span>Open Source</span></div>
           <h1><span>Code, den KI</span><br><em>versteht.</em></h1>
           <p>Kern ist eine Programmiersprache für KI-Agenten. Typisierte Graphen und integrierte Tests machen jede Änderung überprüfbar.</p>
           <div class="actions">
@@ -152,7 +152,7 @@
       <div><div class="eyebrow"><svg><use href="#book"/></svg><span>Dokumentation</span></div>
         <h2>Einstieg in Kern</h2>
         <p>Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
-        <a href="/kern/editor.txt?rev=779c54eeb789a83780bdb1f6149a02932c8d5007" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span>Offline-Editor herunterladen</span></a>
+        <a href="/kern/editor.txt?rev=6dba7d893ac8fd27017e83664b296cae910c5879" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span>Offline-Editor herunterladen</span></a>
       </div>
       <div class="resource-list">
         <a href="/lernen/"><svg><use href="#console"/></svg><div><h3>Kern lernen</h3><span>Schritt für Schritt einen Upload-Planer testen</span></div></a>
@@ -172,7 +172,7 @@
 <details><summary>Brauche ich dafür ein Sprachmodell?</summary><p>Nein. Interpreter, Compiler und Browser-Editor funktionieren ohne KI-Konto. Ein Agent kann ein Programm erzeugen oder einen Patch vorschlagen. Kern prüft die Änderung und führt das Programm lokal aus.</p></details>
 <details><summary>Was unterscheidet Kern von gewöhnlichem JSON?</summary><p>JSON liefert die Schreibweise. Kern legt die Typen und ausführbaren Operationen fest. So vergleicht <code>["gt","$sizeMB",50]</code> eine Eingabe mit 50. Referenzen verbinden die Werte im Graphen.</p></details>
 <details><summary>Muss ich Node.js installieren?</summary><p>Playground und Editor laufen im Browser. Für die Kommandozeile brauchst du Node.js ab Version 20. Die <a href="https://github.com/fabus961/kern#readme">Anleitung im Repository</a> zeigt den lokalen Start.</p></details>
-<details><summary>Was kann ich mit Kern 1.2.0 lokal ausführen?</summary><p>Starte die CLI mit Node.js oder öffne den Offline-Editor. Die Python-VM liest KERN-01-Dateien. Aktiviere Autosave, um Entwürfe in diesem Browser zu behalten. Mit Speichern und Arbeitsbereich sicherst du alle Tabs samt offenen Patches in einer Datei. Eine Sitzung enthält ein einzelnes Programm mit Eingaben und Zustand. Der <a href="https://github.com/fabus961/kern/blob/779c54eeb789a83780bdb1f6149a02932c8d5007/docs/decisions/ADR-007-isolation.md">experimentelle Runner</a> begrenzt private Stapel. Es gibt keinen öffentlichen Ausführungsdienst. Mehr dazu im <a href="https://github.com/fabus961/kern/blob/779c54eeb789a83780bdb1f6149a02932c8d5007/CHANGELOG.md">Änderungsprotokoll</a> und im <a href="https://github.com/fabus961/kern/blob/779c54eeb789a83780bdb1f6149a02932c8d5007/docs/users/editor.md">Editor-Handbuch</a>.</p></details>
+<details><summary>Was kann ich mit Kern 1.2.0 lokal ausführen?</summary><p>Starte die CLI mit Node.js oder öffne den Offline-Editor. Die Python-VM liest KERN-01-Dateien. Aktiviere Autosave, um Entwürfe in diesem Browser zu behalten. Mit Speichern und Arbeitsbereich sicherst du alle Tabs samt offenen Patches in einer Datei. Eine Sitzung enthält ein einzelnes Programm mit Eingaben und Zustand. Der <a href="https://github.com/fabus961/kern/blob/6dba7d893ac8fd27017e83664b296cae910c5879/docs/decisions/ADR-007-isolation.md">experimentelle Runner</a> begrenzt private Stapel. Es gibt keinen öffentlichen Ausführungsdienst. Mehr dazu im <a href="https://github.com/fabus961/kern/blob/6dba7d893ac8fd27017e83664b296cae910c5879/CHANGELOG.md">Änderungsprotokoll</a> und im <a href="https://github.com/fabus961/kern/blob/6dba7d893ac8fd27017e83664b296cae910c5879/docs/users/editor.md">Editor-Handbuch</a>.</p></details>
 <details><summary>Wird KI-generierter Code damit zuverlässiger?</summary><p>In einem <a href="https://github.com/fabus961/kern/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil. Für die <a href="https://github.com/fabus961/kern/blob/main/docs/decisions/study.md">unabhängige Studie</a> fehlen neue, separat geprüfte Aufgaben. Eine lokale Vorprüfung zählt die Gruppen vor dem ersten Modellaufruf.</p></details>
 <details><summary>Darf ich Kern kommerziell nutzen?</summary><p>Die <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT-Lizenz</a> erlaubt die kommerzielle Nutzung. Bewahre den Urheberrechts- und Lizenzhinweis in Kopien oder wesentlichen Teilen der Software auf.</p></details></div>
  </div></section>
