@@ -1,6 +1,6 @@
 # Kern
 
-> Kern 1.0.0 is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
+> Kern 1.1.0-rc.1 is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
 
 ## Start here
 
@@ -18,10 +18,10 @@
 
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/a8b1efa80099d320a8c4ab889d52076fd9095e37)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/0494fd27bfa47a6ed8606839c2a6e33bb76a9665)
 - [Program generation rules](https://kern-graph.fabus961.chatgpt.site/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/a8b1efa80099d320a8c4ab889d52076fd9095e37/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/a8b1efa80099d320a8c4ab889d52076fd9095e37/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/a8b1efa80099d320a8c4ab889d52076fd9095e37/docs/ai/context.json)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/a8b1efa80099d320a8c4ab889d52076fd9095e37/BYTECODE.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/0494fd27bfa47a6ed8606839c2a6e33bb76a9665/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/0494fd27bfa47a6ed8606839c2a6e33bb76a9665/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/0494fd27bfa47a6ed8606839c2a6e33bb76a9665/docs/ai/context.json)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/0494fd27bfa47a6ed8606839c2a6e33bb76a9665/BYTECODE.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
