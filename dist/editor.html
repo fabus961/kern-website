@@ -999,7 +999,7 @@ function patch(p,changes) {
   const report=test(copy);
   if (report.failed) {
     const first=report.results.find(t=>!t.ok);
-    fail('TEST','/tests/'+first.index,report.failed+' Test(s) fehlgeschlagen · '+JSON.stringify(first).slice(0,500));
+    fail('TEST','/tests/'+first.index,report.failed+' Test(s) fehlgeschlagen');
   }
   return copy;
 }
@@ -1169,7 +1169,7 @@ $('saveBtn').onclick=()=>{
   try{
     const p=Kern.parse(texts.program);Kern.check(p);
     const area=show('Speichern');
-    area.append(el('p','','Der Quelltext enthält die eingebetteten Tests. Die Sitzung enthält zusätzlich die aktuellen Eingaben, den Zustand und die simulierten API-Antworten. Prüfe diese Daten vor der Weitergabe.'));
+    area.append(el('p','','Der Quelltext enthält die eingebetteten Tests mit vollständigen Mock-Antworten. Die Sitzung enthält zusätzlich die aktuellen Eingaben, den Zustand und die simulierten API-Antworten. Prüfe diese Daten vor der Weitergabe.'));
     const controls=el('div','actions');
     controls.append(button('Programm · JSON',()=>{
       save(name+'.kern.json',texts.program+'\n');modified=false;$('modal').close();
@@ -1386,7 +1386,7 @@ $('binary').onclick=()=>{
     const bin=Kern.compile(p),info=Kern.disassemble(bin);
     const area=show('Bytecode · KERN 01');
     const raw=bytes(json({...p,tests:undefined}));
-    area.append(el('p','',bin.length+' Byte kompiliert · '+raw+' Byte kompaktes JSON ohne Tests. Das Binärprogramm enthält keine Tests, Sitzungswerte oder Dienstkonfiguration.'));
+    area.append(el('p','',bin.length+' Byte kompiliert · '+raw+' Byte kompaktes JSON ohne Tests. Prüfe Literale, API-Pfade und Startwerte vor der Weitergabe. Tests, Sitzungswerte und Dienstkonfiguration fehlen.'));
     area.append(button('Bytecode speichern',()=>save(name+'.kbc',bin,'application/octet-stream'),'primary'));
     const address=n=>n<0?'#'+(-1-n):'r'+n;
     const listing=lines=>lines.map(x=>'r'+x.register+'  '+x.op.padEnd(8)+(x.function?x.function+' ':'')+x.args.map(address).join('  ')+'    '+x.id).join('\n');
@@ -1402,17 +1402,21 @@ $('focus').onclick=()=>{
   const select=el('select');select.setAttribute('aria-label','Ausgabe');
   for(const k of Object.keys(last.p.out))select.add(new Option(k,k));
   const stats=el('p'),code=el('pre'),actions=el('div','actions');
-  area.append(select,stats,code,actions);
+  const omit=el('input');omit.type='checkbox';
+  const label=el('label');label.append(omit,el('span','',' Tests und deren Rohantworten weglassen'));
+  area.append(select,stats,code,actions,label);
   const update=()=>{
-    const k=select.value,p=Kern.slice(last.p,k),text=json(p),full=json(last.p);
-    stats.textContent=Object.keys(p.let).length+' von '+Object.keys(last.p.let).length+' Hauptknoten · '+bytes(text)+' statt '+bytes(full)+' Bytes (kompaktes JSON). Enthält die nötigen Eingaben und die auf diese Ausgabe reduzierten Tests, sofern vorhanden. Zustände werden im Ausschnitt nur gelesen.';
+    const k=select.value,p=Kern.slice(last.p,k);
+    if(omit.checked)delete p.tests;
+    const text=json(p),full=json(last.p);
+    stats.textContent=Object.keys(p.let).length+' von '+Object.keys(last.p.let).length+' Hauptknoten · '+bytes(text)+' statt '+bytes(full)+' Bytes (kompaktes JSON). Prüfe Literale und Startwerte vor der Weitergabe. '+(p.tests?.length?'Tests können vollständige Mock-Antworten enthalten, auch im KI-Prompt.':'Der Ausschnitt enthält keine Tests.');
     code.textContent=format(p);
     const task='Bearbeite die folgende Kern-1-Teilansicht. Sie stammt aus einem größeren Programm. Antworte nur mit einer JSON-Liste von Änderungen an vorhandenen let-Knoten im Format [{"id":"name","was":["op","$x",1],"set":["op","$x",2]}]. Optional fn als Funktionsname. Die Arrays sind flach, "$id" verweist auf einen Eingang oder Knoten, andere Strings sind Literale. Bewahre die Tests und alle anderen Ausgaben. Für unmögliche Änderungen antworte []. Zulässige Operationen samt Signaturen: '+json(ops)+'.\n'+text+'\nAufgabe: ';
     const copy=button('JSON kopieren',()=>clipboard(text,copy),'primary');
     const ai=button('KI-Prompt kopieren',()=>clipboard(task,ai));
     actions.replaceChildren(copy,ai,button('Speichern',()=>save(k+'.kern.json',format(p)+'\n')));
   };
-  select.onchange=update;update();
+  select.onchange=omit.onchange=update;update();
 };
 window.addEventListener('beforeunload',e=>{if(modified){e.preventDefault();e.returnValue=''}});
 new ResizeObserver(()=>{drawGraph();syncScroll()}).observe($('pane'));

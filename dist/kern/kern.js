@@ -636,7 +636,7 @@ export function patch(p,changes) {
   const report=test(copy);
   if (report.failed) {
     const first=report.results.find(t=>!t.ok);
-    fail('TEST','/tests/'+first.index,report.failed+' Test(s) fehlgeschlagen · '+JSON.stringify(first).slice(0,500));
+    fail('TEST','/tests/'+first.index,report.failed+' Test(s) fehlgeschlagen');
   }
   return copy;
 }
