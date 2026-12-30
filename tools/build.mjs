@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { join, dirname } from 'node:path'
 import { version, commit } from '../dist/kern/data.js'
 import { origin, pages, metadata, imprint, repo } from './metadata.mjs'
+import { operations } from './operations.mjs'
 import { guide } from './guide.mjs'
 import { brand } from './brand.mjs'
 import { generateIdentity } from './identity.mjs'
@@ -32,6 +33,7 @@ function localize(source, en) {
       (_, german, english) => 'aria-label="' + (en ? english : german) + '"',
     )
     .replaceAll('{{imprint}}', imprint)
+    .replaceAll('{{operations}}', en ? '/en/operations/' : '/operationen/')
     .replaceAll('{{brand}}', en ? '/en/brand/' : '/marke/')
 }
 function language(page) {
@@ -54,6 +56,7 @@ function language(page) {
 function subpage(page, heading, content) {
   const en = page.lang === 'en'
   const legal = page.kind === 'imprint'
+  const reference = page.kind === 'operations'
   const book = page.kind === 'brand'
   const home = en ? '/en/' : '/'
   const head = legal
@@ -76,7 +79,7 @@ ${head}
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 ${book ? '<link rel="stylesheet" href="/brand.css"><script type="module" src="/brand.js"></script>' : ''}
-</head><body class="subpage${book ? ' brandbook' : ''}">
+${reference ? '<link rel="stylesheet" href="/operations.css"><script type="module" src="/operations.js"></script>' : ''}</head><body class="subpage${book ? ' brandbook' : reference ? ' reference' : ''}">
 ${symbols}
 <a class="skip" href="#main">${en ? 'Skip to content' : 'Zum Inhalt'}</a>
 <header><div class="wrap bar">
@@ -86,7 +89,7 @@ ${symbols}
 </div></header>
 <main id="main">
 ${
-  book
+  book || reference
     ? ''
     : `<div class="eyebrow">${legal ? 'Kern' : en ? 'Tutorial' : 'Anleitung'}</div>
 <h1>${heading}</h1>`
@@ -123,8 +126,8 @@ for (const page of pages) {
           .replace('{{version}}', version)
           .replace('{{faq}}', faq(en))
           .replaceAll('{{learn}}', en ? '/en/learn/' : '/lernen/')
-      : page.kind === 'brand'
-        ? subpage(page, null, brand(en))
+      : page.kind === 'brand' || page.kind === 'operations'
+        ? subpage(page, null, page.kind === 'brand' ? brand(en) : operations(en))
         : subpage(
             page,
             en ? 'Learn Kern by building an upload planner' : 'Kern lernen am Beispiel eines Upload-Planers',
@@ -152,6 +155,8 @@ output(
 - [Deutsch und interaktiver Playground](${origin}/)
 - [Build an upload planner](${origin}/en/learn/)
 - [Anleitung auf Deutsch](${origin}/lernen/)
+- [Operation reference with runnable examples](${origin}/en/operations/)
+- [Alle Operationen mit Beispielen](${origin}/operationen/)
 
 ## Brand and media
 

@@ -44,6 +44,9 @@ Starte mit der [deutschen Startseite](../../dist/index.html) über einen lokalen
 | In **Dateistapel** erst `9,,11`, dann `9,10,11` eingeben | Zuerst erscheinen ein Korrekturhinweis und `aria-invalid="true"`. Danach wechselt der Zustand zurück und die Summe beträgt vier. |
 | Die beiden Patch-Varianten aktivieren | „Abgelehnt“ und „Angenommen“ erklären die Wirkung in Worten. Plus und Minus unterscheiden die beiden Codezeilen. |
 | Eine Frage unter FAQ aufklappen und wieder schließen | Überschrift und Öffnungszustand sind zugänglich. Der Fokus bleibt bei der Frage. |
+| **Operationen** öffnen, nach `gt` suchen und Eingabe drücken | Der Fokus erreicht die Überschrift `gt`. Bei 390 px lässt sich die Suche über **Operation wählen** öffnen. Ein Sprachwechsel behält `gt` bei. |
+| In `div` den Divisor auf 0 und danach auf 2 setzen | Das Feld meldet den Fehler. Nach der Korrektur erscheint für 51 das Ergebnis `25.5`. **Zurücksetzen** stellt den ersten Testfall wieder her. |
+| In `fold` den Testfall mit `[]` auswählen und **Programm** öffnen | Das Ergebnis beträgt 50. Der Quellbereich lässt sich per Tastatur lesen. Die Schaltfläche zum Kopieren benennt das Programm auch bei schmaler Ansicht. |
 
 Der sichtbare Tastaturfokus erhält eine 2 px starke Mintkontur mit 4 px Abstand. Im Quellbereich und in den Codeblöcken der Leseseiten liegt die Kontur mit `outline-offset: -3px` innen. Prüfe an den Übergängen zwischen 840 und 841 px Breite auch, ob ein geöffnetes Menü beim Wechsel des Layouts schließt.
 

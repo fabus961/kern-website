@@ -26,6 +26,15 @@ for (const name of ['upload', 'batch', 'monitor']) {
   assert.deepEqual(run(p, input, { mock }), load(compile(p)).run(input, { mock }))
   samples[name] = { p, input, mock }
 }
+// Older Kern revisions predate the reference examples. Keep the website snapshot for those.
+if (git('ls-files', '--', 'examples/operations.json')) {
+  const examples = read('examples/operations.json')
+  for (const p of Object.values(parse(examples))) {
+    const report = test(p)
+    assert(report.passed > 0 && report.failed === 0)
+  }
+  writeFileSync(join(root, 'src/operations.json'), examples)
+}
 mkdirSync(join(root, 'dist/kern'), { recursive: true })
 put('kern/kern.js', read('src/kern.mjs').replace("'./codec.mjs'", "'./codec.js'"))
 put('kern/codec.js', read('src/codec.mjs'))

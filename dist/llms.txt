@@ -8,6 +8,8 @@
 - [Deutsch und interaktiver Playground](https://kern-graph.fabus961.chatgpt.site/)
 - [Build an upload planner](https://kern-graph.fabus961.chatgpt.site/en/learn/)
 - [Anleitung auf Deutsch](https://kern-graph.fabus961.chatgpt.site/lernen/)
+- [Operation reference with runnable examples](https://kern-graph.fabus961.chatgpt.site/en/operations/)
+- [Alle Operationen mit Beispielen](https://kern-graph.fabus961.chatgpt.site/operationen/)
 
 ## Brand and media
 
@@ -16,10 +18,10 @@
 
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/ee4c5f945820b17c76bdf367a910cc3cb1b5d769)
 - [Program generation rules](https://kern-graph.fabus961.chatgpt.site/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/docs/ai/context.json)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/96aa6db7e6374dc5bcb2fc3d5ecc10e8f6b264bc/BYTECODE.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/ee4c5f945820b17c76bdf367a910cc3cb1b5d769/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/ee4c5f945820b17c76bdf367a910cc3cb1b5d769/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/ee4c5f945820b17c76bdf367a910cc3cb1b5d769/docs/ai/context.json)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/ee4c5f945820b17c76bdf367a910cc3cb1b5d769/BYTECODE.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)

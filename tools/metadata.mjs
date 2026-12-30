@@ -39,6 +39,22 @@ export const pages = [
       'Write your first Kern program. Follow a file upload decision from input to output and use a boundary test to catch a faulty patch at 50 MB.',
   },
   {
+    path: '/operationen/',
+    lang: 'de',
+    kind: 'operations',
+    title: 'Kern – Alle 30 Operationen mit ausführbaren Beispielen',
+    description:
+      'Suche eine Kern-Operation, ändere die Eingaben im Graphen und prüfe das Ergebnis. Kopiere das vollständige JSON-Programm mit seinen Testfällen.',
+  },
+  {
+    path: '/en/operations/',
+    lang: 'en',
+    kind: 'operations',
+    title: 'Kern – All 30 operations with runnable examples',
+    description:
+      'Find a Kern operation, change the inputs in the graph and check the result. Copy a complete JSON program with built-in tests for each operation.',
+  },
+  {
     path: '/marke/',
     lang: 'de',
     kind: 'brand',

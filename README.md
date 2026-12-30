@@ -8,6 +8,8 @@
 
 Die deutsch- und englischsprachige Website für [Kern](https://github.com/fabus961/kern) enthält einen interaktiven Playground. Ändere im Upload-Planer die Dateigröße von 50 auf 51 MB und verfolge im Trace, warum aus einem Teil sechs werden. Der Dateistapel und der API-Monitor laufen ebenfalls lokal im Browser. Der Monitor verwendet Beispieldaten.
 
+Unter [Operationen](dist/operationen/index.html) und [Operations](dist/en/operations/index.html) kannst du alle 30 Operationen einzeln ausprobieren. Öffne auf dem lokalen Webserver [den Vergleich gt](http://localhost:8080/operationen/#gt). Setze `$sizeMB` auf 50 und vergleiche das Ergebnis mit `ge`. **Programm kopieren** übernimmt das Beispiel samt Tests. Eigene Eingaben bleiben im Browser.
+
 [Benutzerhandbuch](https://github.com/fabus961/kern/blob/main/docs/users/README.md) · [KI-Dokumentation](https://github.com/fabus961/kern/blob/main/docs/ai/README.md) · [Roadmap](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
 
 ## Markenhandbuch und Vorlagen
@@ -45,6 +47,8 @@ npm run verify
 ```
 
 [Das Synchronisationsskript](tools/sync-kern.mjs) übernimmt Laufzeit, Beispiele, KI-Anleitung, Lizenz und Offline-Editor. Version und Commit stehen in [data.js](dist/kern/data.js). Für einen anderen Quellpfad verwende `npm run sync:kern -- /pfad/zu/kern`.
+
+Die [Referenz](tools/operations.mjs) verwendet die Signaturen der eingebetteten Laufzeit. Die [Beispielprogramme](src/operations.json) entsprechen `examples/operations.json` aus Kern. Bei der Synchronisierung aus älteren Kern-Ständen ohne diese Datei bleibt die lokale Kopie erhalten. Der Website-Build prüft die Vollständigkeit und führt die eingebetteten Tests aus. Bei Änderungen an den Beispielen beide Sprachfassungen in [der Bedienprüfung](docs/brand/interface.md) berücksichtigen.
 
 Nach Änderungen an Vorlagen zuerst `npm run build` ausführen. `npm run verify` vergleicht die generierten Dateien und testet den Stand. Mit `python3 tools/kit.py --check` prüfst du die Downloads im ZIP. Die [Tests](test/site.test.mjs) prüfen die Beispiele als Quellprogramm und Bytecode, den Offline-Editor sowie lokale Links und Ressourcen.
 

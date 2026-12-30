@@ -792,6 +792,9 @@ footer .brand svg {
   .wrap {
     width: 90%;
   }
+  nav {
+    margin-left: 2%;
+  }
   .hero {
     padding-block: 64px;
   }
@@ -820,7 +823,7 @@ footer .brand svg {
     --head: 70px;
   }
   nav {
-    gap: 22px;
+    gap: clamp(14px, 2vw, 20px);
     margin: 0;
     font-size: 14px;
   }

@@ -83,7 +83,7 @@
 <h2>Read the execution trace</h2>
 <p>Open <strong>Protokoll</strong>. The comparison <code>gt</code> returns true. The next two nodes divide 51 by 10 and round 5.1 up to 6. The final <code>if</code> selects 6. The command line returns the result and step count together.</p>
 <pre tabindex="0"><code class="language-json">{"out":{"partCount":6},"steps":4}</code></pre>
-<p>Try 50 MB. This time <code>if</code> selects 1. Kern skips <code>ratio</code> and <code>pieces</code>, so the same four-node program runs in two steps.</p>
+<p>Try 50 MB. This time <code>if</code> selects 1. Kern skips <code>ratio</code> and <code>pieces</code>, so the same four-node program runs in two steps. <a href="/en/operations/#gt">Try the comparison on its own</a> and change the limit.</p>
 
 <h2>Catch a change at the boundary</h2>
 <p>Paste this change into <strong>Patch</strong> and select <strong>Patch anwenden</strong>. The patch asks Kern to replace “greater than” with “greater than or equal to”.</p>

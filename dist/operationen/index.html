@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kern – Alle 30 Operationen mit ausführbaren Beispielen</title>
+  <meta name="description" content="Suche eine Kern-Operation, ändere die Eingaben im Graphen und prüfe das Ergebnis. Kopiere das vollständige JSON-Programm mit seinen Testfällen.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kern-graph.fabus961.chatgpt.site/operationen/">
+  <link rel="alternate" hreflang="de" href="https://kern-graph.fabus961.chatgpt.site/operationen/">
+  <link rel="alternate" hreflang="en" href="https://kern-graph.fabus961.chatgpt.site/en/operations/">
+  <link rel="alternate" hreflang="x-default" href="https://kern-graph.fabus961.chatgpt.site/operationen/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kern">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Kern – Alle 30 Operationen mit ausführbaren Beispielen">
+  <meta property="og:description" content="Suche eine Kern-Operation, ändere die Eingaben im Graphen und prüfe das Ergebnis. Kopiere das vollständige JSON-Programm mit seinen Testfällen.">
+  <meta property="og:url" content="https://kern-graph.fabus961.chatgpt.site/operationen/">
+  <meta property="og:image" content="https://kern-graph.fabus961.chatgpt.site/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kern – eine Programmiersprache für KI-Agenten">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kern – Alle 30 Operationen mit ausführbaren Beispielen">
+  <meta name="twitter:description" content="Suche eine Kern-Operation, ändere die Eingaben im Graphen und prüfe das Ergebnis. Kopiere das vollständige JSON-Programm mit seinen Testfällen.">
+  <meta name="twitter:image" content="https://kern-graph.fabus961.chatgpt.site/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Kern – eine Programmiersprache für KI-Agenten">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-graph.fabus961.chatgpt.site/#site","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-graph.fabus961.chatgpt.site/#language","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","sameAs":"https://github.com/fabus961/kern","description":"Kern beschreibt Programme als typisierte Datenflussgraphen in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-graph.fabus961.chatgpt.site/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.0.0","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"}},{"@type":"WebPage","@id":"https://kern-graph.fabus961.chatgpt.site/operationen/#page","name":"Kern – Alle 30 Operationen mit ausführbaren Beispielen","headline":"Kern – Alle 30 Operationen mit ausführbaren Beispielen","url":"https://kern-graph.fabus961.chatgpt.site/operationen/","inLanguage":"de","isPartOf":{"@id":"https://kern-graph.fabus961.chatgpt.site/#site"},"about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"},"description":"Suche eine Kern-Operation, ändere die Eingaben im Graphen und prüfe das Ergebnis. Kopiere das vollständige JSON-Programm mit seinen Testfällen.","image":"https://kern-graph.fabus961.chatgpt.site/assets/share.jpg"}]}</script>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+
+<link rel="stylesheet" href="/operations.css"><script type="module" src="/operations.js"></script></head><body class="subpage reference">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 40"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.71 1.27 3.38.98.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.79.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.54-.84l11.34 7.2a1 1 0 0 1 0 1.68l-11.34 7.2A1 1 0 0 1 6 19.2Z" fill="currentColor"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3.5-2-6.5-2-10-1v14c3.5-1 6.5-1 10 1 3.5-2 6.5-2 10-1V5c-3.5-1-6.5-1-10 1v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5.2A2.2 2.2 0 0 0 13.3 3H5.2A2.2 2.2 0 0 0 3 5.2v8.1a2.2 2.2 0 0 0 2.2 2.2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.6 5-5.6 14 0 19 5.6-5 5.6-14 0-19Z"/></symbol>
+    <symbol id="console" viewBox="0 0 24 24"><path d="m3 6 6 6-6 6m9 0h9"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+    <symbol id="nodes" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 12c5 0 2-7 7-7m-7 7c5 0 2 7 7 7"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-16a3.5 3.5 0 0 1 0 7m1 2.5a7 7 0 0 1 5 6.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+<a class="skip" href="#main">Zum Inhalt</a>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg><use href="#mark"/></svg>Kern</a>
+<div class="tools"><a id="language" href="/en/operations/" hreflang="en" aria-label="Switch to English" title="Switch to English"><svg><use href="#globe"/></svg><span>DE</span></a>
+<a class="btn small" href="/#playground"><svg><use href="#play"/></svg>Playground</a></div>
+</div></header>
+<main id="main">
+
+
+<div class="eyebrow"><svg><use href="#nodes"/></svg>Sprachreferenz · Kern 1.0.0</div>
+<h1>Operationen</h1>
+<p class="op-lead" hidden>Wähle eine Operation und ändere die Eingaben direkt im Graphen.</p>
+<noscript><p>Öffne das Programm für die Beispiele und Tests. Mit JavaScript kannst du die Eingaben im Graphen ändern.</p></noscript>
+<div class="op-layout">
+  <aside>
+    <button class="op-toggle" hidden aria-controls="op-list" aria-expanded="false">Operation wählen</button>
+    <div id="op-list">
+      <label class="op-search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Operation suchen" placeholder="Operation suchen" autocomplete="off">
+        <span role="status"></span>
+      </label>
+
+    <div class="op-group"><h3>Zahlen</h3>
+      <div><a href="#add">add</a><a href="#sub">sub</a><a href="#mul">mul</a><a href="#div">div</a><a href="#mod">mod</a><a href="#min">min</a><a href="#max">max</a><a href="#abs">abs</a><a href="#floor">floor</a><a href="#ceil">ceil</a><a href="#round">round</a></div>
+    </div>
+    <div class="op-group"><h3>Vergleiche</h3>
+      <div><a href="#gt">gt</a><a href="#ge">ge</a><a href="#lt">lt</a><a href="#le">le</a><a href="#eq">eq</a><a href="#ne">ne</a></div>
+    </div>
+    <div class="op-group"><h3>Logik</h3>
+      <div><a href="#and">and</a><a href="#or">or</a><a href="#not">not</a><a href="#if">if</a></div>
+    </div>
+    <div class="op-group"><h3>Text und Listen</h3>
+      <div><a href="#concat">concat</a><a href="#len">len</a><a href="#at">at</a><a href="#sum">sum</a><a href="#range">range</a></div>
+    </div>
+    <div class="op-group"><h3>Funktionen</h3>
+      <div><a href="#call">call</a><a href="#map">map</a><a href="#filter">filter</a><a href="#fold">fold</a></div>
+    </div>
+      <p class="op-empty" hidden>Kein Treffer. Versuche „round“ oder „Liste“.</p>
+    </div>
+  </aside>
+  <div class="op-entries">
+    <article id="add" aria-labelledby="name-add">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-add">add</h2>
+        <code>num num → num</code>
+        <p>Addiert zwei Zahlen.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["add","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num","b":"num"},
+  "let": {"result":["add","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":7,"b":5},
+      "out": {"value":12}
+    },
+    {
+      "in": {"a":-5,"b":5},
+      "out": {"value":0}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="sub" aria-labelledby="name-sub">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-sub">sub</h2>
+        <code>num num → num</code>
+        <p>Zieht die zweite Zahl von der ersten ab.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["sub","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num","b":"num"},
+  "let": {"result":["sub","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":7,"b":5},
+      "out": {"value":2}
+    },
+    {
+      "in": {"a":5,"b":7},
+      "out": {"value":-2}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="mul" aria-labelledby="name-mul">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-mul">mul</h2>
+        <code>num num → num</code>
+        <p>Multipliziert zwei Zahlen.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["mul","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num","b":"num"},
+  "let": {"result":["mul","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":-4,"b":3},
+      "out": {"value":-12}
+    },
+    {
+      "in": {"a":4,"b":0},
+      "out": {"value":0}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="div" aria-labelledby="name-div">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-div">div</h2>
+        <code>num num → num</code>
+        <p>Teilt die erste Zahl durch die zweite. Der Divisor darf nicht null sein.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["div","$a","$divisor"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num","divisor":"num"},
+  "let": {
+    "result": ["div","$a","$divisor"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":51,"divisor":10},
+      "out": {"value":5.1}
+    },
+    {
+      "in": {"a":-9,"divisor":2},
+      "out": {"value":-4.5}
+    },
+    {
+      "in": {"a":0,"divisor":2},
+      "out": {"value":0}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="mod" aria-labelledby="name-mod">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-mod">mod</h2>
+        <code>num num → num</code>
+        <p>Berechnet den Rest einer Division. Ein Rest ungleich null hat das Vorzeichen der ersten Zahl.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["mod","$a","$divisor"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num","divisor":"num"},
+  "let": {
+    "result": ["mod","$a","$divisor"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":-7,"divisor":3},
+      "out": {"value":-1}
+    },
+    {
+      "in": {"a":7,"divisor":-3},
+      "out": {"value":1}
+    },
+    {
+      "in": {"a":6,"divisor":3},
+      "out": {"value":0}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="min" aria-labelledby="name-min">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-min">min</h2>
+        <code>num num → num</code>
+        <p>Gibt die kleinere der beiden Zahlen zurück.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["min","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num","b":"num"},
+  "let": {"result":["min","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":9,"b":4},
+      "out": {"value":4}
+    },
+    {
+      "in": {"a":-8,"b":2},
+      "out": {"value":-8}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="max" aria-labelledby="name-max">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-max">max</h2>
+        <code>num num → num</code>
+        <p>Gibt die größere der beiden Zahlen zurück.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["max","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num","b":"num"},
+  "let": {"result":["max","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":9,"b":4},
+      "out": {"value":9}
+    },
+    {
+      "in": {"a":-8,"b":2},
+      "out": {"value":2}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="abs" aria-labelledby="name-abs">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-abs">abs</h2>
+        <code>num → num</code>
+        <p>Gibt den Betrag einer Zahl zurück, also ihren Abstand von null.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["abs","$x"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"x":"num"},
+  "let": {"result":["abs","$x"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"x":-4.5},
+      "out": {"value":4.5}
+    },
+    {
+      "in": {"x":0},
+      "out": {"value":0}
+    },
+    {
+      "in": {"x":4.5},
+      "out": {"value":4.5}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="floor" aria-labelledby="name-floor">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-floor">floor</h2>
+        <code>num → num</code>
+        <p>Rundet auf die nächstkleinere ganze Zahl ab. Ganze Zahlen bleiben gleich.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["floor","$x"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"x":"num"},
+  "let": {"result":["floor","$x"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"x":-1.2},
+      "out": {"value":-2}
+    },
+    {
+      "in": {"x":1.8},
+      "out": {"value":1}
+    },
+    {
+      "in": {"x":2},
+      "out": {"value":2}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="ceil" aria-labelledby="name-ceil">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-ceil">ceil</h2>
+        <code>num → num</code>
+        <p>Rundet auf die nächstgrößere ganze Zahl auf. Ganze Zahlen bleiben gleich.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["ceil","$x"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"x":"num"},
+  "let": {"result":["ceil","$x"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"x":5.1},
+      "out": {"value":6}
+    },
+    {
+      "in": {"x":-1.8},
+      "out": {"value":-1}
+    },
+    {
+      "in": {"x":2},
+      "out": {"value":2}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="round" aria-labelledby="name-round">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-round">round</h2>
+        <code>num → num</code>
+        <p>Rundet zur nächsten ganzen Zahl. Genau in der Mitte gewinnt die größere Zahl, etwa −1 bei −1,5.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["round","$x"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"x":"num"},
+  "let": {"result":["round","$x"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"x":-1.5},
+      "out": {"value":-1}
+    },
+    {
+      "in": {"x":1.5},
+      "out": {"value":2}
+    },
+    {
+      "in": {"x":1.4},
+      "out": {"value":1}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="gt" aria-labelledby="name-gt">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-gt">gt</h2>
+        <code>num num → bool</code>
+        <p>Ist die erste Zahl größer als die zweite? Bei Gleichstand ist das Ergebnis false.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["gt","$sizeMB","$limit"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"sizeMB":"num","limit":"num"},
+  "let": {
+    "result": ["gt","$sizeMB","$limit"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"sizeMB":51,"limit":50},
+      "out": {"value":true}
+    },
+    {
+      "in": {"sizeMB":50,"limit":50},
+      "out": {"value":false}
+    },
+    {
+      "in": {"sizeMB":49,"limit":50},
+      "out": {"value":false}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="ge" aria-labelledby="name-ge">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-ge">ge</h2>
+        <code>num num → bool</code>
+        <p>Ist die erste Zahl größer als die zweite oder gleich groß?</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["ge","$sizeMB","$limit"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"sizeMB":"num","limit":"num"},
+  "let": {
+    "result": ["ge","$sizeMB","$limit"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"sizeMB":50,"limit":50},
+      "out": {"value":true}
+    },
+    {
+      "in": {"sizeMB":49,"limit":50},
+      "out": {"value":false}
+    },
+    {
+      "in": {"sizeMB":51,"limit":50},
+      "out": {"value":true}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="lt" aria-labelledby="name-lt">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-lt">lt</h2>
+        <code>num num → bool</code>
+        <p>Ist die erste Zahl kleiner als die zweite? Bei Gleichstand ist das Ergebnis false.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["lt","$sizeMB","$limit"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"sizeMB":"num","limit":"num"},
+  "let": {
+    "result": ["lt","$sizeMB","$limit"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"sizeMB":49,"limit":50},
+      "out": {"value":true}
+    },
+    {
+      "in": {"sizeMB":50,"limit":50},
+      "out": {"value":false}
+    },
+    {
+      "in": {"sizeMB":51,"limit":50},
+      "out": {"value":false}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="le" aria-labelledby="name-le">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-le">le</h2>
+        <code>num num → bool</code>
+        <p>Ist die erste Zahl kleiner als die zweite oder gleich groß?</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["le","$sizeMB","$limit"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"sizeMB":"num","limit":"num"},
+  "let": {
+    "result": ["le","$sizeMB","$limit"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"sizeMB":50,"limit":50},
+      "out": {"value":true}
+    },
+    {
+      "in": {"sizeMB":51,"limit":50},
+      "out": {"value":false}
+    },
+    {
+      "in": {"sizeMB":49,"limit":50},
+      "out": {"value":true}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="eq" aria-labelledby="name-eq">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-eq">eq</h2>
+        <code>T T → bool</code>
+        <p>Prüft zwei Werte desselben Typs auf Gleichheit. Bei Listen zählen Länge, Werte und Reihenfolge.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["eq","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num[]","b":"num[]"},
+  "let": {"result":["eq","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":[1,2],"b":[1,2]},
+      "out": {"value":true}
+    },
+    {
+      "in": {"a":[1,2],"b":[2,1]},
+      "out": {"value":false}
+    },
+    {
+      "in": {"a":[],"b":[1]},
+      "out": {"value":false}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="ne" aria-labelledby="name-ne">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-ne">ne</h2>
+        <code>T T → bool</code>
+        <p>Prüft zwei Werte desselben Typs auf Ungleichheit. Schon eine andere Reihenfolge macht Listen ungleich.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["ne","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"num[]","b":"num[]"},
+  "let": {"result":["ne","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":[1,2],"b":[2,1]},
+      "out": {"value":true}
+    },
+    {
+      "in": {"a":[1,2],"b":[1,2]},
+      "out": {"value":false}
+    },
+    {
+      "in": {"a":[1],"b":[]},
+      "out": {"value":true}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="and" aria-labelledby="name-and">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-and">and</h2>
+        <code>bool bool → bool</code>
+        <p>Ergibt true, wenn beide Werte wahr sind. Ist der erste falsch, überspringt Kern den zweiten.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["and","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"bool","b":"bool"},
+  "let": {"result":["and","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":true,"b":false},
+      "out": {"value":false}
+    },
+    {
+      "in": {"a":true,"b":true},
+      "out": {"value":true}
+    },
+    {
+      "in": {"a":false,"b":true},
+      "out": {"value":false}
+    },
+    {
+      "in": {"a":false,"b":false},
+      "out": {"value":false}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="or" aria-labelledby="name-or">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-or">or</h2>
+        <code>bool bool → bool</code>
+        <p>Ergibt true, wenn mindestens ein Wert wahr ist. Ist der erste wahr, überspringt Kern den zweiten.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["or","$a","$b"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"a":"bool","b":"bool"},
+  "let": {"result":["or","$a","$b"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"a":false,"b":true},
+      "out": {"value":true}
+    },
+    {
+      "in": {"a":false,"b":false},
+      "out": {"value":false}
+    },
+    {
+      "in": {"a":true,"b":false},
+      "out": {"value":true}
+    },
+    {
+      "in": {"a":true,"b":true},
+      "out": {"value":true}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="not" aria-labelledby="name-not">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-not">not</h2>
+        <code>bool → bool</code>
+        <p>Kehrt einen Wahrheitswert um. Aus true wird false und umgekehrt.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["not","$x"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"x":"bool"},
+  "let": {"result":["not","$x"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"x":true},
+      "out": {"value":false}
+    },
+    {
+      "in": {"x":false},
+      "out": {"value":true}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="if" aria-labelledby="name-if">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-if">if</h2>
+        <code>bool T T → T</code>
+        <p>Wählt bei true den zweiten Wert, sonst den dritten. Kern berechnet nur den gewählten Zweig.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["if","$chunked","$parts","$direct"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {
+    "chunked": "bool",
+    "parts": "num",
+    "direct": "num"
+  },
+  "let": {
+    "result": [
+      "if",
+      "$chunked",
+      "$parts",
+      "$direct"
+    ]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {
+        "chunked": true,
+        "parts": 6,
+        "direct": 1
+      },
+      "out": {"value":6}
+    },
+    {
+      "in": {
+        "chunked": false,
+        "parts": 6,
+        "direct": 1
+      },
+      "out": {"value":1}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="concat" aria-labelledby="name-concat">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-concat">concat</h2>
+        <code>str str → str</code>
+        <p>Hängt den zweiten Text direkt an den ersten an. Leerzeichen bleiben erhalten.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["concat","$left","$right"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"left":"str","right":"str"},
+  "let": {
+    "result": ["concat","$left","$right"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"left":"Kern","right":" 1"},
+      "out": {"value":"Kern 1"}
+    },
+    {
+      "in": {"left":"$","right":"x"},
+      "out": {"value":"$x"}
+    },
+    {
+      "in": {"left":"","right":"OK"},
+      "out": {"value":"OK"}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="len" aria-labelledby="name-len">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-len">len</h2>
+        <code>T[] → num</code>
+        <p>Zählt die Elemente einer Liste. Eine leere Liste hat die Länge 0.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["len","$items"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"items":"bool[]"},
+  "let": {"result":["len","$items"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"items":[true,false,true]},
+      "out": {"value":3}
+    },
+    {
+      "in": {"items":[]},
+      "out": {"value":0}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="at" aria-labelledby="name-at">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-at">at</h2>
+        <code>T[] num → T</code>
+        <p>Liest ein Element aus der Liste. Der erste Index ist 0.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["at","$items","$index"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"items":"str[]","index":"num"},
+  "let": {
+    "result": ["at","$items","$index"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {
+        "items": ["A","B","C"],
+        "index": 1
+      },
+      "out": {"value":"B"}
+    },
+    {
+      "in": {
+        "items": ["A","B"],
+        "index": 0
+      },
+      "out": {"value":"A"}
+    },
+    {
+      "in": {
+        "items": ["A","$x"],
+        "index": 1
+      },
+      "out": {"value":"$x"}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="sum" aria-labelledby="name-sum">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-sum">sum</h2>
+        <code>num[] → num</code>
+        <p>Addiert die Zahlen einer Liste. Eine leere Liste ergibt 0.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["sum","$items"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"items":"num[]"},
+  "let": {"result":["sum","$items"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"items":[2,3,11]},
+      "out": {"value":16}
+    },
+    {
+      "in": {"items":[]},
+      "out": {"value":0}
+    },
+    {
+      "in": {"items":[-4,1]},
+      "out": {"value":-3}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="range" aria-labelledby="name-range">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-range">range</h2>
+        <code>num → num[]</code>
+        <p>Erzeugt n ganze Zahlen ab 0. Der Wert n selbst bleibt außen vor.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["range","$n"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"n":"num"},
+  "let": {"result":["range","$n"]},
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"n":4},
+      "out": {"value":[0,1,2,3]}
+    },
+    {
+      "in": {"n":0},
+      "out": {"value":[]}
+    },
+    {
+      "in": {"n":1},
+      "out": {"value":[0]}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="call" aria-labelledby="name-call">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-call">call</h2>
+        <code>fn ... → return</code>
+        <p>Ruft eine lokale Funktion einmal auf. Hier zieht spend die Kosten vom Budget ab.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["call","spend","$budget","$cost"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"budget":"num","cost":"num"},
+  "fn": {
+    "spend": {
+      "params": [
+        ["balance","num"],
+        ["cost","num"]
+      ],
+      "let": {
+        "after": ["sub","$balance","$cost"]
+      },
+      "return": "$after"
+    }
+  },
+  "let": {
+    "result": [
+      "call",
+      "spend",
+      "$budget",
+      "$cost"
+    ]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"budget":100,"cost":20},
+      "out": {"value":80}
+    },
+    {
+      "in": {"budget":10,"cost":25},
+      "out": {"value":-15}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="map" aria-labelledby="name-map">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-map">map</h2>
+        <code>fn T[] → U[]</code>
+        <p>Wendet eine Funktion auf jedes Element an. Hier prüft positive jede Zahl auf einen Wert über 0.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["map","positive","$items"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"items":"num[]"},
+  "fn": {
+    "positive": {
+      "params": [["x","num"]],
+      "let": {"ok":["gt","$x",0]},
+      "return": "$ok"
+    }
+  },
+  "let": {
+    "result": ["map","positive","$items"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"items":[-2,0,3]},
+      "out": {"value":[false,false,true]}
+    },
+    {
+      "in": {"items":[]},
+      "out": {"value":[]}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="filter" aria-labelledby="name-filter">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-filter">filter</h2>
+        <code>fn T[] → T[]</code>
+        <p>Behält alle Elemente, für die die Funktion true ergibt. Hier bleiben die positiven Zahlen in ihrer Reihenfolge.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["filter","positive","$items"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"items":"num[]"},
+  "fn": {
+    "positive": {
+      "params": [["x","num"]],
+      "let": {"ok":["gt","$x",0]},
+      "return": "$ok"
+    }
+  },
+  "let": {
+    "result": ["filter","positive","$items"]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {"items":[4,-1,0,2]},
+      "out": {"value":[4,2]}
+    },
+    {
+      "in": {"items":[]},
+      "out": {"value":[]}
+    },
+    {
+      "in": {"items":[-1,0]},
+      "out": {"value":[]}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <article id="fold" aria-labelledby="name-fold">
+      <div class="op-intro">
+        <h2 tabindex="-1" id="name-fold">fold</h2>
+        <code>fn T[] U → U</code>
+        <p>Verarbeitet die Liste von links nach rechts. Hier zieht spend jeden Betrag vom Restbudget ab.</p>
+      </div>
+      <details class="op-code">
+        <summary><code>["fold","spend","$costs","$budget"]</code><span>Programm</span></summary>
+        <pre tabindex="0"><code>{
+  "kern": 1,
+  "in": {"costs":"num[]","budget":"num"},
+  "fn": {
+    "spend": {
+      "params": [
+        ["balance","num"],
+        ["cost","num"]
+      ],
+      "let": {
+        "after": ["sub","$balance","$cost"]
+      },
+      "return": "$after"
+    }
+  },
+  "let": {
+    "result": [
+      "fold",
+      "spend",
+      "$costs",
+      "$budget"
+    ]
+  },
+  "out": {"value":"$result"},
+  "tests": [
+    {
+      "in": {
+        "costs": [20,35],
+        "budget": 100
+      },
+      "out": {"value":45}
+    },
+    {
+      "in": {"costs":[],"budget":50},
+      "out": {"value":50}
+    },
+    {
+      "in": {"costs":[60],"budget":50},
+      "out": {"value":-10}
+    }
+  ]
+}</code></pre>
+      </details>
+    </article>
+    <p class="op-note" hidden>Kern berechnet das Ergebnis lokal im Browser. <a href="/editor.html">Editor öffnen ↗</a></p>
+  </div>
+</div>
+<div class="op-demo" hidden>
+  <div class="op-graph">
+    <div class="op-inputs"></div>
+    <svg class="op-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="op-node" aria-hidden="true"></div>
+    <div class="op-line"></div>
+    <div class="op-output">
+      <div>Ergebnis<small></small></div>
+      <output></output>
+    </div>
+  </div>
+  <div id="op-error" role="status"></div>
+  <div class="op-tests">
+    <div class="op-test-heading">
+      <strong>Testfälle</strong>
+      <button class="op-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Zurücksetzen</button>
+    </div>
+    <div class="op-presets"></div>
+  </div>
+</div>
+<button class="op-copy" hidden><svg><use href="#copy"/></svg>Programm kopieren</button>
+<div id="toast" role="status"></div>
+<a class="btn" href="/">Zurück zu Kern</a>
+</main>
+<footer><div class="wrap">
+    <a class="brand" href="/"><svg><use href="#mark"/></svg>Kern</a>
+    <a href="/marke/">Marke</a>
+    <a href="https://kern-graph.fabus961.chatgpt.site/impressum/">Impressum</a>
+    <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT-Lizenz</a>
+    <a href="https://github.com/fabus961/kern/blob/main/SECURITY.md">Sicherheit</a>
+    <a href="https://github.com/fabus961/kern-website">Website-Code</a>
+    <a href="https://github.com/fabus961/kern" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+  </div></footer></body></html>

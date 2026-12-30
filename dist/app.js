@@ -274,7 +274,7 @@ document.addEventListener('focusin', (event) => {
   if (!event.target.closest('#navigation, #toggle')) openMenu(false)
 })
 window.matchMedia('(max-width: 840px)').addEventListener('change', () => openMenu(false))
-const nav = all('nav a')
+const nav = all('nav a[href^="#"]')
 function updateNav() {
   const above = nav.filter((link) => $(link.hash).getBoundingClientRect().top <= window.innerHeight * 0.32)
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4

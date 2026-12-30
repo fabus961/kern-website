@@ -49,6 +49,14 @@ Bei ungültiger Eingabe markiert `aria-invalid` das Feld. Ein konkreter Korrektu
 
 Die separate Patch-Demo zeigt eine alte und eine vorgeschlagene Anweisung mit Minus und Plus. **Ab 50 MB** scheitert am Grenzfall. **Über 50 MB** besteht alle fünf Tests. Beide Varianten verwenden das ursprüngliche Programm als Ausgangspunkt.
 
+## Operationen im Graphen ausprobieren
+
+Die [Sprachreferenz](../../dist/operationen/index.html) verbindet den Operationsnamen mit der Signatur und einem ausführbaren Beispiel. Auf breiten Bildschirmen steht links das Suchfeld mit den nach Themen geordneten Operationen. Bis 840 px Breite öffnet **Operation wählen** diese Liste. Ein exakter Name wie `gt` hat Vorrang vor Treffern im Text. Eingabe öffnet den ersten Treffer. Der Link zur anderen Sprache behält die gewählte Operation im URL-Fragment.
+
+Der Graph führt von den Eingabefeldern über die Operation zum Ergebnis. Bis 600 px läuft der Datenfluss von oben nach unten. Zahlen erlauben ein Dezimalkomma oder einen Punkt. Listen verwenden die JSON-Schreibweise mit Dezimalpunkt. Textfelder übernehmen auch Leerzeichen und führende Dollarzeichen. Bei einer ungültigen Eingabe verschwindet das vorige Ergebnis und ein Hinweis erklärt die Korrektur.
+
+Unter **Testfälle** lädt jede Schaltfläche die angezeigten Eingaben. **Zurücksetzen** lädt den ersten Fall. **Programm** öffnet den gesamten Quelltext. **Programm kopieren** übernimmt das ursprüngliche Beispiel mit allen Testfällen. Die aktuellen Eingaben verändern diese Vorlage nicht. Ohne JavaScript sind die Signaturen, Erklärungen und Programme für alle Operationen untereinander lesbar.
+
 ## Responsive Verhalten
 
 Alle Werte beziehen sich auf die Breite des Browserfensters in CSS-Pixeln. Bei mehreren passenden Regeln gilt die Kaskade des Stylesheets.

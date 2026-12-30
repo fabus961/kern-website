@@ -38,7 +38,7 @@ export function guide(en) {
 <h2>Read the execution trace</h2>
 <p>Open <strong>Protokoll</strong>. The comparison <code>gt</code> returns true. The next two nodes divide 51 by 10 and round 5.1 up to 6. The final <code>if</code> selects 6. The command line returns the result and step count together.</p>
 <pre><code class="language-json">${result}</code></pre>
-<p>Try 50 MB. This time <code>if</code> selects 1. Kern skips <code>ratio</code> and <code>pieces</code>, so the same four-node program runs in two steps.</p>
+<p>Try 50 MB. This time <code>if</code> selects 1. Kern skips <code>ratio</code> and <code>pieces</code>, so the same four-node program runs in two steps. <a href="/en/operations/#gt">Try the comparison on its own</a> and change the limit.</p>
 
 <h2>Catch a change at the boundary</h2>
 <p>Paste this change into <strong>Patch</strong> and select <strong>Patch anwenden</strong>. The patch asks Kern to replace “greater than” with “greater than or equal to”.</p>
@@ -59,7 +59,7 @@ export function guide(en) {
 <h2>Welche Knoten werden ausgeführt?</h2>
 <p>Öffne <strong>Protokoll</strong>. Der Vergleich <code>gt</code> liefert <code>true</code>. Die nächsten beiden Knoten teilen 51 durch 10 und runden 5,1 auf 6 auf. Zum Schluss wählt <code>if</code> die 6 aus. Die Kommandozeile gibt Ergebnis und Schrittzahl zusammen aus.</p>
 <pre><code class="language-json">${result}</code></pre>
-<p>Probiere jetzt 50 MB. Diesmal wählt <code>if</code> den Wert 1. Kern überspringt <code>ratio</code> und <code>pieces</code>. Für dasselbe Programm mit vier Knoten genügen zwei Schritte.</p>
+<p>Probiere jetzt 50 MB. Diesmal wählt <code>if</code> den Wert 1. Kern überspringt <code>ratio</code> und <code>pieces</code>. Für dasselbe Programm mit vier Knoten genügen zwei Schritte. <a href="/operationen/#gt">Teste den Vergleich einzeln</a> und ändere die Grenze.</p>
 
 <h2>Wie erkennt ein Test eine geänderte Grenze?</h2>
 <p>Füge diese Änderung unter <strong>Patch</strong> ein und klicke auf <strong>Patch anwenden</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>

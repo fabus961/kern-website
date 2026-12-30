@@ -1,0 +1,328 @@
+{
+  "add": {
+    "kern": 1,
+    "in": {"a":"num","b":"num"},
+    "let": {"result":["add","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":7,"b":5},"out":{"value":12}},
+      {"in":{"a":-5,"b":5},"out":{"value":0}}
+    ]
+  },
+  "sub": {
+    "kern": 1,
+    "in": {"a":"num","b":"num"},
+    "let": {"result":["sub","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":7,"b":5},"out":{"value":2}},
+      {"in":{"a":5,"b":7},"out":{"value":-2}}
+    ]
+  },
+  "mul": {
+    "kern": 1,
+    "in": {"a":"num","b":"num"},
+    "let": {"result":["mul","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":-4,"b":3},"out":{"value":-12}},
+      {"in":{"a":4,"b":0},"out":{"value":0}}
+    ]
+  },
+  "div": {
+    "kern": 1,
+    "in": {"a":"num","divisor":"num"},
+    "let": {"result":["div","$a","$divisor"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":51,"divisor":10},"out":{"value":5.1}},
+      {"in":{"a":-9,"divisor":2},"out":{"value":-4.5}},
+      {"in":{"a":0,"divisor":2},"out":{"value":0}}
+    ]
+  },
+  "mod": {
+    "kern": 1,
+    "in": {"a":"num","divisor":"num"},
+    "let": {"result":["mod","$a","$divisor"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":-7,"divisor":3},"out":{"value":-1}},
+      {"in":{"a":7,"divisor":-3},"out":{"value":1}},
+      {"in":{"a":6,"divisor":3},"out":{"value":0}}
+    ]
+  },
+  "min": {
+    "kern": 1,
+    "in": {"a":"num","b":"num"},
+    "let": {"result":["min","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":9,"b":4},"out":{"value":4}},
+      {"in":{"a":-8,"b":2},"out":{"value":-8}}
+    ]
+  },
+  "max": {
+    "kern": 1,
+    "in": {"a":"num","b":"num"},
+    "let": {"result":["max","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":9,"b":4},"out":{"value":9}},
+      {"in":{"a":-8,"b":2},"out":{"value":2}}
+    ]
+  },
+  "abs": {
+    "kern": 1,
+    "in": {"x":"num"},
+    "let": {"result":["abs","$x"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"x":-4.5},"out":{"value":4.5}},
+      {"in":{"x":0},"out":{"value":0}},
+      {"in":{"x":4.5},"out":{"value":4.5}}
+    ]
+  },
+  "floor": {
+    "kern": 1,
+    "in": {"x":"num"},
+    "let": {"result":["floor","$x"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"x":-1.2},"out":{"value":-2}},
+      {"in":{"x":1.8},"out":{"value":1}},
+      {"in":{"x":2},"out":{"value":2}}
+    ]
+  },
+  "ceil": {
+    "kern": 1,
+    "in": {"x":"num"},
+    "let": {"result":["ceil","$x"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"x":5.1},"out":{"value":6}},
+      {"in":{"x":-1.8},"out":{"value":-1}},
+      {"in":{"x":2},"out":{"value":2}}
+    ]
+  },
+  "round": {
+    "kern": 1,
+    "in": {"x":"num"},
+    "let": {"result":["round","$x"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"x":-1.5},"out":{"value":-1}},
+      {"in":{"x":1.5},"out":{"value":2}},
+      {"in":{"x":1.4},"out":{"value":1}}
+    ]
+  },
+  "gt": {
+    "kern": 1,
+    "in": {"sizeMB":"num","limit":"num"},
+    "let": {"result":["gt","$sizeMB","$limit"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"sizeMB":51,"limit":50},"out":{"value":true}},
+      {"in":{"sizeMB":50,"limit":50},"out":{"value":false}},
+      {"in":{"sizeMB":49,"limit":50},"out":{"value":false}}
+    ]
+  },
+  "ge": {
+    "kern": 1,
+    "in": {"sizeMB":"num","limit":"num"},
+    "let": {"result":["ge","$sizeMB","$limit"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"sizeMB":50,"limit":50},"out":{"value":true}},
+      {"in":{"sizeMB":49,"limit":50},"out":{"value":false}},
+      {"in":{"sizeMB":51,"limit":50},"out":{"value":true}}
+    ]
+  },
+  "lt": {
+    "kern": 1,
+    "in": {"sizeMB":"num","limit":"num"},
+    "let": {"result":["lt","$sizeMB","$limit"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"sizeMB":49,"limit":50},"out":{"value":true}},
+      {"in":{"sizeMB":50,"limit":50},"out":{"value":false}},
+      {"in":{"sizeMB":51,"limit":50},"out":{"value":false}}
+    ]
+  },
+  "le": {
+    "kern": 1,
+    "in": {"sizeMB":"num","limit":"num"},
+    "let": {"result":["le","$sizeMB","$limit"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"sizeMB":50,"limit":50},"out":{"value":true}},
+      {"in":{"sizeMB":51,"limit":50},"out":{"value":false}},
+      {"in":{"sizeMB":49,"limit":50},"out":{"value":true}}
+    ]
+  },
+  "eq": {
+    "kern": 1,
+    "in": {"a":"num[]","b":"num[]"},
+    "let": {"result":["eq","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":[1,2],"b":[1,2]},"out":{"value":true}},
+      {"in":{"a":[1,2],"b":[2,1]},"out":{"value":false}},
+      {"in":{"a":[],"b":[1]},"out":{"value":false}}
+    ]
+  },
+  "ne": {
+    "kern": 1,
+    "in": {"a":"num[]","b":"num[]"},
+    "let": {"result":["ne","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":[1,2],"b":[2,1]},"out":{"value":true}},
+      {"in":{"a":[1,2],"b":[1,2]},"out":{"value":false}},
+      {"in":{"a":[1],"b":[]},"out":{"value":true}}
+    ]
+  },
+  "and": {
+    "kern": 1,
+    "in": {"a":"bool","b":"bool"},
+    "let": {"result":["and","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":true,"b":false},"out":{"value":false}},
+      {"in":{"a":true,"b":true},"out":{"value":true}},
+      {"in":{"a":false,"b":true},"out":{"value":false}},
+      {"in":{"a":false,"b":false},"out":{"value":false}}
+    ]
+  },
+  "or": {
+    "kern": 1,
+    "in": {"a":"bool","b":"bool"},
+    "let": {"result":["or","$a","$b"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"a":false,"b":true},"out":{"value":true}},
+      {"in":{"a":false,"b":false},"out":{"value":false}},
+      {"in":{"a":true,"b":false},"out":{"value":true}},
+      {"in":{"a":true,"b":true},"out":{"value":true}}
+    ]
+  },
+  "not": {
+    "kern": 1,
+    "in": {"x":"bool"},
+    "let": {"result":["not","$x"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"x":true},"out":{"value":false}},
+      {"in":{"x":false},"out":{"value":true}}
+    ]
+  },
+  "if": {
+    "kern": 1,
+    "in": {"chunked":"bool","parts":"num","direct":"num"},
+    "let": {"result":["if","$chunked","$parts","$direct"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"chunked":true,"parts":6,"direct":1},"out":{"value":6}},
+      {"in":{"chunked":false,"parts":6,"direct":1},"out":{"value":1}}
+    ]
+  },
+  "concat": {
+    "kern": 1,
+    "in": {"left":"str","right":"str"},
+    "let": {"result":["concat","$left","$right"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"left":"Kern","right":" 1"},"out":{"value":"Kern 1"}},
+      {"in":{"left":"$","right":"x"},"out":{"value":"$x"}},
+      {"in":{"left":"","right":"OK"},"out":{"value":"OK"}}
+    ]
+  },
+  "len": {
+    "kern": 1,
+    "in": {"items":"bool[]"},
+    "let": {"result":["len","$items"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"items":[true,false,true]},"out":{"value":3}},
+      {"in":{"items":[]},"out":{"value":0}}
+    ]
+  },
+  "at": {
+    "kern": 1,
+    "in": {"items":"str[]","index":"num"},
+    "let": {"result":["at","$items","$index"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"items":["A","B","C"],"index":1},"out":{"value":"B"}},
+      {"in":{"items":["A","B"],"index":0},"out":{"value":"A"}},
+      {"in":{"items":["A","$x"],"index":1},"out":{"value":"$x"}}
+    ]
+  },
+  "sum": {
+    "kern": 1,
+    "in": {"items":"num[]"},
+    "let": {"result":["sum","$items"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"items":[2,3,11]},"out":{"value":16}},
+      {"in":{"items":[]},"out":{"value":0}},
+      {"in":{"items":[-4,1]},"out":{"value":-3}}
+    ]
+  },
+  "range": {
+    "kern": 1,
+    "in": {"n":"num"},
+    "let": {"result":["range","$n"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"n":4},"out":{"value":[0,1,2,3]}},
+      {"in":{"n":0},"out":{"value":[]}},
+      {"in":{"n":1},"out":{"value":[0]}}
+    ]
+  },
+  "call": {
+    "kern": 1,
+    "in": {"budget":"num","cost":"num"},
+    "fn": {"spend":{"params":[["balance","num"],["cost","num"]],"let":{"after":["sub","$balance","$cost"]},"return":"$after"}},
+    "let": {"result":["call","spend","$budget","$cost"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"budget":100,"cost":20},"out":{"value":80}},
+      {"in":{"budget":10,"cost":25},"out":{"value":-15}}
+    ]
+  },
+  "map": {
+    "kern": 1,
+    "in": {"items":"num[]"},
+    "fn": {"positive":{"params":[["x","num"]],"let":{"ok":["gt","$x",0]},"return":"$ok"}},
+    "let": {"result":["map","positive","$items"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"items":[-2,0,3]},"out":{"value":[false,false,true]}},
+      {"in":{"items":[]},"out":{"value":[]}}
+    ]
+  },
+  "filter": {
+    "kern": 1,
+    "in": {"items":"num[]"},
+    "fn": {"positive":{"params":[["x","num"]],"let":{"ok":["gt","$x",0]},"return":"$ok"}},
+    "let": {"result":["filter","positive","$items"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"items":[4,-1,0,2]},"out":{"value":[4,2]}},
+      {"in":{"items":[]},"out":{"value":[]}},
+      {"in":{"items":[-1,0]},"out":{"value":[]}}
+    ]
+  },
+  "fold": {
+    "kern": 1,
+    "in": {"costs":"num[]","budget":"num"},
+    "fn": {"spend":{"params":[["balance","num"],["cost","num"]],"let":{"after":["sub","$balance","$cost"]},"return":"$after"}},
+    "let": {"result":["fold","spend","$costs","$budget"]},
+    "out": {"value":"$result"},
+    "tests": [
+      {"in":{"costs":[20,35],"budget":100},"out":{"value":45}},
+      {"in":{"costs":[],"budget":50},"out":{"value":50}},
+      {"in":{"costs":[60],"budget":50},"out":{"value":-10}}
+    ]
+  }
+}
