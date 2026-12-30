@@ -80,6 +80,11 @@ footer{height:33px;border-top:1px solid var(--line);background:var(--bar);paddin
 header{flex-wrap:wrap;height:auto;min-height:57px;padding-block:6px}
 nav{overflow-x:auto}
 @media(min-width:841px){header{min-height:68px}}
+.listControls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.listControls input{min-width:0;width:12em;max-width:100%;flex:auto;background:var(--ground);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;padding:8px}
+.listControls span{font-variant-numeric:tabular-nums}
+.listControls input:focus-visible{outline:2px solid var(--mint)}
+#graph p button{display:block;margin-top:12px}
 footer a{color:var(--mint);font:500 13px system-ui;flex:none}footer{min-height:36px}@media(max-width:600px){footer{flex-wrap:wrap;height:auto;padding-block:9px}#state{min-width:0}}
 </style>
 </head>
@@ -1305,8 +1310,10 @@ function drawGraph(){
   g.replaceChildren();
   if(all>150||all===0){
     g.style.width=g.style.height='100%';
-    const msg=el('p','',all?'Für große Programme bitte das Protokoll verwenden.':'Das Programm gibt Konstanten aus.');
-    msg.style.padding='30px';g.append(msg);return;
+    const msg=el('p','',all?'Dieser Graph hat mehr als 150 Elemente.':'Das Programm gibt Konstanten aus.');
+    msg.style.padding='30px';g.append(msg);
+    if(all)msg.append(button('In der Liste suchen',()=>{view='list';renderView();$('list').querySelector('input').focus()}));
+    return;
   }
   const done=new Map(result.trace.map(x=>[x.id,x.value]));
   const ends=new Set(Object.values(p.out).filter(v=>typeof v==='string'&&v.startsWith('$')).map(v=>v.slice(1)));
@@ -1366,17 +1373,35 @@ function nodeList(panel){
   const values=new Map(result.trace.map(t=>[t.id,t.value]));
   const sources={...input,...result.sources};
   const rows=el('ul','nodeList');
-  for(const k of [...Object.keys(sources),...Object.keys(shape.nodes)]){
-    const node=Object.hasOwn(shape.nodes,k)?shape.nodes[k]:null;
-    const external=!node&&!Object.hasOwn(input,k);
-    const value=node?values.get(k):sources[k];
-    const label=node?node.op+(node.fn?' '+node.fn:''):external?'Laufzeit':'Eingabe';
-    const action=button(k,()=>node?locate(k):external?selectTab('context'):editInput(k));
-    const details=el('span','',label+' · '+(value===undefined?'übersprungen':fit(json(value),90)));
-    if(node)details.append(el('small','',node.deps.length?'Abhängig von '+node.deps.join(', '):'Keine Abhängigkeiten'));
-    const row=el('li');row.append(action,details);rows.append(row);
-  }
-  panel.append(el('h2','','Knoten und Abhängigkeiten'),rows);
+  const ids=[...Object.keys(sources),...Object.keys(shape.nodes)];
+  const controls=el('div','listControls'), search=el('input'), count=el('span');
+  search.type='search';search.placeholder='ID oder Operation';
+  search.setAttribute('aria-label','Nach ID oder Operation suchen');
+  count.setAttribute('role','status');
+  let offset=0;
+  const size=50, prev=button('Zurück',()=>page(offset-size)), next=button('Weiter',()=>page(offset+size));
+  const slice=button('Teilprogramm',()=>$('focus').onclick());
+  controls.append(search,count,prev,next,slice);
+  const page=start=>{
+    const term=search.value.toLowerCase().trim();
+    const matches=ids.filter(k=>k.toLowerCase().includes(term)||(Object.hasOwn(shape.nodes,k)&&shape.nodes[k].op.includes(term)));
+    offset=Math.max(0,Math.min(start,Math.floor((matches.length-1)/size)*size));
+    prev.disabled=!offset;next.disabled=offset+size>=matches.length;
+    count.textContent=matches.length?(offset+1)+'–'+Math.min(offset+size,matches.length)+' von '+matches.length:'Keine Treffer';
+    rows.replaceChildren();
+    for(const k of matches.slice(offset,offset+size)){
+      const node=Object.hasOwn(shape.nodes,k)?shape.nodes[k]:null;
+      const external=!node&&!Object.hasOwn(input,k);
+      const value=node?values.get(k):sources[k];
+      const label=node?node.op+(node.fn?' '+node.fn:''):external?'Laufzeit':'Eingabe';
+      const action=button(k,()=>node?locate(k):external?selectTab('context'):editInput(k));
+      const details=el('span','',label+' · '+(value===undefined?'übersprungen':fit(json(value),90)));
+      if(node)details.append(el('small','',node.deps.length?'Abhängig von '+node.deps.join(', '):'Keine Abhängigkeiten'));
+      const row=el('li');row.append(action,details);rows.append(row);
+    }
+  };
+  search.oninput=()=>page(0);page(0);
+  panel.append(el('h2','','Knoten und Abhängigkeiten'),controls,rows);
 }
 function renderView(){
   for(const b of $('views').querySelectorAll('[data-key]')){
