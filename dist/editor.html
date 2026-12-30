@@ -1444,6 +1444,8 @@ function nodeList(panel){
       const action=button(k,()=>node?locate(k):external?selectTab('context'):editInput(k));
       const details=el('span','',label+' · '+(value===undefined?'übersprungen':fit(json(value),90)));
       if(node)details.append(el('small','',node.deps.length?'Abhängig von '+node.deps.join(', '):'Keine Abhängigkeiten'));
+      details.id='node-description-'+k;
+      action.setAttribute('aria-describedby',details.id);
       const row=el('li');row.append(action,details);rows.append(row);
     }
   };
