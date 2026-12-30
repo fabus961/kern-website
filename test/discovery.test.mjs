@@ -81,7 +81,11 @@ test('The notice is excluded from discovery and contains only the supplied addre
 
 test('Both local usage guides pin the editor and release notes to the bundled revision', () => {
   for (const path of ['/', '/en/']) {
-    const faq = read(path).split('id="faq"')[1].split('</section>')[0]
+    const html = read(path)
+    assert.ok(html.includes('/blob/' + commit + '/CHANGELOG.md" id="version">v' + version + '</a>'))
+    assert.ok(html.includes('src="/app.js?rev=' + commit + '"'))
+    assert.ok(!read('/app.js').includes("$('#version').textContent"))
+    const faq = html.split('id="faq"')[1].split('</section>')[0]
     assert.ok(faq.includes('Kern ' + version))
     for (const page of ['CHANGELOG.md', 'docs/users/editor.md']) {
       assert.ok(faq.includes('/blob/' + commit + '/' + page + '"'))

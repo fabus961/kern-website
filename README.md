@@ -12,7 +12,7 @@ Unter [Operationen](dist/operationen/index.html) und [Operations](dist/en/operat
 
 [Benutzerhandbuch](https://github.com/fabus961/kern/blob/main/docs/users/README.md) · [KI-Dokumentation](https://github.com/fabus961/kern/blob/main/docs/ai/README.md) · [Roadmap](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
 
-Die Hinweise zur lokalen Nutzung auf beiden Startseiten verlinken das Änderungsprotokoll und das Editor-Handbuch des eingebetteten Kern-Commits. Die Versionsnummer stammt aus derselben Arbeitskopie wie die Laufzeit.
+Die Hinweise zur lokalen Nutzung auf beiden Startseiten verlinken das Änderungsprotokoll und das Editor-Handbuch des eingebetteten Kern-Commits. Schon im HTML stehen die Version und der Link zum zugehörigen Commit. Das Playground-Skript lässt die Versionsanzeige unverändert, auch wenn ein Cache kurzzeitig ältere Beispieldaten liefert.
 
 ## Markenhandbuch und Vorlagen
 

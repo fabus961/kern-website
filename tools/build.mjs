@@ -124,6 +124,7 @@ for (const page of pages) {
           .replace('{{metadata}}', metadata(page))
           .replace('{{switch}}', language(page))
           .replace('{{version}}', version)
+          .replaceAll('{{commit}}', commit)
           .replace('{{faq}}', faq(en))
           .replaceAll('{{learn}}', en ? '/en/learn/' : '/lernen/')
       : page.kind === 'brand' || page.kind === 'operations'

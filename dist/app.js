@@ -1,5 +1,4 @@
 import { programs, readInput, previewPatch } from './playground.js'
-import { version } from './kern/data.js'
 
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
@@ -285,7 +284,6 @@ function updateNav() {
 }
 window.addEventListener('scroll', updateNav, { passive: true })
 window.addEventListener('resize', updateNav)
-$('#version').textContent = 'v' + version
 selectExample()
 renderPatch()
 updateNav()
