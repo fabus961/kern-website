@@ -24,7 +24,7 @@ export function faq(en) {
         ],
         [
           'What can I run locally with Kern ' + version + '?',
-          'Run the CLI with Node.js or open the offline editor. The Python VM reads KERN 01 files. Turn on autosave to keep drafts in this browser. Export a session to take inputs and state to another device. Save unfinished patches separately as text. The <a href="' + revision + '/docs/decisions/ADR-007-isolation.md">experimental runner</a> supports private batches with limits. There is no public execution service. See the <a href="' + revision + '/CHANGELOG.md">release notes</a> and <a href="' + revision + '/docs/users/editor.md">editor guide</a>.',
+          'Run the CLI with Node.js or open the offline editor. The Python VM reads KERN 01 files. Turn on autosave to keep drafts in this browser. Choose Save and then Workspace to keep all tabs and unfinished patches in one file. A session holds one program, its inputs and its state. The <a href="' + revision + '/docs/decisions/ADR-007-isolation.md">experimental runner</a> supports private batches with limits. There is no public execution service. See the <a href="' + revision + '/CHANGELOG.md">release notes</a> and <a href="' + revision + '/docs/users/editor.md">editor guide</a>.',
         ],
         [
           'Does Kern make AI-generated code more reliable?',
@@ -60,7 +60,7 @@ export function faq(en) {
         ],
         [
           'Was kann ich mit Kern ' + version + ' lokal ausführen?',
-          'Starte die CLI mit Node.js oder öffne den Offline-Editor. Die Python-VM liest KERN-01-Dateien. Aktiviere Autosave, um Entwürfe in diesem Browser zu behalten. Für ein anderes Gerät exportiere eine Sitzung mit Eingaben und Zustand. Sichere offene Patches separat als Text. Der <a href="' + revision + '/docs/decisions/ADR-007-isolation.md">experimentelle Runner</a> begrenzt private Stapel. Es gibt keinen öffentlichen Ausführungsdienst. Mehr dazu im <a href="' + revision + '/CHANGELOG.md">Änderungsprotokoll</a> und im <a href="' + revision + '/docs/users/editor.md">Editor-Handbuch</a>.',
+          'Starte die CLI mit Node.js oder öffne den Offline-Editor. Die Python-VM liest KERN-01-Dateien. Aktiviere Autosave, um Entwürfe in diesem Browser zu behalten. Mit Speichern und Arbeitsbereich sicherst du alle Tabs samt offenen Patches in einer Datei. Eine Sitzung enthält ein einzelnes Programm mit Eingaben und Zustand. Der <a href="' + revision + '/docs/decisions/ADR-007-isolation.md">experimentelle Runner</a> begrenzt private Stapel. Es gibt keinen öffentlichen Ausführungsdienst. Mehr dazu im <a href="' + revision + '/CHANGELOG.md">Änderungsprotokoll</a> und im <a href="' + revision + '/docs/users/editor.md">Editor-Handbuch</a>.',
         ],
         [
           'Wird KI-generierter Code damit zuverlässiger?',

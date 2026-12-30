@@ -35,6 +35,8 @@ Die Navigation zeigt **Editor** zwischen Playground und Operationen. Von 841 bis
 
 Verwende einen Link zum Wechsel des Ortes und einen Button für eine Zustandsänderung am selben Ort. Der direkte Link zum Editor öffnet die vollständige Umgebung. **Offline-Editor herunterladen** speichert die eigenständige HTML-Datei ohne Website-Navigation. Die Beschriftung macht die Absicht deutlich.
 
+Die Auswahl **Speichern → Arbeitsbereich · JSON** im Editor exportiert alle offenen Programme. Die Datei enthält private Eingaben und auch unfertige Texte. Beim Öffnen bestätigt der Benutzer das Ersetzen des bisherigen Arbeitsbereichs. Teste den Abbruch mit einem offenen Entwurf.
+
 ## So reagiert der Playground
 
 Die Quellansicht ist ein fokussierbarer, scrollbarer Lesebereich. Der Dateiname zeigt JSON, **Trace** die tatsächlich berechneten Knoten und **Bytecode** jeweils bis zu zwölf Bytes pro Zeile. Die gewählte Ansicht bleibt beim Wechsel des Beispiels aktiv. Die Kopieraktion übernimmt die gerade angezeigte Fassung. **Im Editor weiterarbeiten** öffnet den vollständigen Editor im Dialog. Die [Übergabe](../../dist/editor-bridge.js) lädt ihn beim ersten Öffnen und hält ihn bis zum Seitenwechsel bereit. Beide Seiten prüfen die Herkunft und das sendende Fenster. Nur mitgelieferte Beispiele lassen sich auswählen. Die Eingaben gehen direkt an den Editor, ohne im Link zu erscheinen. Wer den Link in einem neuen Tab öffnet, erhält die Ausgangswerte des Beispiels.
