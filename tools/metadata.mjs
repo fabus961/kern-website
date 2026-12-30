@@ -1,0 +1,158 @@
+import { version } from '../dist/kern/data.js'
+
+export const origin = 'https://kern-graph.fabus961.chatgpt.site'
+export const repo = 'https://github.com/fabus961/kern'
+export const imprint = origin + '/impressum/'
+const image = origin + '/assets/share.jpg'
+
+export const pages = [
+  {
+    path: '/',
+    lang: 'de',
+    kind: 'home',
+    title: 'Kern – Open-Source-Programmiersprache für KI-Agenten',
+    description:
+      'Mit Kern schreiben KI-Agenten ausführbare JSON-Graphen. Teste Änderungen an einzelnen Knoten und prüfe den Ablauf im Browser – ohne Installation.',
+  },
+  {
+    path: '/en/',
+    lang: 'en',
+    kind: 'home',
+    title: 'Kern – Open-source programming language for AI agents',
+    description:
+      'Build typed JSON graphs with Kern. Run code in your browser, inspect the execution trace and test individual changes to a program before applying them.',
+  },
+  {
+    path: '/lernen/',
+    lang: 'de',
+    kind: 'guide',
+    title: 'Kern lernen – Upload-Planer mit JSON-Graph und Tests',
+    description:
+      'Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.',
+  },
+  {
+    path: '/en/learn/',
+    lang: 'en',
+    kind: 'guide',
+    title: 'Learn Kern – Build and test a JSON upload planner',
+    description:
+      'Write your first Kern program. Follow a file upload decision from input to output and use a boundary test to catch a faulty patch at 50 MB.',
+  },
+  {
+    path: '/editor',
+    lang: 'de',
+    kind: 'editor',
+    title: 'Kern-Editor – JSON-Graphen ausführen und testen',
+    description:
+      'Öffne Kern-Programme, bearbeite Knoten und prüfe Tests, Trace und Bytecode. Der Editor arbeitet lokal im Browser und lässt sich offline nutzen.',
+  },
+]
+
+export function metadata(page, revision = version) {
+  const { title, description, path, kind, lang } = page
+  const url = origin + path
+  const en = lang === 'en'
+  const localized = pages.filter((item) => item.kind === kind)
+  const alternates =
+    localized.length > 1 ? [...localized, { lang: 'x-default', path: localized[0].path }] : []
+  const main = { '@id': origin + '/#language' }
+  const site = { '@id': origin + '/#site' }
+  const graph = [
+    { '@type': 'WebSite', ...site, name: 'Kern', url: origin + '/', inLanguage: ['de', 'en'] },
+    {
+      '@type': 'ComputerLanguage',
+      ...main,
+      name: 'Kern',
+      url: origin + '/',
+      sameAs: repo,
+      description: en
+        ? 'Kern represents programs as typed dataflow graphs in JSON.'
+        : 'Kern beschreibt Programme als typisierte Datenflussgraphen in JSON.',
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': origin + '/#source',
+      name: 'Kern',
+      codeRepository: repo,
+      version: revision,
+      license: repo + '/blob/main/LICENSE',
+      programmingLanguage: 'JavaScript',
+      about: main,
+    },
+    {
+      '@type': kind === 'guide' ? 'TechArticle' : 'WebPage',
+      '@id': url + '#page',
+      name: title,
+      headline: title,
+      url,
+      inLanguage: lang,
+      isPartOf: site,
+      about: main,
+      description,
+      image,
+    },
+  ]
+  if (kind === 'editor')
+    graph.push({
+      '@type': 'WebApplication',
+      name: 'Kern-Editor',
+      url,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web',
+      softwareVersion: revision,
+      license: repo + '/blob/main/LICENSE',
+      isAccessibleForFree: true,
+      about: main,
+    })
+  const preview = en
+    ? 'Kern – A programming language for AI agents'
+    : 'Kern – eine Programmiersprache für KI-Agenten'
+  return [
+    '<title>' + title + '</title>',
+    '<meta name="description" content="' + description + '">',
+    '<meta name="robots" content="index,follow,max-image-preview:large">',
+    '<link rel="canonical" href="' + url + '">',
+    ...alternates.map(
+      (a) => '<link rel="alternate" hreflang="' + a.lang + '" href="' + origin + a.path + '">',
+    ),
+    ...Object.entries({
+      'og:type': kind === 'guide' ? 'article' : 'website',
+      'og:site_name': 'Kern',
+      'og:locale': en ? 'en_US' : 'de_DE',
+      'og:title': title,
+      'og:description': description,
+      'og:url': url,
+      'og:image': image,
+      'og:image:type': 'image/jpeg',
+      'og:image:width': '1200',
+      'og:image:height': '630',
+      'og:image:alt': preview,
+    }).map(([key, value]) => '<meta property="' + key + '" content="' + value + '">'),
+    ...Object.entries({ card: 'summary_large_image', title, description, image, 'image:alt': preview }).map(
+      ([key, value]) => '<meta name="twitter:' + key + '" content="' + value + '">',
+    ),
+    '<script type="application/ld+json">' +
+      JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c') +
+      '</script>',
+  ].join('\n  ')
+}
+
+// Only decorate the website copy of the upstream offline editor.
+export function editorPage(source, revision) {
+  const meta = metadata(
+    pages.find((p) => p.kind === 'editor'),
+    revision,
+  )
+  const html = source
+    .replace(/<title>[^<]+<\/title>/, meta)
+    .replace(
+      '</style>',
+      'footer a{color:var(--mint);font:500 13px system-ui;flex:none}footer{min-height:36px}@media(max-width:600px){footer{flex-wrap:wrap;height:auto;padding-block:9px}#state{min-width:0}}\n</style>',
+    )
+    .replace(
+      '</footer>',
+      '<i></i><a href="' + origin + '/">Kern</a><a href="' + imprint + '">Impressum</a></footer>',
+    )
+  if (!html.includes(imprint) || !html.includes(meta)) throw Error('Editor template changed')
+  return html
+}

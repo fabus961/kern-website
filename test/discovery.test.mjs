@@ -1,0 +1,80 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { pages, origin, imprint } from '../tools/metadata.mjs'
+import { commit, version } from '../dist/kern/data.js'
+import { test as check, run, patch } from '../dist/kern/kern.js'
+const file = (path) =>
+  new URL(
+    '../dist' + (path === '/editor' ? '/editor.html' : path) + (path.endsWith('/') ? 'index.html' : ''),
+    import.meta.url,
+  )
+const read = (path) => readFileSync(file(path), 'utf8')
+
+test('Sitemap, crawler rules and project references agree with the site', () => {
+  const map = read('/sitemap.xml')
+  const paths = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
+  assert.deepEqual(
+    paths,
+    pages.map((page) => origin + page.path),
+  )
+  assert.ok(!map.includes(imprint))
+  assert.ok(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'))
+  assert.ok(!read('/robots.txt').includes('Disallow: /'))
+  assert.ok(read('/llms.txt').includes(commit))
+  assert.ok(read('/llms.txt').includes(version))
+  assert.ok(!read('/llms.txt').includes(imprint))
+  assert.ok(readFileSync(file('/assets/share.jpg')).length > 1000)
+})
+
+for (const page of pages)
+  test('Static metadata, language targets and links – ' + page.path, () => {
+    const text = read(page.path)
+    assert.ok(text.includes('<html lang="' + page.lang + '"'))
+    assert.ok(text.includes('<title>' + page.title + '</title>'))
+    assert.ok(text.includes('<link rel="canonical" href="' + origin + page.path + '">'))
+    assert.match(text, /name="robots" content="index,follow/)
+    assert.ok(text.includes('href="' + imprint + '"'))
+    const json = JSON.parse(text.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
+    assert.ok(
+      json['@graph'].some((item) => item.url === origin + page.path && item.description === page.description),
+    )
+    if (page.kind !== 'editor') {
+      assert.equal((text.match(/<h1>/g) || []).length, 1)
+      for (const other of pages.filter((p) => p.kind === page.kind))
+        assert.ok(text.includes('hreflang="' + other.lang + '" href="' + origin + other.path + '"'))
+      assert.ok(text.includes('hreflang="x-default"'))
+    }
+    for (const match of text
+      .split('<body')[0]
+      .concat(text.slice(text.indexOf('<body')).split('<script>')[0])
+      .matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const url = new URL(match[1], origin + page.path)
+      if (url.origin !== origin || url.href === imprint) continue
+      assert.ok(existsSync(file(url.pathname)), match[1])
+      if (url.hash) assert.ok(read(url.pathname).includes('id="' + url.hash.slice(1) + '"'), match[1])
+    }
+  })
+test('The guide code, output, trace and rejected change are reproducible in both languages', () => {
+  for (const path of ['/lernen/', '/en/learn/']) {
+    const [p, result, changes] = [...read(path).matchAll(/<code class="language-json">([^<]+)<\/code>/g)].map(
+      (m) => JSON.parse(m[1]),
+    )
+    assert.equal(check(p).passed, 3)
+    assert.deepEqual(run(p, { sizeMB: 51 }), result)
+    assert.equal(run(p, { sizeMB: 50 }, { trace: true }).trace.length, 2)
+    assert.throws(() => patch(p, changes), { code: 'TEST' })
+  }
+})
+test('The notice is excluded from discovery and contains only the supplied address', () => {
+  const page = existsSync(file('/impressum/'))
+    ? read('/impressum/')
+    : execFileSync(process.execPath, ['tools/build.mjs', '--sample-notice'], {
+        encoding: 'utf8',
+        cwd: new URL('../', import.meta.url),
+      })
+  assert.match(page, /<meta name="robots" content="noindex,follow">/)
+  assert.match(page, /<address data-nosnippet>[^<]+(?:<br>[^<]+){3}<\/address>/)
+  assert.doesNotMatch(page, /mailto:|tel:/)
+})

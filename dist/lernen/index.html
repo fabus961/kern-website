@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kern lernen – Upload-Planer mit JSON-Graph und Tests</title>
+  <meta name="description" content="Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kern-graph.fabus961.chatgpt.site/lernen/">
+  <link rel="alternate" hreflang="de" href="https://kern-graph.fabus961.chatgpt.site/lernen/">
+  <link rel="alternate" hreflang="en" href="https://kern-graph.fabus961.chatgpt.site/en/learn/">
+  <link rel="alternate" hreflang="x-default" href="https://kern-graph.fabus961.chatgpt.site/lernen/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kern">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Kern lernen – Upload-Planer mit JSON-Graph und Tests">
+  <meta property="og:description" content="Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.">
+  <meta property="og:url" content="https://kern-graph.fabus961.chatgpt.site/lernen/">
+  <meta property="og:image" content="https://kern-graph.fabus961.chatgpt.site/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kern – eine Programmiersprache für KI-Agenten">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kern lernen – Upload-Planer mit JSON-Graph und Tests">
+  <meta name="twitter:description" content="Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.">
+  <meta name="twitter:image" content="https://kern-graph.fabus961.chatgpt.site/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Kern – eine Programmiersprache für KI-Agenten">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-graph.fabus961.chatgpt.site/#site","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-graph.fabus961.chatgpt.site/#language","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","sameAs":"https://github.com/fabus961/kern","description":"Kern beschreibt Programme als typisierte Datenflussgraphen in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-graph.fabus961.chatgpt.site/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.0.0","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"}},{"@type":"TechArticle","@id":"https://kern-graph.fabus961.chatgpt.site/lernen/#page","name":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","headline":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","url":"https://kern-graph.fabus961.chatgpt.site/lernen/","inLanguage":"de","isPartOf":{"@id":"https://kern-graph.fabus961.chatgpt.site/#site"},"about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"},"description":"Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.","image":"https://kern-graph.fabus961.chatgpt.site/assets/share.jpg"}]}</script>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head><body class="subpage">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 40"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.71 1.27 3.38.98.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.79.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.54-.84l11.34 7.2a1 1 0 0 1 0 1.68l-11.34 7.2A1 1 0 0 1 6 19.2Z" fill="currentColor"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3.5-2-6.5-2-10-1v14c3.5-1 6.5-1 10 1 3.5-2 6.5-2 10-1V5c-3.5-1-6.5-1-10 1v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5.2A2.2 2.2 0 0 0 13.3 3H5.2A2.2 2.2 0 0 0 3 5.2v8.1a2.2 2.2 0 0 0 2.2 2.2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.6 5-5.6 14 0 19 5.6-5 5.6-14 0-19Z"/></symbol>
+    <symbol id="console" viewBox="0 0 24 24"><path d="m3 6 6 6-6 6m9 0h9"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+    <symbol id="nodes" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 12c5 0 2-7 7-7m-7 7c5 0 2 7 7 7"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-16a3.5 3.5 0 0 1 0 7m1 2.5a7 7 0 0 1 5 6.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+<a class="skip" href="#main">Zum Inhalt</a>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg><use href="#mark"/></svg>Kern</a>
+<div class="tools"><a id="language" href="/en/learn/" hreflang="en" aria-label="Switch to English" title="Switch to English"><svg><use href="#globe"/></svg><span>DE</span></a>
+<a class="btn small" href="/#playground"><svg><use href="#play"/></svg>Playground</a></div>
+</div></header>
+<main id="main">
+<div class="eyebrow">Anleitung</div>
+<h1>Kern lernen am Beispiel eines Upload-Planers</h1>
+
+<h2>Was ist Kern?</h2>
+<p>Kern ist eine typisierte Datenflusssprache. Ein Programm ist ein JSON-Objekt, das Eingaben deklariert, Berechnungen benennt und Ausgaben festlegt. Über die ID kannst du eine einzelne Berechnung ändern. Auch ein KI-Agent kann diese Änderung vornehmen und die im Programm hinterlegten Tests ausführen.</p>
+
+<h2>Warum ergeben 51 MB sechs Teile?</h2>
+<p>Dieses Beispiel setzt positive Dateigrößen voraus. Bis einschließlich 50 MB bleibt eine Datei am Stück. Oberhalb dieser Grenze teilt der Planer die gesamte Datei in Blöcke von höchstens 10 MB auf. Bei 51 MB ergeben sich fünf volle Blöcke und ein Rest von 1 MB. Das Programm berechnet die Anzahl, ohne eine Datei hochzuladen.</p>
+<p>Füge das JSON im <a href="../editor.html">Offline-Editor</a> unter <strong>Programm</strong> ein. Trage unter <strong>Eingaben</strong> den Wert <code>{"sizeMB":51}</code> ein und klicke auf <strong>Ausführen</strong>.</p>
+<pre><code class="language-json">{
+  "kern": 1,
+  "in": {"sizeMB": "num"},
+  "let": {
+    "chunked": ["gt", "$sizeMB", 50],
+    "ratio": ["div", "$sizeMB", 10],
+    "pieces": ["ceil", "$ratio"],
+    "partCount": ["if", "$chunked", "$pieces", 1]
+  },
+  "out": {"partCount": "$partCount"},
+  "tests": [
+    {"in": {"sizeMB": 50}, "out": {"partCount": 1}},
+    {"in": {"sizeMB": 51}, "out": {"partCount": 6}},
+    {"in": {"sizeMB": 60}, "out": {"partCount": 6}}
+  ]
+}</code></pre>
+<p>Jeder Eintrag in <code>let</code> definiert einen Knoten. Das Dollarzeichen in <code>$sizeMB</code> verweist auf die Eingabe. Mit <code>$pieces</code> greifst du auf dieselbe Weise auf einen berechneten Wert zu. Alle drei Tests sollten bestehen.</p>
+
+<h2>Welche Knoten werden ausgeführt?</h2>
+<p>Öffne <strong>Protokoll</strong>. Der Vergleich <code>gt</code> liefert <code>true</code>. Die nächsten beiden Knoten teilen 51 durch 10 und runden 5,1 auf 6 auf. Zum Schluss wählt <code>if</code> die 6 aus. Die Kommandozeile gibt Ergebnis und Schrittzahl zusammen aus.</p>
+<pre><code class="language-json">{"out":{"partCount":6},"steps":4}</code></pre>
+<p>Probiere jetzt 50 MB. Diesmal wählt <code>if</code> den Wert 1. Kern überspringt <code>ratio</code> und <code>pieces</code>. Für dasselbe Programm mit vier Knoten genügen zwei Schritte.</p>
+
+<h2>Wie erkennt ein Test eine geänderte Grenze?</h2>
+<p>Füge diese Änderung unter <strong>Patch</strong> ein und klicke auf <strong>Patch anwenden</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>
+<pre><code class="language-json">[{
+  "id": "chunked",
+  "was": ["gt", "$sizeMB", 50],
+  "set": ["ge", "$sizeMB", 50]
+}]</code></pre>
+<p>Kern vergleicht die bisherige Anweisung mit <code>was</code> und führt die Tests mit der vorgeschlagenen Fassung aus. Genau 50 MB würden jetzt fünf Teile ergeben. Der erste Test erwartet einen Teil, deshalb weist Kern den Patch ab. Mit den beiden anderen Fällen allein wäre die Änderung unentdeckt geblieben.</p>
+<p>Der Typ <code>num</code> erlaubt auch null und negative Werte. Gib im <a href="../#playground">interaktiven Playground</a> die Werte <code>0</code> und <code>-1</code> ins Feld für die Dateigröße ein. Der <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">vollständige Upload-Planer</a> lehnt diese Größen ausdrücklich ab. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">Sprachreferenz</a> erklärt Funktionen, Operationen und Laufzeitgrenzen.</p>
+<a class="btn" href="/">Zurück zu Kern</a>
+</main>
+<footer><div class="wrap">
+    <a class="brand" href="/"><svg><use href="#mark"/></svg>Kern</a>
+    <a href="https://kern-graph.fabus961.chatgpt.site/impressum/">Impressum</a>
+    <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT-Lizenz</a>
+    <a href="https://github.com/fabus961/kern/blob/main/SECURITY.md">Sicherheit</a>
+    <a href="https://github.com/fabus961/kern-website">Website-Code</a>
+    <a href="https://github.com/fabus961/kern" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+  </div></footer></body></html>

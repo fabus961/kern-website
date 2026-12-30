@@ -1,0 +1,175 @@
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { join, dirname } from 'node:path'
+import { version, commit } from '../dist/kern/data.js'
+import { origin, pages, metadata, imprint, repo } from './metadata.mjs'
+import { guide } from './guide.mjs'
+import { faq } from './faq.mjs'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const template = readFileSync(join(root, 'src/home.html'), 'utf8')
+const check = process.argv.includes('--check')
+function output(path, body) {
+  const file = join(root, 'dist', path)
+  if (check) {
+    if (!existsSync(file) || readFileSync(file, 'utf8').replaceAll('\r\n', '\n') !== body)
+      throw Error('Stale ' + path + ' – npm run build')
+  } else {
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, body)
+  }
+}
+function localize(source, en) {
+  return source
+    .replace(
+      / data-en="([^"]*)"([^>]*)>([^<]*)</g,
+      (_, english, rest, german) => rest + '>' + (en ? english : german) + '<',
+    )
+    .replace(
+      /aria-label="([^"]+)" data-label="([^"]+)"/g,
+      (_, german, english) => 'aria-label="' + (en ? english : german) + '"',
+    )
+    .replaceAll('{{imprint}}', imprint)
+}
+function language(page) {
+  const next = pages.find((candidate) => candidate.kind === page.kind && candidate.lang !== page.lang)
+  const title = page.lang === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten'
+  return (
+    '<a id="language" href="' +
+    next.path +
+    '" hreflang="' +
+    next.lang +
+    '" aria-label="' +
+    title +
+    '" title="' +
+    title +
+    '"><svg><use href="#globe"/></svg><span>' +
+    page.lang.toUpperCase() +
+    '</span></a>'
+  )
+}
+function subpage(page, heading, content) {
+  const en = page.lang === 'en'
+  const legal = page.kind === 'imprint'
+  const home = en ? '/en/' : '/'
+  const head = legal
+    ? '<title>Impressum – Kern</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="' +
+      imprint +
+      '">'
+    : metadata(page)
+  const symbols = template.slice(
+    template.indexOf('<svg class="symbols"'),
+    template.indexOf('  <a class="skip"'),
+  )
+  const footer = localize(template.match(/<footer>[\s\S]*?<\/footer>/)[0], en).replace(
+    'href="#overview"',
+    'href="' + home + '"',
+  )
+  return `<!doctype html>
+<html lang="${page.lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${head}
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head><body class="subpage">
+${symbols}
+<a class="skip" href="#main">${en ? 'Skip to content' : 'Zum Inhalt'}</a>
+<header><div class="wrap bar">
+<a class="brand" href="${home}"><svg><use href="#mark"/></svg>Kern</a>
+<div class="tools">${legal ? '' : language(page)}
+<a class="btn small" href="${home}#playground"><svg><use href="#play"/></svg>Playground</a></div>
+</div></header>
+<main id="main">
+<div class="eyebrow">${legal ? 'Kern' : en ? 'Tutorial' : 'Anleitung'}</div>
+<h1>${heading}</h1>
+${content}
+<a class="btn" href="${home}">${en ? 'Back to Kern' : 'Zurück zu Kern'}</a>
+</main>
+${footer}</body></html>
+`
+}
+
+if (process.argv.includes('--sample-notice')) {
+  process.stdout.write(
+    notice({ name: 'Test Person', street: 'Example 1', city: '00000 Test', country: 'Example' }),
+  )
+  process.exit(0)
+}
+
+for (const page of pages) {
+  const en = page.lang === 'en'
+  if (page.kind === 'editor') {
+    const editor = readFileSync(join(root, 'dist/editor.html'), 'utf8')
+    if (!editor.includes(metadata(page)) || !editor.includes(imprint))
+      throw Error('Run npm run sync:kern to refresh editor metadata')
+    continue
+  }
+  const body =
+    page.kind === 'home'
+      ? localize(template, en)
+          .replace('<html lang="de">', '<html lang="' + page.lang + '">')
+          .replace('{{metadata}}', metadata(page))
+          .replace('{{switch}}', language(page))
+          .replace('{{version}}', version)
+          .replace('{{faq}}', faq(en))
+          .replaceAll('{{learn}}', en ? '/en/learn/' : '/lernen/')
+      : subpage(
+          page,
+          en ? 'Learn Kern by building an upload planner' : 'Kern lernen am Beispiel eines Upload-Planers',
+          guide(en),
+        )
+  if (/\{\{\w+\}\}|data-en=|data-label=/.test(body)) throw Error('Incomplete page ' + page.path)
+  output(page.path + 'index.html', body)
+}
+output(
+  'sitemap.xml',
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    pages.map((p) => '  <url><loc>' + origin + p.path + '</loc></url>').join('\n') +
+    '\n</urlset>\n',
+)
+output('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n')
+output(
+  'llms.txt',
+  `# Kern
+
+> Kern ${version} is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
+
+## Start here
+
+- [English overview and browser playground](${origin}/en/)
+- [Deutsch und interaktiver Playground](${origin}/)
+- [Build an upload planner](${origin}/en/learn/)
+- [Anleitung auf Deutsch](${origin}/lernen/)
+
+## Reference for the version running here
+
+- [Repository at the exact revision](${repo}/tree/${commit})
+- [Program generation rules](${origin}/kern/AI.md)
+- [JSON schema](${repo}/blob/${commit}/kern.schema.json)
+- [Technical reference](${repo}/blob/${commit}/docs/ai/reference.md)
+- [Machine-readable model context](${repo}/blob/${commit}/docs/ai/context.json)
+- [Bytecode specification](${repo}/blob/${commit}/BYTECODE.md)
+- [Limitations and research questions](${repo}/blob/main/ROADMAP.md)
+`,
+)
+
+// Public forks link to the operator's notice by URL. Only the hosting checkout renders personal data.
+function notice(operator) {
+  const address = ['name', 'street', 'city', 'country'].map((key) => {
+    const line = operator[key]
+    if (typeof line !== 'string' || !line.trim()) throw Error('Missing operator field ' + key)
+    return line.trim().replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  })
+  return subpage(
+    { kind: 'imprint', lang: 'de' },
+    'Impressum',
+    '<h2>Anbieter gemäß § 18 Abs. 1 MStV</h2><address data-nosnippet>' + address.join('<br>') + '</address>',
+  )
+}
+if (process.argv.includes('--operator')) {
+  output(
+    'impressum/index.html',
+    notice(JSON.parse(readFileSync(join(root, 'operator.private.json'), 'utf8'))),
+  )
+}
+console.log((check ? 'Checked' : 'Built') + ' Kern ' + version + ' · ' + pages.length + ' indexable pages')

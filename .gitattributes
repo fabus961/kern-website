@@ -3,3 +3,4 @@
 *.webp binary
 dist/kern/* linguist-vendored=true
 dist/editor.html linguist-generated=true
+*.jpg binary

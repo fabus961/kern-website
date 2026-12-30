@@ -3,7 +3,17 @@ import { version } from './kern/data.js'
 
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
-let english = new URL(location.href).searchParams.get('lang') === 'en'
+const english = document.documentElement.lang === 'en'
+const language = $('#language')
+// Keep old ?lang=en bookmarks working. New language links work without JavaScript.
+if (!english && new URL(location.href).searchParams.get('lang') === 'en') {
+  location.replace(language.pathname + location.hash)
+}
+function updateLanguageLink() {
+  language.hash = location.hash
+}
+window.addEventListener('hashchange', updateLanguageLink)
+updateLanguageLink()
 const t = (de, en) => (english ? en : de)
 const ui = {
   upload: {
@@ -272,28 +282,7 @@ function updateNav() {
 }
 window.addEventListener('scroll', updateNav, { passive: true })
 window.addEventListener('resize', updateNav)
-const title = document.title
-const translations = all('[data-en]').map((el) => [el, el.textContent])
-const labels = all('[data-label]').map((el) => [el, el.getAttribute('aria-label')])
-function renderLanguage(first = false) {
-  document.documentElement.lang = t('de', 'en')
-  document.title = t(title, 'Kern — A programming language for AI agents')
-  translations.forEach(([el, de]) => (el.textContent = t(de, el.dataset.en)))
-  labels.forEach(([el, de]) => el.setAttribute('aria-label', t(de, el.dataset.label)))
-  $('#language span').textContent = t('DE', 'EN')
-  $('#language').title = t('English', 'Deutsch')
-  $('#language').setAttribute('aria-label', t('Switch to English', 'Auf Deutsch umschalten'))
-  selectExample(first)
-  renderPatch()
-  updateNav()
-}
-$('#language').onclick = () => {
-  english = !english
-  const url = new URL(location.href)
-  if (english) url.searchParams.set('lang', 'en')
-  else url.searchParams.delete('lang')
-  history.replaceState(null, '', url)
-  renderLanguage()
-}
 $('#version').textContent = 'v' + version
-renderLanguage(true)
+selectExample()
+renderPatch()
+updateNav()

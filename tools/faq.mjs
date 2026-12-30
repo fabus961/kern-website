@@ -1,0 +1,73 @@
+import { repo } from './metadata.mjs'
+export function faq(en) {
+  const questions = en
+    ? [
+        [
+          'What is the Kern programming language?',
+          'Kern is an open-source dataflow language for AI agents and human developers. Each program is a JSON object with typed inputs, named operations, outputs and optional tests.',
+        ],
+        [
+          'Does Kern need a language model?',
+          'No. The interpreter, compiler and browser editor run without an AI account. An agent can generate a program or suggest a patch. Kern checks and runs it locally.',
+        ],
+        [
+          'How is this different from plain JSON?',
+          'JSON supplies the syntax. Kern defines the types and executable operations. For example, <code>["gt","$sizeMB",50]</code> compares an input with 50. A reference connects this node to other values in the graph.',
+        ],
+        [
+          'Do I need Node.js?',
+          'You can run the playground and editor in a browser. The command line requires Node.js 20 or later. Follow the <a href="' +
+            repo +
+            '#readme">repository instructions</a> to run the local demo.',
+        ],
+        [
+          'Does Kern make AI-generated code more reliable?',
+          'The tests check specific examples. A change can pass them and still be wrong elsewhere. The <a href="' +
+            repo +
+            '/blob/main/ROADMAP.md">research roadmap</a> describes how to measure reliability and context use.',
+        ],
+        [
+          'Can I use Kern commercially?',
+          'The <a href="' +
+            repo +
+            '/blob/main/LICENSE">MIT license</a> allows commercial use. Keep the copyright and permission notice with copies or substantial portions of the software.',
+        ],
+      ]
+    : [
+        [
+          'Was ist die Programmiersprache Kern?',
+          'Kern ist eine quelloffene Datenflusssprache für KI-Agenten und Menschen. Ein Programm ist ein JSON-Objekt mit typisierten Eingaben, benannten Operationen, Ausgaben und optionalen Tests.',
+        ],
+        [
+          'Brauche ich dafür ein Sprachmodell?',
+          'Nein. Interpreter, Compiler und Browser-Editor funktionieren ohne KI-Konto. Ein Agent kann ein Programm erzeugen oder einen Patch vorschlagen. Kern prüft die Änderung und führt das Programm lokal aus.',
+        ],
+        [
+          'Was unterscheidet Kern von gewöhnlichem JSON?',
+          'JSON liefert die Schreibweise. Kern legt die Typen und ausführbaren Operationen fest. So vergleicht <code>["gt","$sizeMB",50]</code> eine Eingabe mit 50. Referenzen verbinden die Werte im Graphen.',
+        ],
+        [
+          'Muss ich Node.js installieren?',
+          'Playground und Editor laufen im Browser. Für die Kommandozeile brauchst du Node.js ab Version 20. Die <a href="' +
+            repo +
+            '#readme">Anleitung im Repository</a> zeigt den lokalen Start.',
+        ],
+        [
+          'Wird KI-generierter Code damit zuverlässiger?',
+          'Die Tests prüfen konkrete Beispiele. Eine Änderung kann alle Tests bestehen und in anderen Fällen trotzdem falsch sein. Die <a href="' +
+            repo +
+            '/blob/main/ROADMAP.md">Roadmap</a> beschreibt, wie wir Zuverlässigkeit und Kontextbedarf messen wollen.',
+        ],
+        [
+          'Darf ich Kern kommerziell nutzen?',
+          'Die <a href="' +
+            repo +
+            '/blob/main/LICENSE">MIT-Lizenz</a> erlaubt die kommerzielle Nutzung. Bewahre den Urheberrechts- und Lizenzhinweis in Kopien oder wesentlichen Teilen der Software auf.',
+        ],
+      ]
+  return `<section class="band" id="faq"><div class="wrap split">
+ <div><div class="eyebrow">FAQ</div><h2>${en ? 'Questions about Kern' : 'Fragen zu Kern'}</h2>
+ <a class="btn" href="${en ? '/en/learn/' : '/lernen/'}"><svg><use href="#book"/></svg>${en ? 'Write your first program' : 'Erstes Programm schreiben'}</a></div>
+ <div>${questions.map(([q, a]) => '<details><summary>' + q + '</summary><p>' + a + '</p></details>').join('\n')}</div>
+ </div></section>`
+}

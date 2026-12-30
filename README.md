@@ -1,5 +1,7 @@
 # Kern Website
 
+[Website](https://kern-graph.fabus961.chatgpt.site/) · [Kern lernen](https://kern-graph.fabus961.chatgpt.site/lernen/) · [English](https://kern-graph.fabus961.chatgpt.site/en/)
+
 [![Website prüfen](https://github.com/fabus961/kern-website/actions/workflows/verify.yml/badge.svg)](https://github.com/fabus961/kern-website/actions/workflows/verify.yml)
 
 Die deutsch- und englischsprachige Website für [Kern](https://github.com/fabus961/kern) enthält einen interaktiven Playground. Ändere im Upload-Planer die Dateigröße von 50 auf 51 MB und verfolge im Trace, warum aus einem Teil sechs werden. Der Dateistapel und der API-Monitor laufen ebenfalls lokal im Browser. Der Monitor verwendet Beispieldaten.
@@ -30,6 +32,26 @@ npm run verify
 [Das Synchronisationsskript](tools/sync-kern.mjs) übernimmt Laufzeit, Beispiele, KI-Anleitung, Lizenz und Offline-Editor. Version und Commit stehen in [data.js](dist/kern/data.js). Für einen anderen Quellpfad verwende `npm run sync:kern -- /pfad/zu/kern`.
 
 Bei reinen Website-Änderungen genügt `npm run verify`. Die [Tests](test/site.test.mjs) prüfen die Beispiele als Quellprogramm und Bytecode, den Offline-Editor sowie lokale Links und Ressourcen.
+
+## Website und Auffindbarkeit
+
+Die deutsche und englische Startseite entstehen aus [der gemeinsamen Vorlage](src/home.html). Die [Anleitung](tools/guide.mjs) und die [FAQ](tools/faq.mjs) liefern auch ohne JavaScript vollständiges HTML. Nach Änderungen erzeugt `npm run build` die Seiten, Sitemap, robots.txt und eine optionale Linkliste für Modellwerkzeuge in llms.txt. `npm run verify` erkennt veraltete Ausgaben und führt die Beispiele aus.
+
+[Die Metadaten](tools/metadata.mjs) definieren die öffentliche Basis-URL, kanonische Seiten, Sprachvarianten und die Linkvorschau. Das [Bildskript](tools/share.cjs) benötigt nur für eine neue Vorschau die dort angegebenen Grafikpakete. Beim Domainwechsel auch den Editor mit `npm run sync:kern` aktualisieren. Veröffentliche den Inhalt von `dist/` im Stammverzeichnis der Domain. Prüfe dabei die ausgelieferten HTTP-Header und Statuscodes.
+
+Auf dem aktuellen Hosting leitet `/editor.html` auf `/editor` weiter. Darum verwendet die Sitemap die kürzere URL. Die Links auf die HTML-Datei funktionieren weiterhin mit dem lokalen Python-Server. Falls dein Hosting keine Endungen entfernt, passe die kanonische Editor-URL in `tools/metadata.mjs` an.
+
+### Impressum für eine eigene Instanz
+
+Das öffentliche Repository verlinkt auf das Impressum des Kern-Projekts. Für eine eigene Website musst du die Basis-URL und die Betreiberangaben anpassen. Halte die persönlichen Daten außerhalb der öffentlichen Versionsverwaltung. Lege in der Hosting-Arbeitskopie eine `operator.private.json` mit den Zeichenketten `name`, `street`, `city` (PLZ und Ort) und `country` an. Prüfe die für dein Angebot erforderlichen Angaben.
+
+```sh
+node tools/build.mjs --operator
+node tools/build.mjs --operator --check
+npm run verify
+```
+
+Die fertige Seite unter `/impressum/` ist öffentlich lesbar. Sie trägt `noindex` und fehlt in der Sitemap. Veröffentliche ausschließlich die Dateien unter `dist/`. Die Konfigurationsdatei gehört nicht ins Webverzeichnis.
 
 ## Lizenzen
 
