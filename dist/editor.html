@@ -1172,7 +1172,11 @@ $('guide').onclick=()=>{
     el('p','','Klicke auf eine Eingabe im Graphen, um sie zu ändern. „Teilprogramm“ liefert eine eigene ausführbare Datei für eine Ausgabe. Im Tab „Patch“ kannst du einzelne Knoten ersetzen. Der erwartete alte Wert und alle vorhandenen Tests werden vor der Übernahme geprüft.'));
 };
 const editor=$('codeText');
-let tab='program', view='graph', texts={}, last=null, name='sync', dirty=false, modified=false;
+let tab='program', view='graph', texts={}, last=null, name='sync', dirty=false, saved={};
+const sections={program:'Programm',input:'Eingaben',context:'Laufzeit',patch:'Patch'};
+function changed(keys=Object.keys(sections)){
+  return keys.filter(key=>texts[key]!==saved[key]);
+}
 let positions={};
 function state(msg,cls=''){ $('state').textContent=msg; $('state').className=cls }
 function syncScroll(){
@@ -1232,7 +1236,7 @@ function readContext(){
   return ctx;
 }
 function loadProgram(p,input,id,edits=[],ctx=contextFor(p)){
-  texts={program:format(p),input:format(input),patch:format(edits),context:format(ctx)};positions={};name=id;modified=false;dirty=false;
+  texts={program:format(p),input:format(input),patch:format(edits),context:format(ctx)};positions={};name=id;saved={...texts};dirty=false;
   selectTab('program',true);view='graph';execute();
 }
 function choose(id){
@@ -1247,16 +1251,19 @@ function choose(id){
   };
   loadProgram(ex.p,ex.input,id,[patches[id]],contextFor(ex.p,ex));
 }
-function discard(){return !modified||confirm('Ungespeicherte Änderungen verwerfen?')}
+function discard(keys){
+  const pending=changed(keys);
+  return !pending.length||confirm('Ungespeicherte Änderungen in '+pending.map(key=>sections[key]).join(', ')+' verwerfen?');
+}
 $('example').onchange=()=>{
-  const id=$('example').value;if(!discard()){$('example').value=name;return}
+  const id=$('example').value;
   if(id==='file'){ $('example').value=name; $('file').click();return }
+  if(!discard()){$('example').value=name;return}
   $('example').querySelector('[value="file"]')?.remove();
   choose(id);
 };
 $('file').onchange=async()=>{
   const f=$('file').files[0];if(!f)return;$('file').value='';
-  if(!discard())return;
   try{
     if(f.size>4194304)throw Error('Datei ist zu groß');
     const binary=/[.]kbc$/i.test(f.name);
@@ -1264,6 +1271,7 @@ $('file').onchange=async()=>{
     const session=doc?.kernSession===1;
     const p=session?doc.program:doc;Kern.check(p);
     const input=(session?doc.input:undefined)??p.tests?.[0]?.in??Object.fromEntries(Object.entries(p.in).map(([k,t])=>[k,t.endsWith('[]')?[]:t==='str'?'':t==='bool'?false:0]));
+    if(!discard())return;
     $('example').querySelector('[value="file"]')?.remove();
     $('example').add(new Option(f.name,'file',true,true));loadProgram(p,input,'file',[],session?doc.context:contextFor(p));
   }catch(e){notify(err(e))}
@@ -1271,17 +1279,23 @@ $('file').onchange=async()=>{
 $('load').onclick=()=>$('file').click();
 $('saveBtn').onclick=()=>{
   try{
-    const p=Kern.parse(texts.program);Kern.check(p);
     const area=show('Speichern');
-    area.append(el('p','','Der Quelltext enthält die eingebetteten Tests mit vollständigen Mock-Antworten. Die Sitzung enthält zusätzlich die aktuellen Eingaben, den Zustand und die simulierten API-Antworten. Prüfe diese Daten vor der Weitergabe.'));
+    area.append(el('p','','Der Quelltext enthält die eingebetteten Tests mit vollständigen Mock-Antworten. Die Sitzung enthält zusätzlich die aktuellen Eingaben, den Zustand und die simulierten API-Antworten. Speichere den Patchentwurf separat als Text. Prüfe diese Daten vor der Weitergabe.'));
     const controls=el('div','actions');
     controls.append(button('Programm · JSON',()=>{
-      save(name+'.kern.json',texts.program+'\n');modified=false;$('modal').close();
+      try{
+        Kern.check(Kern.parse(texts.program));
+        save(name+'.kern.json',texts.program+'\n');saved.program=texts.program;$('modal').close();
+      }catch(e){show('Programm nicht gespeichert').append(el('pre','error',err(e)))}
     },'primary'),button('Sitzung · JSON',()=>{
       try{
+        const p=Kern.parse(texts.program);Kern.check(p);
         const session=json({kernSession:1,program:p,input:Kern.parse(texts.input),context:readContext()});
-        Kern.parse(session);save(name+'.session.json',session);modified=false;$('modal').close();
+        Kern.parse(session);save(name+'.session.json',session);saved={...texts,patch:saved.patch};$('modal').close();
       }catch(e){show('Sitzung nicht gespeichert').append(el('pre','error',err(e)))}
+    }));
+    controls.append(button('Patch · Text',()=>{
+      save(name+'.patch.txt',texts.patch,'text/plain');saved.patch=texts.patch;$('modal').close();
     }));
     area.append(controls);
   }catch(e){notify(err(e))}
@@ -1290,7 +1304,6 @@ $('copyBtn').onclick=()=>clipboard(editor.value);
 $('outCopy').onclick=()=>{if(last)clipboard(json(last.result.out))};
 editor.oninput=()=>{
   texts[tab]=editor.value;paint();
-  if(tab==='program')modified=true;
   if(tab!=='patch'){ dirty=true;state('Änderungen noch nicht ausgeführt','changed');$('tip').textContent='Die Anzeige zeigt den letzten Lauf.' }
 };
 editor.onscroll=syncScroll;editor.onkeyup=cursor;editor.onclick=cursor;
@@ -1313,7 +1326,7 @@ $('patchBtn').onclick=()=>{
       impact.tests.passed+' Tests bestanden · '+impact.tests.failed+' fehlgeschlagen'));
     if(!impact.tests.failed)area.append(button('Patch anwenden',()=>{
       if(source!==texts.program||edits!==texts.patch)return notify('Bitte den Patch erneut prüfen.');
-      texts.program=format(Kern.patch(p,changes));modified=true;
+      texts.program=format(Kern.patch(p,changes));
       $('modal').close();selectTab('program');execute();notify('Patch übernommen');
     },'primary'));
   }catch(e){show('Patch abgewiesen').append(el('pre','error',err(e)),el('p','','Dein Programm blieb unverändert.'))}
@@ -1477,7 +1490,7 @@ function renderView(){
     panel.append(el('h2','',checks.results.length?checks.passed+' von '+checks.results.length+' Tests bestanden':'Keine Tests im Programm'));
     for(const t of checks.results){
       const sample=p.tests[t.index],row=el('div','report');
-      row.append(el('strong',t.ok?'':'error',(t.ok?'✓ ':'× ')+(t.index+1)),el('pre','muted',json(sample.in)+'\n→ '+json(sample.out)),button('Laden',()=>{if(!dirty){texts.context=format(contextFor(p,sample));if(tab==='context')selectTab('context',true)}setInput(sample.in);if(!dirty){view='graph';renderView()}}));
+      row.append(el('strong',t.ok?'':'error',(t.ok?'✓ ':'× ')+(t.index+1)),el('pre','muted',json(sample.in)+'\n→ '+json(sample.out)),button('Laden',()=>{if(!dirty&&!discard(['input','context']))return;if(!dirty){texts.context=format(contextFor(p,sample));if(tab==='context')selectTab('context',true)}setInput(sample.in);if(!dirty){view='graph';renderView()}}));
       if(!t.ok)row.append(el('pre','error',t.error?err(t.error):'Erhalten · '+json(t.actual)+(t.expectedState?' · Zustand '+json(t.actualState)+' erwartet '+json(t.expectedState):'')));
       panel.append(row);
     }
@@ -1510,7 +1523,7 @@ function execute(advance=false){
     for(const [k,value] of Object.entries(result.out)){
       const box=el('div','result');box.append(el('span','',k),el('b',value===false?'no':'',json(value)));$('outputs').append(box);
     }
-    $('tip').textContent=modified||name==='file'?'Klicke auf eine Eingabe oder öffne das Teilprogramm einer Ausgabe.':hints[name];
+    $('tip').textContent=texts.program!==saved.program||name==='file'?'Klicke auf eine Eingabe oder öffne das Teilprogramm einer Ausgabe.':hints[name];
     $('steps').textContent=result.steps+(result.steps===1?' Schritt':' Schritte');
     $('score').textContent=checks.passed+'/'+checks.results.length;
     $('score').className=checks.failed?'bad':'';
@@ -1538,6 +1551,7 @@ $('sampleBtn').onclick=()=>{
   try{
     const p=Kern.parse(texts.program);Kern.check(p);
     if(!p.tests?.length)throw Error('Das Programm enthält keine Testwerte.');
+    if(!discard(['input','context']))return;
     texts.context=format(contextFor(p,p.tests[0]));texts.input=format(p.tests[0].in);positions.input=[0,0,0];selectTab('input',true);execute();
   }catch(e){notify(err(e))}
 };
@@ -1545,6 +1559,7 @@ $('runBtn').onclick=()=>{execute(true);if(last)notify('Ausgeführt · '+last.res
 $('resetBtn').onclick=()=>{
   try{
     const p=Kern.parse(texts.program);Kern.check(p);
+    if(!discard(['context']))return;
     texts.context=format(contextFor(p));positions.context=[0,0,0];selectTab('context',true);execute();
   }catch(e){notify(err(e))}
 };
@@ -1587,7 +1602,7 @@ $('focus').onclick=()=>{
   };
   select.onchange=omit.onchange=update;update();
 };
-window.addEventListener('beforeunload',e=>{if(modified){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(changed().length){e.preventDefault();e.returnValue=''}});
 new ResizeObserver(()=>{drawGraph();syncScroll()}).observe($('pane'));
 choose('sync');
 
