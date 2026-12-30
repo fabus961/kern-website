@@ -12,6 +12,8 @@ Unter [Operationen](dist/operationen/index.html) und [Operations](dist/en/operat
 
 [Benutzerhandbuch](https://github.com/fabus961/kern/blob/main/docs/users/README.md) · [KI-Dokumentation](https://github.com/fabus961/kern/blob/main/docs/ai/README.md) · [Roadmap](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
 
+Die Hinweise zur lokalen Nutzung auf beiden Startseiten verlinken das Änderungsprotokoll und das Editor-Handbuch des eingebetteten Kern-Commits. Die Versionsnummer stammt aus derselben Arbeitskopie wie die Laufzeit.
+
 ## Markenhandbuch und Vorlagen
 
 Die [Website-Dokumentation](docs/README.md) verbindet das [Markenhandbuch](docs/brand/README.md) mit dem [Styleguide](docs/brand/style.md), den [Komponenten](docs/brand/interface.md) und den [deutschen und englischen Textvorlagen](docs/brand/communications.md).

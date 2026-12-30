@@ -170,6 +170,8 @@ output(
 - [JSON schema](${repo}/blob/${commit}/kern.schema.json)
 - [Technical reference](${repo}/blob/${commit}/docs/ai/reference.md)
 - [Machine-readable model context](${repo}/blob/${commit}/docs/ai/context.json)
+- [Release notes](${repo}/blob/${commit}/CHANGELOG.md)
+- [Offline editor guide](${repo}/blob/${commit}/docs/users/editor.md)
 - [Bytecode specification](${repo}/blob/${commit}/BYTECODE.md)
 - [Limitations and research questions](${repo}/blob/main/ROADMAP.md)
 `,

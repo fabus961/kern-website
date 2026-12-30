@@ -1,5 +1,7 @@
+import { commit, version } from '../dist/kern/data.js'
 import { repo } from './metadata.mjs'
 export function faq(en) {
+  const revision = repo + '/blob/' + commit
   const questions = en
     ? [
         [
@@ -19,6 +21,10 @@ export function faq(en) {
           'You can run the playground and editor in a browser. The command line requires Node.js 20 or later. Follow the <a href="' +
             repo +
             '#readme">repository instructions</a> to run the local demo.',
+        ],
+        [
+          'What can I run locally with Kern ' + version + '?',
+          'Run the CLI with Node.js or open the offline editor. The Python VM reads KERN 01 files. In the editor, save a session to keep your inputs and state. Save unfinished patches separately as text. The experimental runner is for private sessions only. See the <a href="' + revision + '/CHANGELOG.md">release notes</a> and <a href="' + revision + '/docs/users/editor.md">editor guide</a>.',
         ],
         [
           'Does Kern make AI-generated code more reliable?',
@@ -51,6 +57,10 @@ export function faq(en) {
           'Playground und Editor laufen im Browser. Für die Kommandozeile brauchst du Node.js ab Version 20. Die <a href="' +
             repo +
             '#readme">Anleitung im Repository</a> zeigt den lokalen Start.',
+        ],
+        [
+          'Was kann ich mit Kern ' + version + ' lokal ausführen?',
+          'Starte die CLI mit Node.js oder öffne den Offline-Editor. Die Python-VM liest KERN-01-Dateien. Speichere im Editor eine Sitzung, um Eingaben und Zustand zu behalten. Sichere offene Patches separat als Text. Der experimentelle Runner ist nur für private Sitzungen vorgesehen. Mehr dazu im <a href="' + revision + '/CHANGELOG.md">Änderungsprotokoll</a> und im <a href="' + revision + '/docs/users/editor.md">Editor-Handbuch</a>.',
         ],
         [
           'Wird KI-generierter Code damit zuverlässiger?',

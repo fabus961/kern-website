@@ -78,3 +78,13 @@ test('The notice is excluded from discovery and contains only the supplied addre
   assert.match(page, /<address data-nosnippet>[^<]+(?:<br>[^<]+){3}<\/address>/)
   assert.doesNotMatch(page, /mailto:|tel:/)
 })
+
+test('Both local usage guides pin the editor and release notes to the bundled revision', () => {
+  for (const path of ['/', '/en/']) {
+    const faq = read(path).split('id="faq"')[1].split('</section>')[0]
+    assert.ok(faq.includes('Kern ' + version))
+    for (const page of ['CHANGELOG.md', 'docs/users/editor.md']) {
+      assert.ok(faq.includes('/blob/' + commit + '/' + page + '"'))
+    }
+  }
+})
