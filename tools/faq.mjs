@@ -24,7 +24,7 @@ export function faq(en) {
           'Does Kern make AI-generated code more reliable?',
           'A small <a href="' +
             repo +
-            '/blob/main/docs/decisions/pilot-patches.md">pilot study</a> found that one model solved three of four edits with a preselected slice and none with the full graph. Four tasks cannot establish a general advantage.',
+            '/blob/main/docs/decisions/pilot-patches.md">pilot study</a> found that one model solved three of four edits with a preselected slice and none with the full graph. Four tasks cannot establish a general advantage. Read the <a href="' + repo + '/blob/main/docs/decisions/study.md">protocol for the independent study</a>.',
         ],
         [
           'Can I use Kern commercially?',
@@ -56,7 +56,7 @@ export function faq(en) {
           'Wird KI-generierter Code damit zuverlässiger?',
           'In einem <a href="' +
             repo +
-            '/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil.',
+            '/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil. Lies den <a href="' + repo + '/blob/main/docs/decisions/study.md">Plan für die unabhängige Studie</a>.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',
