@@ -20,12 +20,12 @@
 
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/7a2e0ccfee2256f7932a80bb49a2edebf09b4504)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/e5325dd27edc1262524b105c8eb21f88c464eb88)
 - [Program generation rules](https://kern-graph.fabus961.chatgpt.site/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/7a2e0ccfee2256f7932a80bb49a2edebf09b4504/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/7a2e0ccfee2256f7932a80bb49a2edebf09b4504/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/7a2e0ccfee2256f7932a80bb49a2edebf09b4504/docs/ai/context.json)
-- [Release notes](https://github.com/fabus961/kern/blob/7a2e0ccfee2256f7932a80bb49a2edebf09b4504/CHANGELOG.md)
-- [Offline editor guide](https://github.com/fabus961/kern/blob/7a2e0ccfee2256f7932a80bb49a2edebf09b4504/docs/users/editor.md)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/7a2e0ccfee2256f7932a80bb49a2edebf09b4504/BYTECODE.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/e5325dd27edc1262524b105c8eb21f88c464eb88/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/e5325dd27edc1262524b105c8eb21f88c464eb88/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/e5325dd27edc1262524b105c8eb21f88c464eb88/docs/ai/context.json)
+- [Release notes](https://github.com/fabus961/kern/blob/e5325dd27edc1262524b105c8eb21f88c464eb88/CHANGELOG.md)
+- [Offline editor guide](https://github.com/fabus961/kern/blob/e5325dd27edc1262524b105c8eb21f88c464eb88/docs/users/editor.md)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/e5325dd27edc1262524b105c8eb21f88c464eb88/BYTECODE.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
