@@ -55,13 +55,52 @@ function depth(n,path) {
   limit(n<=LIMIT.depth,path,'Verschachtelung');
 }
 
+// Offsets include the optional BOM. Columns count UTF-16 code units, as in textareas.
+function position(text,offset) {
+  const before=text.slice(0,offset), lines=before.split(/\r\n?|\n/);
+  return {offset,byteOffset:new TextEncoder().encode(before).length,
+    line:lines.length,column:lines.at(-1).length+1};
+}
+const pointer=k=>String(k).replaceAll('~','~0').replaceAll('/','~1');
+
+// Only rescan on failure. Walk JSON tokens, never search the text for a node name.
+export function diagnose(text,error,at) {
+  const {code,message}=error;
+  let path=error.path??'',location=error.location;
+  if(!location && code!=='JSON' && typeof text==='string' && text.length<=LIMIT.json){
+    const stack=[];
+    const tokens=/"(?:[^"\\]|\\.)*"|[{}\[\]]|true|false|null|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+    for(const m of text.matchAll(tokens)){
+      const s=m[0], parent=stack.at(-1);
+      if(s==='}'||s===']'){stack.pop();continue;}
+      const key=s[0]==='"' && parent?.object && parent.key===undefined;
+      if(key)parent.key=JSON.parse(s);
+      const current=parent?parent.path+'/'+pointer(parent.object?parent.key:parent.index):'';
+      if(at!==undefined?m.index===at:current===path && key===['ID','FIELD','DUPLICATE'].includes(code)){
+        path=current;location=position(text,m.index);break;
+      }
+      if(key)continue;
+      if(parent){parent.index++;parent.key=undefined;}
+      if(stack.length>LIMIT.depth)break;
+      if(s==='{'||s==='[')stack.push({path:current,object:s==='{',index:0});
+    }
+  }
+  const match=path.match(/\/let\/([^/]+)/);
+  return {code,path,message,...(match?{node:match[1]}:{}),...(location?{location}:{})};
+}
+
 // JSON.parse alone silently keeps the last value when two nodes share an ID.
 export function parse(text) {
   must(typeof text==='string','JSON','','JSON-Text erwartet');
   limit(text.length<=LIMIT.json,'','JSON-Länge');
-  text=text.replace(/^\uFEFF/,'');
+  const source=text,bom=text.charCodeAt(0)===0xfeff?1:0;
+  text=text.slice(bom);
   let obj;
-  try { obj=JSON.parse(text); } catch (e) { fail('JSON','',e.message); }
+  try { obj=JSON.parse(text); } catch (e) {
+    const offset=e.message.match(/position (\d+)/)?.[1]??(/end of JSON/i.test(e.message)?text.length:undefined);
+    throw Object.assign(new Error('Ungültiges JSON'),{name:'KernError',code:'JSON',path:'',
+      ...(offset!==undefined?{location:position(source,bom+Number(offset))}:{})});
+  }
   const stack=[];
   const tokens=/"(?:[^"\\]|\\.)*"|[{}\[\]]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
   for (const m of text.matchAll(tokens)) {
@@ -73,7 +112,10 @@ export function parse(text) {
       while (/\s/.test(text[i]||'')) ++i;
       if (text[i]!==':') continue;
       const name=JSON.parse(s), seen=stack.at(-1);
-      must(!seen.has(name),'DUPLICATE','','Doppelter Schlüssel '+name+' bei Zeichen '+m.index);
+      if(seen.has(name)){
+        const error=Object.assign(new Error('Doppelter Schlüssel'),{name:'KernError',code:'DUPLICATE'});
+        throw Object.assign(error,diagnose(source,error,bom+m.index));
+      }
       seen.add(name);
     } else must(Number.isFinite(Number(s)),'NUMBER','','Zahl außerhalb des Wertebereichs');
   }
