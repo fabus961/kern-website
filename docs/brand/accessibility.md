@@ -52,6 +52,8 @@ Der sichtbare Tastaturfokus erhält eine 2 px starke Mintkontur mit 4 px Abstand
 
 Prüfe ergänzend mit einem Screenreader. Das Zahlenfeld braucht den sichtbaren Namen und den Hinweis aus `aria-describedby`. Die Live-Bereiche für Ergebnis und Patch-Bewertung verwenden `aria-live="polite"`. Achte bei schnellem Tippen auf überholte Ansagen. Die Kopierbestätigung erscheint über `role="status"`. Bei verweigertem Zwischenablagezugriff soll die Auswahl nach der Meldung mit Strg+C oder ⌘C kopierbar bleiben.
 
+Bei 51 MB **Im Editor weiterarbeiten** wählen. Prüfe, dass sechs Blöcke erscheinen. Ändere die Eingaben, drücke Escape und kontrolliere den Fokus auf dem auslösenden Link. Beim erneuten Öffnen muss die Änderung erhalten sein. In einer offenen Patchvorschau schließt das erste Escape nur die Vorschau. Die englische Bedienung beginnt mit **Continue in editor**.
+
 ## Vergrößerung und Bewegung
 
 1. Starte bei 1280 px Fensterbreite und 100 % Browserzoom. Wiederhole den Ablauf mit 200 % und 400 %. Prüfe zusätzlich eine Ansichtsbreite von 320 CSS-Pixeln. Kontrolliere den tatsächlich verfügbaren Platz im Browser.

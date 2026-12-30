@@ -103,7 +103,7 @@
           </div>
           <div class="studio-footer">
             <span id="tests"></span><span id="bytes"></span>
-            <a href="{{editor}}"><svg><use href="#console"/></svg><span data-en="Open full editor">Vollständigen Editor öffnen</span></a>
+            <a href="{{editor}}" id="continue"><svg><use href="#console"/></svg><span data-en="Continue in editor">Im Editor weiterarbeiten</span></a>
           </div>
         </div>
         <p class="studio-note" data-en="All examples run locally in your browser. The API monitor uses sample data.">Alle Beispiele laufen lokal in deinem Browser. Der API-Monitor verwendet Beispieldaten.</p>
@@ -121,6 +121,7 @@
         <div class="diff"><code id="old"></code><code id="new"></code></div>
         <div class="patch-actions"><button class="btn small" data-patch="ge" aria-pressed="true" data-en="50 MB or more">Ab 50 MB</button><button class="btn small" data-patch="lt" aria-pressed="false" data-en="Over 50 MB">Über 50 MB</button></div>
         <p id="verdict" aria-live="polite"></p>
+        <a id="try-patch" href="{{editor}}" data-en="Review this patch in the editor →">Diesen Patch im Editor prüfen →</a>
       </div>
     </div></section>
 

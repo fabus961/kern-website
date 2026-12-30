@@ -1,3 +1,4 @@
+import { editHere } from './editor-bridge.js'
 import { programs, readInput, previewPatch } from './playground.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -120,6 +121,8 @@ function execute() {
     input = null
   }
   field.setAttribute('aria-invalid', !input)
+  $('#continue').setAttribute('aria-disabled', String(!input))
+  $('#continue').href = '/editor.html?' + new URLSearchParams({ example: name, lang: english ? 'en' : 'de' })
   output.classList.toggle('error', !input)
   result = null
   if (!input) {
@@ -182,6 +185,7 @@ function selectExample(reset = true) {
 }
 function renderPatch() {
   const { was, set, accepted, report } = previewPatch(op)
+  $('#try-patch').href = '/editor.html?' + new URLSearchParams({ example: 'upload', patch: op, lang: english ? 'en' : 'de' })
   all('[data-patch]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.patch === op))
   $('#old').textContent = '− "chunked": ' + compact(was)
   $('#new').textContent = '+ "chunked": ' + compact(set)
@@ -199,6 +203,17 @@ function renderPatch() {
         'Rejected. At exactly 50 MB the file would be split into five parts. The test expects a direct upload.',
       )
 }
+
+editHere($('#continue'), () => {
+  try {
+    return { example: name, input: readInput(name, field.value) }
+  } catch {
+    execute()
+    field.focus()
+    return null
+  }
+})
+editHere($('#try-patch'), () => ({ example: 'upload', patch: op }))
 
 field.oninput = execute
 slider.oninput = () => {

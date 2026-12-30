@@ -111,7 +111,7 @@ ${index}
     </div>
   </aside>
   <div class="op-entries">${entries}
-    <p class="op-note" hidden>${t('Kern berechnet das Ergebnis lokal im Browser.', 'Kern computes the result locally in your browser.')} <a href="/editor.html">${t('Editor öffnen', 'Open editor (DE)')} ↗</a></p>
+    <p class="op-note" hidden>${t('Kern berechnet das Ergebnis lokal im Browser.', 'Kern computes the result locally in your browser.')} <a href="${t('/editor.html', '/editor.html?lang=en')}">${t('Im Editor weiterarbeiten', 'Continue in editor')} →</a></p>
   </div>
 </div>
 <div class="op-demo" hidden>

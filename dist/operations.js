@@ -1,3 +1,4 @@
+import { editHere } from './editor-bridge.js'
 import { parse, compile, load } from './kern/kern.js'
 import { evaluate } from './operation-input.js'
 
@@ -21,11 +22,20 @@ const copy = $('.op-copy')
 const search = $('.op-search input')
 const toggle = $('.op-toggle')
 const mobile = matchMedia('(max-width: 840px)')
-let active, program, vm, fields
+let active, program, vm, fields, currentInput
+const openEditor = $('.op-note a')
+editHere(openEditor, () => {
+  if (currentInput) return { operation: active.id, input: currentInput }
+  fields.find(field => field.getAttribute('aria-invalid') === 'true')?.focus()
+  return null
+})
 
 function render() {
   const values = Object.fromEntries(fields.map(field => [field.name, field.value]))
   const { input, result, error, field } = evaluate(vm, program.in, values)
+  currentInput = error ? null : input
+  openEditor.setAttribute('aria-disabled', String(!!error))
+  openEditor.href = '/editor.html?' + new URLSearchParams({ operation: active.id, lang: en ? 'en' : 'de' })
   for (const element of fields) {
     element.setAttribute('aria-invalid', element.name === field)
   }

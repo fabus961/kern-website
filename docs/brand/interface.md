@@ -35,7 +35,7 @@ Verwende einen Link zum Wechsel des Ortes und einen Button für eine Zustandsän
 
 ## So reagiert der Playground
 
-Die Quellansicht ist ein fokussierbarer, scrollbarer Lesebereich. Der Dateiname zeigt JSON, **Trace** die tatsächlich berechneten Knoten und **Bytecode** jeweils bis zu zwölf Bytes pro Zeile. Die gewählte Ansicht bleibt beim Wechsel des Beispiels aktiv. Die Kopieraktion übernimmt die gerade angezeigte Fassung. Der vollständige Editor dient zum Bearbeiten des Programms.
+Die Quellansicht ist ein fokussierbarer, scrollbarer Lesebereich. Der Dateiname zeigt JSON, **Trace** die tatsächlich berechneten Knoten und **Bytecode** jeweils bis zu zwölf Bytes pro Zeile. Die gewählte Ansicht bleibt beim Wechsel des Beispiels aktiv. Die Kopieraktion übernimmt die gerade angezeigte Fassung. **Im Editor weiterarbeiten** öffnet den vollständigen Editor im Dialog. Die [Übergabe](../../dist/editor-bridge.js) lädt ihn beim ersten Öffnen und hält ihn bis zum Seitenwechsel bereit. Beide Seiten prüfen die Herkunft und das sendende Fenster. Nur mitgelieferte Beispiele lassen sich auswählen. Die Eingaben gehen direkt an den Editor, ohne im Link zu erscheinen. Wer den Link in einem neuen Tab öffnet, erhält die Ausgangswerte des Beispiels.
 
 | Beispiel | Eingabe | Prüfergebnis |
 | --- | --- | --- |
