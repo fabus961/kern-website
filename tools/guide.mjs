@@ -31,17 +31,17 @@ export function guide(en) {
 
 <h2>Why does 51 MB take six parts?</h2>
 <p>Our example accepts positive file sizes. A file up to and including 50 MB goes in one piece. Above that threshold, the planner divides the whole file into parts of at most 10 MB. For 51 MB, that means five full parts and one final megabyte. The program calculates a count without uploading a file.</p>
-<p>Paste this JSON into <strong>Programm</strong> in the <a href="../../editor.html">offline editor (German)</a>. Under <strong>Eingaben</strong>, enter <code>{"sizeMB":51}</code> and select <strong>Ausführen</strong>.</p>
+<p><a id="open-tutorial" href="/editor.html?lang=en&amp;example=tutorial">Open this program in the editor</a>. <strong>Inputs</strong> already contains <code>{"sizeMB":51}</code>. Select <strong>Run</strong>.</p>
 <pre><code class="language-json">${program}</code></pre>
 <p>Each entry in <code>let</code> defines one node. The dollar sign in <code>$sizeMB</code> refers to the input. The prefix in <code>$pieces</code> works the same way for a calculated value. All three tests should pass.</p>
 
 <h2>Read the execution trace</h2>
-<p>Open <strong>Protokoll</strong>. The comparison <code>gt</code> returns true. The next two nodes divide 51 by 10 and round 5.1 up to 6. The final <code>if</code> selects 6. The command line returns the result and step count together.</p>
+<p>Open <strong>Trace</strong>. The comparison <code>gt</code> returns true. The next two nodes divide 51 by 10 and round 5.1 up to 6. The final <code>if</code> selects 6. The command line returns the result and step count together.</p>
 <pre><code class="language-json">${result}</code></pre>
 <p>Try 50 MB. This time <code>if</code> selects 1. Kern skips <code>ratio</code> and <code>pieces</code>, so the same four-node program runs in two steps. <a href="/en/operations/#gt">Try the comparison on its own</a> and change the limit.</p>
 
 <h2>Catch a change at the boundary</h2>
-<p>Paste this change into <strong>Patch</strong> and select <strong>Patch prüfen</strong>. The patch asks Kern to replace “greater than” with “greater than or equal to”.</p>
+<p><a id="open-change" href="/editor.html?lang=en&amp;example=tutorial&amp;patch=ge">Open the program with this patch</a> and select <strong>Review patch</strong>. The patch asks Kern to replace “greater than” with “greater than or equal to”.</p>
 <pre><code class="language-json">${patch}</code></pre>
 <p>Kern checks the old instruction against <code>was</code>, then runs the tests on the proposed version. Exactly 50 MB would now yield five parts. The first test expects one, so Kern rejects the patch. The other two cases alone would have missed the change.</p>
 <p>The <code>num</code> type also permits zero and negative values. Enter <code>0</code> and <code>-1</code> in the file size field in the <a href="../#playground">interactive playground</a>. The <a href="${repo}/examples/upload.kern.json">full upload planner</a> explicitly rejects them. The <a href="${repo}/docs/users/language.md">language reference (German)</a> covers functions, operators and runtime limits.</p>
@@ -56,7 +56,7 @@ export function guide(en) {
 
 <h2>Warum ergeben 51 MB sechs Teile?</h2>
 <p>Dieses Beispiel setzt positive Dateigrößen voraus. Bis einschließlich 50 MB bleibt eine Datei am Stück. Oberhalb dieser Grenze teilt der Planer die gesamte Datei in Blöcke von höchstens 10 MB auf. Bei 51 MB ergeben sich fünf volle Blöcke und ein Rest von 1 MB. Das Programm berechnet die Anzahl, ohne eine Datei hochzuladen.</p>
-<p>Füge das JSON im <a href="../editor.html">Offline-Editor</a> unter <strong>Programm</strong> ein. Trage unter <strong>Eingaben</strong> den Wert <code>{"sizeMB":51}</code> ein und klicke auf <strong>Ausführen</strong>.</p>
+<p><a id="open-tutorial" href="/editor.html?example=tutorial">Öffne dieses Programm im Editor</a>. Unter <strong>Eingaben</strong> steht bereits <code>{"sizeMB":51}</code>. Klicke auf <strong>Ausführen</strong>.</p>
 <pre><code class="language-json">${program}</code></pre>
 <p>Jeder Eintrag in <code>let</code> definiert einen Knoten. Das Dollarzeichen in <code>$sizeMB</code> verweist auf die Eingabe. Mit <code>$pieces</code> greifst du auf dieselbe Weise auf einen berechneten Wert zu. Alle drei Tests sollten bestehen.</p>
 
@@ -66,7 +66,7 @@ export function guide(en) {
 <p>Probiere jetzt 50 MB. Diesmal wählt <code>if</code> den Wert 1. Kern überspringt <code>ratio</code> und <code>pieces</code>. Für dasselbe Programm mit vier Knoten genügen zwei Schritte. <a href="/operationen/#gt">Teste den Vergleich einzeln</a> und ändere die Grenze.</p>
 
 <h2>Wie erkennt ein Test eine geänderte Grenze?</h2>
-<p>Füge diese Änderung unter <strong>Patch</strong> ein und klicke auf <strong>Patch prüfen</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>
+<p><a id="open-change" href="/editor.html?example=tutorial&amp;patch=ge">Öffne das Programm mit diesem Patch</a> und klicke auf <strong>Patch prüfen</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>
 <pre><code class="language-json">${patch}</code></pre>
 <p>Kern vergleicht die bisherige Anweisung mit <code>was</code> und führt die Tests mit der vorgeschlagenen Fassung aus. Genau 50 MB würden jetzt fünf Teile ergeben. Der erste Test erwartet einen Teil, deshalb weist Kern den Patch ab. Mit den beiden anderen Fällen allein wäre die Änderung unentdeckt geblieben.</p>
 <p>Der Typ <code>num</code> erlaubt auch null und negative Werte. Gib im <a href="../#playground">interaktiven Playground</a> die Werte <code>0</code> und <code>-1</code> ins Feld für die Dateigröße ein. Der <a href="${repo}/examples/upload.kern.json">vollständige Upload-Planer</a> lehnt diese Größen ausdrücklich ab. Die <a href="${repo}/docs/users/language.md">Sprachreferenz</a> erklärt Funktionen, Operationen und Laufzeitgrenzen.</p>

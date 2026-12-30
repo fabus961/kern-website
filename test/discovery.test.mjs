@@ -61,6 +61,12 @@ test('The guide code, output, trace and rejected change are reproducible in both
     const [p, result, changes] = [...read(path).matchAll(/<code class="language-json">([^<]+)<\/code>/g)].map(
       (m) => JSON.parse(m[1]),
     )
+    const editor = JSON.parse(read('/editor').match(/^const data=(.+);$/m)[1])
+    assert.deepEqual(editor.lessons.tutorial, { p, input: { sizeMB: 51 } })
+    const language = path.startsWith('/en/') ? 'lang=en&amp;' : ''
+    for (const suffix of ['', '&amp;patch=ge']) {
+      assert.ok(read(path).includes('href="/editor.html?' + language + 'example=tutorial' + suffix + '"'))
+    }
     assert.equal(check(p).passed, 3)
     assert.deepEqual(run(p, { sizeMB: 51 }), result)
     assert.equal(run(p, { sizeMB: 50 }, { trace: true }).trace.length, 2)

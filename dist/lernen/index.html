@@ -24,10 +24,11 @@
   <meta name="twitter:description" content="Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.">
   <meta name="twitter:image" content="https://kern-graph.fabus961.chatgpt.site/assets/share.jpg">
   <meta name="twitter:image:alt" content="Kern – eine Programmiersprache für KI-Agenten">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-graph.fabus961.chatgpt.site/#site","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-graph.fabus961.chatgpt.site/#language","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","sameAs":"https://github.com/fabus961/kern","description":"Kern beschreibt Programme als typisierte Datenflussgraphen in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-graph.fabus961.chatgpt.site/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.2.0-beta.3","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"}},{"@type":"TechArticle","@id":"https://kern-graph.fabus961.chatgpt.site/lernen/#page","name":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","headline":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","url":"https://kern-graph.fabus961.chatgpt.site/lernen/","inLanguage":"de","isPartOf":{"@id":"https://kern-graph.fabus961.chatgpt.site/#site"},"about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"},"description":"Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.","image":"https://kern-graph.fabus961.chatgpt.site/assets/share.jpg"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-graph.fabus961.chatgpt.site/#site","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-graph.fabus961.chatgpt.site/#language","name":"Kern","url":"https://kern-graph.fabus961.chatgpt.site/","sameAs":"https://github.com/fabus961/kern","description":"Kern beschreibt Programme als typisierte Datenflussgraphen in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-graph.fabus961.chatgpt.site/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.2.0-beta.4","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"}},{"@type":"TechArticle","@id":"https://kern-graph.fabus961.chatgpt.site/lernen/#page","name":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","headline":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","url":"https://kern-graph.fabus961.chatgpt.site/lernen/","inLanguage":"de","isPartOf":{"@id":"https://kern-graph.fabus961.chatgpt.site/#site"},"about":{"@id":"https://kern-graph.fabus961.chatgpt.site/#language"},"description":"Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.","image":"https://kern-graph.fabus961.chatgpt.site/assets/share.jpg"}]}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 
+<script type="module" src="/guide.js"></script>
 </head><body class="subpage">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 40 40"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="currentColor"/></symbol>
@@ -61,7 +62,7 @@
 
 <h2>Warum ergeben 51 MB sechs Teile?</h2>
 <p>Dieses Beispiel setzt positive Dateigrößen voraus. Bis einschließlich 50 MB bleibt eine Datei am Stück. Oberhalb dieser Grenze teilt der Planer die gesamte Datei in Blöcke von höchstens 10 MB auf. Bei 51 MB ergeben sich fünf volle Blöcke und ein Rest von 1 MB. Das Programm berechnet die Anzahl, ohne eine Datei hochzuladen.</p>
-<p>Füge das JSON im <a href="../editor.html">Offline-Editor</a> unter <strong>Programm</strong> ein. Trage unter <strong>Eingaben</strong> den Wert <code>{"sizeMB":51}</code> ein und klicke auf <strong>Ausführen</strong>.</p>
+<p><a id="open-tutorial" href="/editor.html?example=tutorial">Öffne dieses Programm im Editor</a>. Unter <strong>Eingaben</strong> steht bereits <code>{"sizeMB":51}</code>. Klicke auf <strong>Ausführen</strong>.</p>
 <pre tabindex="0"><code class="language-json">{
   "kern": 1,
   "in": {"sizeMB": "num"},
@@ -86,7 +87,7 @@
 <p>Probiere jetzt 50 MB. Diesmal wählt <code>if</code> den Wert 1. Kern überspringt <code>ratio</code> und <code>pieces</code>. Für dasselbe Programm mit vier Knoten genügen zwei Schritte. <a href="/operationen/#gt">Teste den Vergleich einzeln</a> und ändere die Grenze.</p>
 
 <h2>Wie erkennt ein Test eine geänderte Grenze?</h2>
-<p>Füge diese Änderung unter <strong>Patch</strong> ein und klicke auf <strong>Patch prüfen</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>
+<p><a id="open-change" href="/editor.html?example=tutorial&amp;patch=ge">Öffne das Programm mit diesem Patch</a> und klicke auf <strong>Patch prüfen</strong>. Der Patch soll „größer als“ durch „größer oder gleich“ ersetzen.</p>
 <pre tabindex="0"><code class="language-json">[{
   "id": "chunked",
   "was": ["gt", "$sizeMB", 50],

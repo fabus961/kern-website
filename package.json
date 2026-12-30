@@ -11,7 +11,7 @@
   "scripts": {
     "sync:kern": "node tools/sync-kern.mjs",
     "test": "node --test",
-    "verify": "node tools/build.mjs --check && node --check dist/app.js && node --check dist/editor-bridge.js && node --check dist/brand.js && node --check dist/operations.js && node --test",
+    "verify": "node tools/build.mjs --check && node --check dist/app.js && node --check dist/editor-bridge.js && node --check dist/guide.js && node --check dist/brand.js && node --check dist/operations.js && node --test",
     "build": "node tools/build.mjs",
     "postsync:kern": "npm run build"
   },

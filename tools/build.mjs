@@ -80,6 +80,7 @@ ${head}
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 ${book ? '<link rel="stylesheet" href="/brand.css"><script type="module" src="/brand.js"></script>' : ''}
+${page.kind === 'guide' ? '<script type="module" src="/guide.js"></script>' : ''}
 ${reference ? '<link rel="stylesheet" href="/operations.css"><script type="module" src="/operations.js"></script>' : ''}</head><body class="subpage${book ? ' brandbook' : reference ? ' reference' : ''}">
 ${symbols}
 <a class="skip" href="#main">${en ? 'Skip to content' : 'Zum Inhalt'}</a>
@@ -155,6 +156,8 @@ output(
 
 - [English overview and browser playground](${origin}/en/)
 - [Deutsch und interaktiver Playground](${origin}/)
+- [English editor](${origin}/editor?lang=en)
+- [Deutschsprachiger Editor](${origin}/editor)
 - [Build an upload planner](${origin}/en/learn/)
 - [Anleitung auf Deutsch](${origin}/lernen/)
 - [Operation reference with runnable examples](${origin}/en/operations/)

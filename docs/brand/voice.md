@@ -50,7 +50,7 @@ Code bleibt in beiden Sprachen unverändert. Das gilt auch für `sizeMB`, `partC
 
 ## Bedienelemente und Rückmeldungen
 
-Übernimm bei Wegbeschreibungen die sichtbaren Bezeichnungen der jeweiligen Oberfläche. Die Website ist zweisprachig. Der vollständige Offline-Editor ist deutschsprachig. Eine englische Anleitung verweist deshalb etwa auf „Select **Ausführen** to run the program.“
+Übernimm bei Wegbeschreibungen die sichtbaren Bezeichnungen der jeweiligen Oberfläche. Website und Offline-Editor sind zweisprachig. Schreibe auf Deutsch „Klicke auf **Ausführen**“ und auf Englisch „Select **Run**“.
 
 | Aufgabe | Deutsch | Englisch |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Code bleibt in beiden Sprachen unverändert. Das gilt auch für `sizeMB`, `partC
 | Frühere Eingabe verwerfen | Zurücksetzen | Reset |
 | Ansicht kopieren | Inhalt kopieren | Copy contents |
 | Kopie bestätigen | Kopiert | Copied |
-| Vollständige Umgebung öffnen | Vollständigen Editor öffnen | Open full editor (DE) |
+| Beispiel mit Eingaben übernehmen | Im Editor weiterarbeiten | Continue in editor |
 | Umgebung lokal sichern | Offline-Editor herunterladen | Download offline editor |
 | Mitwirken | Auf GitHub mitmachen | Contribute on GitHub |
 

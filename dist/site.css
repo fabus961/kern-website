@@ -818,6 +818,12 @@ footer .brand svg {
     gap: 16px;
   }
 }
+@media (min-width: 991px) and (max-width: 1220px) {
+  nav { gap: 2vw; margin-left: 0 }
+}
+@media (min-width: 841px) and (max-width: 925px) {
+  .github span { display: none }
+}
 @media (max-width: 990px) {
   :root {
     --head: 70px;
