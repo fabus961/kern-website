@@ -30,7 +30,7 @@ export function faq(en) {
           'Does Kern make AI-generated code more reliable?',
           'A small <a href="' +
             repo +
-            '/blob/main/docs/decisions/pilot-patches.md">pilot study</a> found that one model solved three of four edits with a preselected slice and none with the full graph. Four tasks cannot establish a general advantage. Read the <a href="' + repo + '/blob/main/docs/decisions/study.md">protocol for the independent study</a>.',
+            '/blob/main/docs/decisions/pilot-patches.md">pilot study</a> found that one model solved three of four edits with a preselected slice and none with the full graph. Four tasks cannot establish a general advantage. The <a href="' + repo + '/blob/main/docs/decisions/study.md">independent study</a> still needs new, separately reviewed tasks. A local check counts groups before any model calls.',
         ],
         [
           'Can I use Kern commercially?',
@@ -66,7 +66,7 @@ export function faq(en) {
           'Wird KI-generierter Code damit zuverlässiger?',
           'In einem <a href="' +
             repo +
-            '/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil. Lies den <a href="' + repo + '/blob/main/docs/decisions/study.md">Plan für die unabhängige Studie</a>.',
+            '/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil. Für die <a href="' + repo + '/blob/main/docs/decisions/study.md">unabhängige Studie</a> fehlen neue, separat geprüfte Aufgaben. Eine lokale Vorprüfung zählt die Gruppen vor dem ersten Modellaufruf.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',
