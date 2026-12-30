@@ -4,7 +4,7 @@
 
 Die Startseite führt von der Frage zur überprüfbaren Regel. **Jetzt ausprobieren** springt direkt zum Upload-Planer. Dort reichen zwei Eingaben, um den Unterschied zwischen 50 und 51 MB zu sehen. Für eine neue Ansicht ist diese Abfolge das Vorbild. Benenne die Aufgabe, zeige die veränderbare Eingabe und platziere das Ergebnis in ihrer Nähe.
 
-Maßgeblich sind [Seitenvorlage](../../src/home.html), [Stylesheet](../../dist/site.css), [Interaktion](../../dist/app.js) und [Beispiellogik](../../dist/playground.js). Die folgenden Maße beziehen sich auf die Website. Der separat eingebettete Offline-Editor hat ein eigenes Layout.
+Maßgeblich sind [Seitenvorlage](../../src/home.html), [Stylesheet](../../dist/site.css), [Interaktion](../../dist/app.js) und [Beispiellogik](../../dist/playground.js). Die folgenden Maße beziehen sich auf die Website. Der [Editor](../../dist/editor.html) nutzt den Arbeitsbereich von Kern mit der Typografie und Navigation der Website. Das Zeichen führt zur Startseite. Die Fußzeile verlinkt Anleitung und Operationen in der aktiven Sprache. EN und DE wechseln die Sprache im laufenden Editor. Die Offline-Datei enthält dieselbe Bedienlogik und nutzt lokal verfügbare Schriften.
 
 ## Aufbau und Größen
 
@@ -31,7 +31,7 @@ Auf der Startseite hat die Hauptüberschrift Manrope 700 in `clamp(66px, 7vw, 98
 | Zahlenfeld `#field` | Mindestens 46 px hoch, Radius 8 px, 17 px JetBrains Mono 500 | Das Label benennt die Größe. Die Einheit steht am rechten Rand. |
 | Kopiermeldung `#toast` | 15 px Schrift, 12 × 18 px Innenabstand, unten mittig | „Kopiert“ oder ein Hinweis zur manuellen Kopie der markierten Auswahl. Die Meldung verschwindet nach 2,6 Sekunden. |
 
-Verwende einen Link zum Wechsel des Ortes und einen Button für eine Zustandsänderung am selben Ort. Der direkte Link zum Editor öffnet die vollständige Umgebung. **Offline-Editor herunterladen** speichert dieselbe Datei. Die Beschriftung macht die Absicht deutlich.
+Verwende einen Link zum Wechsel des Ortes und einen Button für eine Zustandsänderung am selben Ort. Der direkte Link zum Editor öffnet die vollständige Umgebung. **Offline-Editor herunterladen** speichert die eigenständige HTML-Datei ohne Website-Navigation. Die Beschriftung macht die Absicht deutlich.
 
 ## So reagiert der Playground
 

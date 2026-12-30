@@ -1,6 +1,6 @@
 # Kern
 
-> Kern 1.2.0-beta.1 is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
+> Kern 1.2.0-beta.2 is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
 
 ## Start here
 
@@ -18,12 +18,12 @@
 
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/12c521caed953e2ee235708af164cb5fbe462b51)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/3860bed8bd2e79da4b1e4453434ab00f307bb5d6)
 - [Program generation rules](https://kern-graph.fabus961.chatgpt.site/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/12c521caed953e2ee235708af164cb5fbe462b51/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/12c521caed953e2ee235708af164cb5fbe462b51/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/12c521caed953e2ee235708af164cb5fbe462b51/docs/ai/context.json)
-- [Release notes](https://github.com/fabus961/kern/blob/12c521caed953e2ee235708af164cb5fbe462b51/CHANGELOG.md)
-- [Offline editor guide](https://github.com/fabus961/kern/blob/12c521caed953e2ee235708af164cb5fbe462b51/docs/users/editor.md)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/12c521caed953e2ee235708af164cb5fbe462b51/BYTECODE.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/3860bed8bd2e79da4b1e4453434ab00f307bb5d6/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/3860bed8bd2e79da4b1e4453434ab00f307bb5d6/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/3860bed8bd2e79da4b1e4453434ab00f307bb5d6/docs/ai/context.json)
+- [Release notes](https://github.com/fabus961/kern/blob/3860bed8bd2e79da4b1e4453434ab00f307bb5d6/CHANGELOG.md)
+- [Offline editor guide](https://github.com/fabus961/kern/blob/3860bed8bd2e79da4b1e4453434ab00f307bb5d6/docs/users/editor.md)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/3860bed8bd2e79da4b1e4453434ab00f307bb5d6/BYTECODE.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)

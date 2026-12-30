@@ -169,7 +169,28 @@ export function metadata(page, revision = version) {
   ].join('\n  ')
 }
 
-// Only decorate the website copy of the upstream offline editor.
+// Add the site shell at build time. The editor keeps its original local-only runtime.
+const editorSkin = `
+@font-face{font-family:Manrope;src:url('/assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:JetBrains;src:url('/assets/fonts/mono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{--mono:JetBrains,monospace}
+body{font-family:Manrope,system-ui,sans-serif}
+header{background:#060909}
+header .brand{color:var(--ink);font-weight:800;text-decoration:none}
+header .brand:hover,footer a:hover{color:var(--mint)}
+header .brand:after{content:'/ Editor';font:500 13px var(--mono);letter-spacing:0;color:var(--sub)}
+footer a{color:var(--sub);font:600 12px Manrope,system-ui;text-decoration:none;flex:none}
+footer{min-height:36px}
+footer a:focus-visible,header a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#language{color:var(--mint);border:1px solid var(--line);margin-inline:5px}
+@media(max-width:980px){header .brand:after{display:none}}
+@media(max-width:720px){footer{flex-wrap:wrap;height:auto;padding-block:9px}#state{min-width:0}footer a{font-size:11px}}
+`
+const homeLink = '<a class="brand" href="/" data-de="/" data-en="/en/" aria-label="Kern">'
+const editorLinks =
+  '<i></i><a href="/lernen/" data-de="/lernen/" data-en="/en/learn/">Anleitung</a>' +
+  '<a href="/operationen/" data-de="/operationen/" data-en="/en/operations/">Operationen</a>' +
+  '<a href="' + imprint + '">Impressum</a>'
 export function editorPage(source, revision) {
   const meta = metadata(
     pages.find((p) => p.kind === 'editor'),
@@ -177,14 +198,11 @@ export function editorPage(source, revision) {
   )
   const html = source
     .replace(/<title>[^<]+<\/title>/, meta)
-    .replace(
-      '</style>',
-      'footer a{color:var(--mint);font:500 13px system-ui;flex:none}footer{min-height:36px}@media(max-width:600px){footer{flex-wrap:wrap;height:auto;padding-block:9px}#state{min-width:0}}\n</style>',
-    )
-    .replace(
-      '</footer>',
-      '<i></i><a href="' + origin + '/">Kern</a><a href="' + imprint + '">Impressum</a></footer>',
-    )
+    .replace("img-src data:;", "img-src data:; font-src 'self';")
+    .replace('<div class="brand">', homeLink)
+    .replace('</svg>Kern</div>', '</svg>Kern</a>')
+    .replace('</style>', editorSkin + '</style>')
+    .replace('</footer>', editorLinks + '</footer>')
   if (!html.includes(imprint) || !html.includes(meta)) throw Error('Editor template changed')
   return html
 }

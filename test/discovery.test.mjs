@@ -82,6 +82,7 @@ test('The notice is excluded from discovery and contains only the supplied addre
 test('Both local usage guides pin the editor and release notes to the bundled revision', () => {
   for (const path of ['/', '/en/']) {
     const html = read(path)
+    assert.ok(html.includes(path === '/' ? 'href="/editor.html">Editor' : 'href="/editor.html?lang=en">Editor'))
     assert.ok(html.includes('/blob/' + commit + '/CHANGELOG.md" id="version">v' + version + '</a>'))
     assert.ok(html.includes('src="/app.js?rev=' + commit + '"'))
     assert.ok(!read('/app.js').includes("$('#version').textContent"))

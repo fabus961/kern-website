@@ -33,6 +33,7 @@ function localize(source, en) {
       (_, german, english) => 'aria-label="' + (en ? english : german) + '"',
     )
     .replaceAll('{{imprint}}', imprint)
+    .replaceAll('{{editor}}', en ? '/editor.html?lang=en' : '/editor.html')
     .replaceAll('{{operations}}', en ? '/en/operations/' : '/operationen/')
     .replaceAll('{{brand}}', en ? '/en/brand/' : '/marke/')
 }
