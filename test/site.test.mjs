@@ -171,3 +171,16 @@ test('Linkprüfung · erkennt fehlende Ziele und überspringt externe Adressen',
 test('Website · lokale href, src, Sprungziele und CSS-Ressourcen sind vorhanden', () => {
   checkLinks(read('index.html'))
 })
+
+import { editorPage } from '../tools/metadata.mjs'
+
+test('Download · beide Sprachen bieten das eigenständige Original ohne Hosting-Metadaten an', () => {
+  const offline = read('kern/editor.txt')
+  assert.ok(offline.startsWith('<!doctype html>'))
+  assert.ok(offline.includes('Kern ' + version))
+  assert.doesNotMatch(offline, /<script\b[^>]*\ssrc\s*=/i)
+  assert.ok(editorPage(offline, version) === read('editor.html'))
+  for (const home of ['index.html', 'en/index.html']) {
+    assert.ok(read(home).includes('href="/kern/editor.txt?rev=' + commit + '" download="Kern.html"'))
+  }
+})

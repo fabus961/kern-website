@@ -49,6 +49,8 @@ put(
     JSON.stringify(samples, null, 2) +
     ';\n',
 )
-put('editor.html', editorPage(read('Kern.html'),pkg.version))
+const offline = read('Kern.html')
+put('kern/editor.txt', offline)
+put('editor.html', editorPage(offline, pkg.version))
 put('kern/AI.md', read('AI.md'))
 console.log('Kern ' + pkg.version + ' · ' + commit)

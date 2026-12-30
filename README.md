@@ -37,7 +37,9 @@ python3 -m http.server 8080 --directory dist
 
 Öffne [localhost:8080](http://localhost:8080/). Die statische Website liegt vollständig in `dist/` und benötigt keinen Build. Der Browser lädt die JavaScript-Module über HTTP.
 
-Für die Offline-Nutzung kannst du [editor.html](dist/editor.html) als einzelne Datei speichern und direkt im Browser öffnen. Der deutschsprachige Editor enthält die Laufzeit, Beispiele und Tests.
+Wähle **Offline-Editor herunterladen** auf der [Startseite](https://kern-graph.fabus961.chatgpt.site/). Öffne die gespeicherte Datei `Kern.html` direkt im Browser. Der deutschsprachige Editor enthält die Laufzeit, Beispiele und Tests.
+
+Der Download liefert [die unveränderte Kern-Datei](dist/kern/editor.txt) mit der Transportendung `.txt` und dem vorgeschlagenen Dateinamen `Kern.html`. So bleibt der Download unabhängig von Metadaten und Skripten der gehosteten [Online-Ansicht](dist/editor.html). Vergleiche nach einer Veröffentlichung den tatsächlichen Download mit dem Quellstand über `cmp Kern.html ../kern/Kern.html`.
 
 ## Kern aktualisieren und prüfen
 
