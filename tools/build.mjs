@@ -8,10 +8,12 @@ import { guide } from './guide.mjs'
 import { brand } from './brand.mjs'
 import { generateIdentity } from './identity.mjs'
 import { research, trials } from './research.mjs'
+import { npmRelease } from './npm-release.mjs'
 import { faq } from './faq.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const template = readFileSync(join(root, 'src/home.html'), 'utf8')
+const npm = npmRelease(JSON.parse(readFileSync(join(root, 'src/npm.json'), 'utf8')))
 const check = process.argv.includes('--check')
 function output(path, body) {
   const file = join(root, 'dist', path)
@@ -135,6 +137,10 @@ for (const page of [...pages, ...trials]) {
           .replace('{{metadata}}', metadata(page))
           .replace('{{switch}}', language(page))
           .replace('{{version}}', version)
+          .replaceAll('{{npmVersion}}', npm.version)
+          .replaceAll('{{npmUrl}}', npm.url)
+          .replaceAll('{{releaseUrl}}', npm.release)
+          .replaceAll('{{changesUrl}}', npm.changes)
           .replaceAll('{{commit}}', commit)
           .replace('{{faq}}', faq(en))
           .replaceAll('{{learn}}', en ? '/en/learn/' : '/lernen/')
@@ -166,6 +172,9 @@ output(
 > Kern ${version} is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
 
 ## Start here
+
+- [npm · kern-graph ${npm.version}](${npm.url}) · Node.js 20+ · \`npm install kern-graph\` · \`npx kern --version\`
+- [Release notes and packaged downloads](${npm.release}) · [Changelog](${npm.changes})
 
 - [English overview and browser playground](${origin}/en/)
 - [Deutsch und interaktiver Playground](${origin}/)

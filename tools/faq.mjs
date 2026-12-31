@@ -18,7 +18,7 @@ export function faq(en) {
         ],
         [
           'Do I need Node.js?',
-          'You can run the playground and editor in a browser. The command line requires Node.js 20 or later. Follow the <a href="' +
+          'You can run the playground and editor in a browser. For the CLI, use Node.js 20 or later and <a href="#install">install kern-graph with npm</a>. Follow the <a href="' +
             repo +
             '#readme">repository instructions</a> to run the local demo.',
         ],
@@ -60,7 +60,7 @@ export function faq(en) {
         ],
         [
           'Muss ich Node.js installieren?',
-          'Playground und Editor laufen im Browser. Für die Kommandozeile brauchst du Node.js ab Version 20. Die <a href="' +
+          'Playground und Editor laufen im Browser. Für die Kommandozeile brauchst du Node.js ab Version 20. <a href="#install">Installiere kern-graph mit npm</a>. Die <a href="' +
             repo +
             '#readme">Anleitung im Repository</a> zeigt den lokalen Start.',
         ],

@@ -254,13 +254,14 @@ all('[data-patch]').forEach(
 let messageTimer
 all('[data-copy]').forEach((button) => {
   button.onclick = async () => {
-    const text = button.dataset.copy === 'source' ? source : $('.clone code').textContent
+    const element = button.dataset.copy === 'source' ? pane : button.querySelector('code')
+    const text = button.dataset.copy === 'source' ? source : element.textContent
     try {
       await navigator.clipboard.writeText(text)
       $('#toast').textContent = t('Kopiert', 'Copied')
     } catch {
       const range = document.createRange()
-      range.selectNodeContents(button.dataset.copy === 'source' ? pane : $('.clone code'))
+      range.selectNodeContents(element)
       window.getSelection().removeAllRanges()
       window.getSelection().addRange(range)
       $('#toast').textContent = t(

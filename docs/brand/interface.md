@@ -12,7 +12,7 @@ Auf großen Bildschirmen hält `.wrap` den Inhalt zentriert auf `min(85%, 1192px
 
 | Bereich | Aufbau auf großen Bildschirmen | Wofür der Platz dient |
 | --- | --- | --- |
-| Einstieg | Mindesthöhe `clamp(602px, 48.5vw, 712px)`, Textspalte 53 %, Bild ab 44 % mit 68 % Breite | Versionslink, Claim, kurze Einordnung, zwei Aktionen und kopierbarer Git-Befehl |
+| Einstieg | Mindesthöhe `clamp(602px, 48.5vw, 712px)`, Textspalte 53 %, Bild ab 44 % mit 68 % Breite | Versionslink, Claim, kurze Einordnung, zwei Aktionen und kopierbarer npm-Befehl |
 | Abschnitt | Oben und unten `clamp(68px, 7vw, 116px)`, Trennlinie 1 px | Eine Aufgabe pro Abschnitt. Der Playground beginnt mit etwas weniger Abstand. |
 | Playground | 56 % Quellansicht, Rest Bedienelemente, gemeinsame Fußzeile | Programm, Eingabe und Ergebnis lassen sich gleichzeitig vergleichen. |
 | Patch, Dokumentation und FAQ | 44 % Text, 48 % Demonstration oder Verweise | Die Frage steht neben dem Beispiel oder der Antwort. |
@@ -36,6 +36,8 @@ Die Roadmap führt zur [Prüfübung](../../dist/review.html) und zum Download de
 | Beispielwahl `.segments` | 4 px Innenabstand, 3 px zwischen Optionen, 12 px Außenradius | Eine aktive Option mit `aria-pressed="true"`, heller Beschriftung, unterer Markierung und eigener Fläche. |
 | Zahlenfeld `#field` | Mindestens 46 px hoch, Radius 8 px, 17 px JetBrains Mono 500 | Das Label benennt die Größe. Die Einheit steht am rechten Rand. |
 | Kopiermeldung `#toast` | 15 px Schrift, 12 × 18 px Innenabstand, unten mittig | „Kopiert“ oder ein Hinweis zur manuellen Kopie der markierten Auswahl. Die Meldung verschwindet nach 2,6 Sekunden. |
+
+**Einstieg in Kern** zeigt die npm-Version und zwei Befehle. Mit der ersten Zeile installierst du `kern-graph` im Projekt. Die zweite prüft drei Rundungsfälle. Jede Kopieraktion übernimmt die eigene Zeile ohne das Dollarzeichen. Prüfe bei verweigertem Zwischenablagezugriff die Textauswahl. Der Changelog-Link in diesem Abschnitt verweist auf den Paketstand. Die Version oberhalb der Hauptüberschrift gehört zur eingebetteten Laufzeit.
 
 Verwende einen Link zum Wechsel des Ortes und einen Button für eine Zustandsänderung am selben Ort. Der direkte Link zum Editor öffnet die vollständige Umgebung. **Offline-Editor herunterladen** speichert die eigenständige HTML-Datei ohne Website-Navigation. Die Beschriftung macht die Absicht deutlich.
 
@@ -77,8 +79,8 @@ Alle Werte beziehen sich auf die Breite des Browserfensters in CSS-Pixeln. Bei m
 | Bis 840 px | Inhaltsbreite 89 %, Menüschalter, zentrierter Einstieg mit Motiv darunter. Playground und zweispaltige Abschnitte stehen untereinander. Quellansicht 312 px hoch. |
 | Bis 560 px | Kopfzeile 64 px, Hauptüberschrift `clamp(42px, 13.2vw, 72px)`, Fließtext 16 px, Abschnittstitel 36 px. Quellansicht 270 px, Bedienfläche mit 18 px Innenabstand. |
 | Bis 540 px | Auf Leseseiten werden die Kopfzeilenaktionen kompakter. |
-| Bis 489 px | Bildbeschriftungen entfallen. Der Git-Befehl läuft über zwei Zeilen. |
+| Bis 489 px | Bildbeschriftungen entfallen. |
+| Bis 415 px | Neben dem Installationsbefehl steht der kurze npm-Link. Die Paketversion bleibt im Dokumentationsabschnitt sichtbar. |
 | Bis 380 px | Aktionen im Einstieg und Abschluss stehen einzeln über die volle Breite. Die drei Quellansichten verwenden 10 px Schrift. |
-| Bis 370 px | Der Git-Befehl verwendet 11 px Schrift. |
 
 Wechsle für die Abnahme zwischen beiden Sprachfassungen. Prüfe besonders die längsten Buttontexte, die Ansicht `monitor.kern.json` und die Meldung zu ungültigen Listen. Die [Bedienprüfung](accessibility.md) beschreibt die Schritte mit Tastatur, Vergrößerung und reduzierter Bewegung.

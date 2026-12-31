@@ -59,7 +59,7 @@ Bei 51 MB **Im Editor weiterarbeiten** wählen. Prüfe, dass sechs Blöcke ersch
 ## Vergrößerung und Bewegung
 
 1. Starte bei 1280 px Fensterbreite und 100 % Browserzoom. Wiederhole den Ablauf mit 200 % und 400 %. Prüfe zusätzlich eine Ansichtsbreite von 320 CSS-Pixeln. Kontrolliere den tatsächlich verfügbaren Platz im Browser.
-2. Prüfe lange Begriffe, das Menü, Fehlermeldungen, den Git-Befehl und die Schaltflächen bei schmaler Breite. Die Seite soll ohne seitliches Verschieben bedienbar bleiben. Lange Codezeilen dürfen im eigenen Bereich scrollen. Kontrolliere, dass die haftende Kopfzeile das angesprungene Ziel und den Tastaturfokus freilässt.
+2. Prüfe lange Begriffe, das Menü, Fehlermeldungen, die npm-Befehle und die Schaltflächen bei schmaler Breite. Die Seite soll ohne seitliches Verschieben bedienbar bleiben. Lange Codezeilen dürfen im eigenen Bereich scrollen. Kontrolliere, dass die haftende Kopfzeile das angesprungene Ziel und den Tastaturfokus freilässt.
 3. Aktiviere im System oder in der Browseremulation reduzierte Bewegung. Bei `prefers-reduced-motion: reduce` erfolgt das Scrollen direkt, Übergänge sind ausgeschaltet. Die pulsierenden Lichter des Motivs starten nur bei `no-preference`. Dort dauern die Durchläufe 5 Sekunden für das Motiv und 3,2 Sekunden für die Markierungen.
 4. Kontrolliere beide Sprachfassungen auch ohne JavaScript. Anleitung und FAQ bleiben lesbar. Ein Hinweis erklärt, warum der interaktive Playground fehlt.
 

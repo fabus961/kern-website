@@ -57,6 +57,20 @@ Wähle **Offline-Editor herunterladen** auf der [Startseite](https://kern-artifi
 
 Der Download liefert [die unveränderte Kern-Datei](dist/kern/editor.txt) mit der Transportendung `.txt` und dem vorgeschlagenen Dateinamen `Kern.html`. So bleibt der Download unabhängig von Metadaten und Skripten der gehosteten [Online-Ansicht](dist/editor.html). Vergleiche nach einer Veröffentlichung den tatsächlichen Download mit dem Quellstand über `cmp Kern.html ../kern/Kern.html`.
 
+## Kern über npm installieren
+
+Die [Startseite](https://kern-artificial.dev/#install) verlinkt auf [kern-graph](https://www.npmjs.com/package/kern-graph), die Versionshinweise, das Changelog und die JavaScript-API. Mit Node.js ab 20 kannst du das Rundungsbeispiel in einem leeren Projekt ausführen.
+
+```sh
+npm install kern-graph
+npx kern --version
+npx kern ops round | npx kern test -
+```
+
+Erwartet werden drei bestandene Tests. `node tools/npm-browser.mjs` prüft die Kopieraktionen, die Auswahl bei gesperrter Zwischenablage und die Links für beide Sprachen am lokalen Webserver. Ein anderes Ziel kann als URL übergeben werden.
+
+Der [Paketstand](src/npm.json) enthält ausschließlich Name, Version, Commit und Integritätsangabe. Der Build benötigt keinen Netzzugriff. `npm run verify:npm` gleicht die Angaben mit der öffentlichen Registry und dem stabilen GitHub-Release ab. Das [Prüfskript](tools/npm-release.mjs) vergleicht den annotierten Tag und die Prüfsummen des npm-Archivs in beiden Diensten. `npm run sync:npm` übernimmt eine höhere, bestätigte Version. Aktualisiere anschließend die eingebettete Laufzeit mit dem zugehörigen Kern-Commit.
+
 ## Kern aktualisieren und prüfen
 
 Für die Werkzeuge genügt Node.js ab Version 20 mit npm. Zum Aktualisieren brauchst du zusätzlich eine saubere lokale Arbeitskopie von [Kern](https://github.com/fabus961/kern) unter `../kern`.

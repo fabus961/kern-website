@@ -1,0 +1,66 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { candidate, npmRelease } from '../tools/npm-release.mjs'
+
+const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+const current = JSON.parse(read('src/npm.json'))
+const repo = 'https://github.com/fabus961/kern'
+const sample = {
+  name: 'kern-graph',
+  version: '1.9.4',
+  commit: 'a'.repeat(40),
+  integrity: 'sha512-' + 'A'.repeat(86) + '==',
+}
+const pkg = {
+  name: sample.name,
+  version: sample.version,
+  repository: { url: 'git+' + repo + '.git' },
+  dist: { integrity: sample.integrity },
+}
+const release = {
+  tag_name: 'v1.9.4',
+  html_url: repo + '/releases/tag/v1.9.4',
+  draft: false,
+  prerelease: false,
+}
+
+test('npm · only a stable matching release can replace the snapshot', () => {
+  assert.deepEqual(candidate(pkg, release, sample.commit, sample), sample)
+  assert.deepEqual(candidate(pkg, release, sample.commit, { ...sample, version: '1.8.12' }), sample)
+  for (const other of [
+    { draft: true },
+    { prerelease: true },
+    { html_url: 'https://example.org/' },
+    { tag_name: 'v1.9.5' },
+  ])
+    assert.throws(() => candidate(pkg, { ...release, ...other }, sample.commit, sample))
+  for (const other of [
+    { name: 'kern' },
+    { version: '1.9.4-rc.2' },
+    { repository: { url: 'https://example.org/' } },
+  ])
+    assert.throws(() => candidate({ ...pkg, ...other }, release, sample.commit, sample))
+  assert.throws(() => candidate(pkg, release, sample.commit, { ...sample, version: '1.10.0' }))
+  assert.throws(() => candidate(pkg, release, 'b'.repeat(40), sample))
+  assert.throws(() =>
+    candidate(pkg, release, sample.commit, { ...sample, integrity: 'sha512-' + 'B'.repeat(86) + '==' }),
+  )
+  for (const other of [{ version: '1.9.4#' }, { commit: 'HEAD' }, { integrity: 'placeholder' }])
+    assert.throws(() => npmRelease({ ...sample, ...other }))
+})
+
+test('npm · static pages expose installation, test and versioned links in both languages', () => {
+  const links = npmRelease(current)
+  for (const file of ['dist/index.html', 'dist/en/index.html', 'dist/llms.txt']) {
+    const page = read(file)
+    for (const text of ['npm install kern-graph', links.url, links.release, links.changes])
+      assert.ok(page.includes(text), file + ' · ' + text)
+    if (!file.endsWith('.html')) continue
+    assert.ok(page.includes('kern-graph@' + current.version))
+    assert.ok(page.includes('id="install"'))
+    assert.ok(page.includes('npx kern ops round | npx kern test -'))
+    assert.ok(page.includes(file.includes('/en/') ? 'Copy test command' : 'Testbefehl kopieren'))
+    assert.equal(page.match(/data-copy="install"/g)?.length, 2)
+  }
+})

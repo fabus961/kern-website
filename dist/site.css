@@ -123,7 +123,6 @@ nav,
 .tools,
 .btn,
 .actions,
-.clone,
 .versionline,
 .eyebrow,
 .section-top,
@@ -322,24 +321,9 @@ p {
 .intro .actions {
   margin: 34px 0 16px;
 }
-.clone {
-  font: 400 14px var(--mono);
-  gap: 10px;
-  color: #9daaa9;
-  min-height: 40px;
-  text-align: left;
-}
 code,
 pre {
   font-family: var(--mono);
-}
-.clone > span {
-  color: var(--mint);
-}
-.clone svg {
-  height: 17px;
-  width: 17px;
-  margin-left: 4px;
 }
 .art {
   position: absolute;
@@ -704,7 +688,139 @@ h2 {
   background: #090d0e;
 }
 #docs .btn {
-  margin-top: 30px;
+  margin-top: 20px;
+}
+.install-line,
+.install-copy,
+.terminal-heading,
+.terminal-heading span,
+.terminal button,
+.package-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.install-line {
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font: 500 14px/1.6 var(--mono);
+}
+.install-copy,
+.terminal button {
+  min-height: 44px;
+  text-align: left;
+  color: #d5dfdc;
+  font: inherit;
+}
+.install-copy span,
+.terminal button span,
+.terminal-heading svg,
+.install-copy:hover,
+.terminal button:hover,
+.package-links a,
+.terminal a {
+  color: var(--mint);
+}
+.install-copy svg,
+.terminal svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.install-copy svg,
+.terminal button svg {
+  color: #b4c2be;
+}
+.npm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--mint);
+  font-size: 13px;
+}
+.npm-link:hover,
+.terminal a:hover,
+.package-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.terminal {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  background: #080d0e;
+  border-radius: 14px;
+  padding: 0 clamp(14px, 1.5vw, 22px);
+  font: 500 clamp(13px, 1vw, 15px)/1.6 var(--mono);
+}
+.terminal-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.terminal button {
+  width: 100%;
+  padding: 6px 0;
+}
+.terminal button svg {
+  margin-left: auto;
+}
+.terminal button code {
+  overflow-wrap: anywhere;
+}
+.terminal p {
+  font:
+    500 15px/1.55 Manrope,
+    Arial,
+    sans-serif;
+  margin: 10px 0 18px;
+}
+.package-links {
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.offline-info {
+  margin-top: 32px;
+  max-width: 45ch;
+}
+@media (max-width: 840px) {
+  .install-line {
+    justify-content: center;
+  }
+}
+@media (max-width: 520px) {
+  .install-line {
+    gap: 0 12px;
+    font-size: 13px;
+  }
+  .package-links {
+    gap: 8px 14px;
+    font-size: 14px;
+  }
+  .install-copy {
+    gap: 8px;
+  }
+  .terminal-heading {
+    font-size: 12px;
+  }
+  .terminal button {
+    gap: 8px;
+  }
+  .terminal {
+    font-size: 13px;
+  }
+}
+@media (max-width: 415px) {
+  .npm-number {
+    display: none;
+  }
 }
 .resource-list a {
   gap: 24px;
@@ -809,9 +925,6 @@ footer .brand svg {
     left: 45%;
     width: 67%;
   }
-  .clone {
-    font-size: 13px;
-  }
   .controls {
     padding: 24px;
   }
@@ -869,10 +982,6 @@ footer .brand svg {
   .byte {
     top: 79%;
     right: 70%;
-  }
-  .clone {
-    font-size: 12px;
-    gap: 6px;
   }
   .pane-head {
     padding-inline: 16px;
@@ -942,10 +1051,6 @@ footer .brand svg {
   .intro .actions,
   .versionline {
     justify-content: center;
-  }
-  .clone {
-    margin-inline: auto;
-    font-size: 14px;
   }
   h1 {
     font-size: clamp(54px, 11vw, 86px);
@@ -1096,15 +1201,6 @@ footer .brand svg {
     width: 17px;
     height: 17px;
   }
-  .clone {
-    font-size: clamp(10px, 2.88vw, 13px);
-    letter-spacing: -0.03em;
-    gap: 5px;
-  }
-  .clone svg {
-    height: 16px;
-    width: 16px;
-  }
   .art {
     width: 123%;
     margin-top: 0;
@@ -1230,9 +1326,6 @@ footer .brand svg {
   .closing .btn {
     width: 100%;
   }
-  .clone {
-    font-size: 2.85vw;
-  }
   .views {
     gap: 8px;
     font-size: 10px;
@@ -1303,34 +1396,8 @@ footer .brand svg {
   .intro .actions {
     margin-bottom: 20px;
   }
-  .clone {
-    font-size: 12px;
-    gap: 7px;
-    letter-spacing: 0;
-    align-items: start;
-  }
-  .clone code span {
-    display: block;
-    color: #cad3d3;
-  }
-  .clone code {
-    line-height: 1.55;
-  }
-  .clone > span {
-    line-height: 1.55;
-  }
-  .clone svg {
-    margin: 0;
-  }
   .art {
     margin-top: -6px;
-  }
-}
-@media (max-width: 370px) {
-  .clone {
-    font-size: 11px;
-    gap: 4px;
-    letter-spacing: -0.02em;
   }
 }
 

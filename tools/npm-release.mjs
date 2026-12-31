@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+
+const repo = 'https://github.com/fabus961/kern'
+const snapshot = new URL('../src/npm.json', import.meta.url)
+export function npmRelease({ name, version, commit, integrity }) {
+  assert.equal(name, 'kern-graph')
+  assert.match(version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/)
+  assert.match(commit, /^[a-f0-9]{40}$/)
+  assert.match(integrity, /^sha512-[A-Za-z0-9+/]{86}==$/)
+  return {
+    version,
+    url: 'https://www.npmjs.com/package/kern-graph/v/' + version,
+    changes: repo + '/blob/' + commit + '/CHANGELOG.md',
+    release: repo + '/releases/tag/v' + version,
+  }
+}
+
+async function get(url) {
+  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20000) })
+  assert.ok(response.ok, 'HTTP ' + response.status)
+  return response
+}
+
+export function candidate(pkg, release, commit, current) {
+  const next = { name: pkg.name, version: pkg.version, commit, integrity: pkg.dist.integrity }
+  const links = npmRelease(next)
+  assert.equal(pkg.repository.url, 'git+' + repo + '.git')
+  assert.equal(release.html_url, links.release)
+  assert.equal(release.tag_name, 'v' + pkg.version)
+  assert.equal(release.draft, false)
+  assert.equal(release.prerelease, false)
+  const order = next.version.localeCompare(current.version, 'en', { numeric: true })
+  assert.ok(order >= 0, 'Refusing to roll the public package back')
+  if (!order) assert.deepEqual(next, current, 'Unexpected change to an existing release')
+  return next
+}
+
+async function sync() {
+  const current = JSON.parse(readFileSync(snapshot, 'utf8'))
+  npmRelease(current)
+  const pkg = await (await get('https://registry.npmjs.org/kern-graph/latest')).json()
+  const release = await (await get('https://api.github.com/repos/fabus961/kern/releases/latest')).json()
+  assert.match(release.tag_name, /^v\d+\.\d+\.\d+$/)
+  const references = execFileSync(
+    'git',
+    ['ls-remote', '--tags', repo + '.git', 'refs/tags/' + release.tag_name + '^{}'],
+    { encoding: 'utf8' },
+  )
+  const commit = references.split('\t')[0]
+  const next = candidate(pkg, release, commit, current)
+  const filename = 'kern-graph-' + pkg.version + '.tgz'
+  assert.equal(pkg.dist.tarball, 'https://registry.npmjs.org/kern-graph/-/' + filename)
+  assert.ok(release.assets.some((asset) => asset.name === filename))
+  const bytes = Buffer.from(await (await get(pkg.dist.tarball)).arrayBuffer())
+  assert.equal('sha512-' + createHash('sha512').update(bytes).digest('base64'), next.integrity)
+  const sha = createHash('sha256').update(bytes).digest('hex')
+  assert.equal(release.assets.find((asset) => asset.name === filename).digest, 'sha256:' + sha)
+  if (process.argv.includes('--update')) writeFileSync(snapshot, JSON.stringify(next, null, 2) + '\n')
+  else assert.deepEqual(next, current)
+  console.log('Verified kern-graph@' + next.version + ' · ' + commit)
+}
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await sync()

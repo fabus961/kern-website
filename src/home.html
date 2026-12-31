@@ -59,7 +59,10 @@
             <a class="btn primary" href="#playground"><svg><use href="#play"/></svg><span data-en="Try Kern">Jetzt ausprobieren</span></a>
             <a class="btn" href="#docs"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></a>
           </div>
-          <button class="clone" data-copy="clone" aria-label="Git-Befehl kopieren" data-label="Copy Git command"><span>$</span><code><span>git clone </span>https://github.com/fabus961/kern.git</code><svg><use href="#copy"/></svg></button>
+          <div class="install-line">
+            <button class="install-copy" data-copy="install" aria-label="npm-Befehl kopieren" data-label="Copy npm command"><span aria-hidden="true">$</span><code>npm install kern-graph</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <a href="{{npmUrl}}" class="npm-link">npm <span class="npm-number">v{{npmVersion}}</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="art" aria-hidden="true">
           <img src="/assets/core.webp" width="1402" height="1122" fetchpriority="high" alt="">
@@ -79,7 +82,7 @@
             <button data-example="monitor" aria-pressed="false">API-Monitor</button>
           </div>
         </div>
-        <noscript><style>.studio,.patch-demo,.segments,.clone,#toggle{display:none!important}</style>
+        <noscript><style>.studio,.patch-demo,.segments,.install-copy svg,.terminal button svg,#toggle{display:none!important}.install-copy,.terminal button{cursor:text;user-select:text}</style>
         <p data-en="The interactive playground requires JavaScript. You can still read the complete walkthrough.">Der interaktive Playground benötigt JavaScript. Die Anleitung funktioniert auch ohne JavaScript.</p></noscript>
         <div class="studio">
           <div class="source">
@@ -129,7 +132,14 @@
     <section id="docs" class="band"><div class="wrap split">
       <div><div class="eyebrow"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></div>
         <h2 data-en="Start with Kern">Einstieg in Kern</h2>
-        <p data-en="Take the editor offline as a single HTML file. Use EN or DE to switch languages. The full manual is in German.">Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
+        <div class="terminal" id="install">
+          <div class="terminal-heading"><span><svg aria-hidden="true"><use href="#console"/></svg>Node.js 20+</span><a href="{{npmUrl}}">kern-graph@{{npmVersion}} ↗</a></div>
+          <button data-copy="install" aria-label="Installation kopieren" data-label="Copy installation"><span aria-hidden="true">$</span><code>npm install kern-graph</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <button data-copy="example" aria-label="Testbefehl kopieren" data-label="Copy test command"><span aria-hidden="true">$</span><code>npx kern ops round | npx kern test -</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <p data-en="Run these commands in your project. The second runs three rounding tests.">Installiere Kern in deinem Projekt. Der zweite Befehl prüft drei Beispiele zum Runden.</p>
+        </div>
+        <div class="package-links"><a href="{{releaseUrl}}" data-en="Release notes">Versionshinweise</a><a href="{{changesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern/tree/v{{npmVersion}}#mit-npm-installieren" data-en="JavaScript API">JavaScript-API</a></div>
+        <p class="offline-info" data-en="Take the editor offline as a single HTML file. Use EN or DE to switch languages. The full manual is in German.">Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
         <a href="/kern/editor.txt?rev={{commit}}" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span data-en="Download offline editor">Offline-Editor herunterladen</span></a>
       </div>
       <div class="resource-list">
