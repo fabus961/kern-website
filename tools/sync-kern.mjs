@@ -18,8 +18,10 @@ const { test, run, parse, load, compile } = await import(pathToFileURL(join(dir,
 const samples = {}
 const lessons = parse(read('web/lessons.json'))
 for (const name of ['stock', 'support', 'upload', 'batch', 'monitor']) {
-  const p = lessons[name]?.p ?? parse(read('examples/' + name + '.kern.json'))
-  const input = lessons[name]?.input ?? parse(read('examples/' + name + '.input.json'))
+  const lesson = name === 'stock' || name === 'support'
+  if (lesson) assert.ok(lessons[name], 'The selected editor revision is missing the ' + name + ' lesson')
+  const p = lesson ? lessons[name].p : parse(read('examples/' + name + '.kern.json'))
+  const input = lesson ? lessons[name].input : parse(read('examples/' + name + '.input.json'))
   const mock = p.api ? parse(read('examples/' + name + '.mock.json')) : undefined
   const report = test(p)
   assert(report.passed > 0 && report.failed === 0)

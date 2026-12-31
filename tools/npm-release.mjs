@@ -19,6 +19,17 @@ export function npmRelease({ name, version, commit, integrity }) {
   }
 }
 
+// Lessons can advance independently of the published CLI and library.
+export function editorRevision(stable, changed, source) {
+  npmRelease(stable)
+  if (changed) return stable.commit
+  const version = source.match(/^export const version="([^"]+)";$/m)?.[1]
+  assert.equal(version, stable.version, 'Pinned editor and verified package versions disagree')
+  const commit = source.match(/^export const commit="([a-f0-9]{40})";$/m)?.[1]
+  assert.ok(commit, 'Invalid pinned editor revision')
+  return commit
+}
+
 async function get(url) {
   const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20000) })
   assert.ok(response.ok, 'HTTP ' + response.status)

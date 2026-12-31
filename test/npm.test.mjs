@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { candidate, npmRelease } from '../tools/npm-release.mjs'
+import { candidate, editorRevision, npmRelease } from '../tools/npm-release.mjs'
 
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 const current = JSON.parse(read('src/npm.json'))
@@ -63,4 +63,14 @@ test('npm · static pages expose installation, test and versioned links in both 
     assert.ok(page.includes(file.includes('/en/') ? 'Copy test command' : 'Testbefehl kopieren'))
     assert.equal(page.match(/data-copy="install"/g)?.length, 2)
   }
+})
+
+test('npm · keep newer lessons for an unchanged release and advance both pins on an update', () => {
+  const pin = 'b'.repeat(40)
+  const source = 'export const version="' + sample.version + '";\nexport const commit="' + pin + '";'
+  assert.equal(editorRevision(sample, false, source), pin)
+  assert.equal(editorRevision(sample, true, source), sample.commit)
+  assert.throws(() => editorRevision(sample, false, source.replace(pin, 'main')))
+  assert.throws(() => editorRevision(sample, false, source.replace(sample.version, '1.8.0')))
+  assert.throws(() => editorRevision({ ...sample, commit: 'main' }, true, source))
 })

@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       revision: ${{ steps.package.outputs.sha }}
+      release: ${{ steps.package.outputs.release }}
       changed: ${{ steps.package.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -34,12 +35,17 @@ jobs:
         name: Compare npm latest with the GitHub tag, release and archived package
         run: |
           npm run sync:npm
-          node -p '"sha="+require("./src/npm.json").commit' >> "$GITHUB_OUTPUT"
-          if git diff --quiet -- src/npm.json; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-          else
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-          fi
+          node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
+          import { readFileSync } from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          import { editorRevision } from './tools/npm-release.mjs'
+          const stable = JSON.parse(readFileSync('src/npm.json', 'utf8'))
+          const changed = execFileSync('git', ['diff', '--name-only', '--', 'src/npm.json']).length > 0
+          const revision = editorRevision(stable, changed, readFileSync('dist/kern/data.js', 'utf8'))
+          console.log('release=' + stable.commit)
+          console.log('changed=' + changed)
+          console.log('sha=' + revision)
+          JS
 
   update:
     needs: inspect
@@ -66,13 +72,19 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Rebuild both languages, offline editor, examples and reference at the release commit
+      - name: Rebuild the editor and examples at the selected revision and recheck the package
+        env:
+          EDITOR_SHA: ${{ needs.inspect.outputs.revision }}
+          RELEASE_SHA: ${{ needs.inspect.outputs.release }}
+          CHANGED: ${{ needs.inspect.outputs.changed }}
         run: |
           npm run sync:npm
-          test "$(git -C ../kern rev-parse HEAD)" = "$(node -p "require('./src/npm.json').commit")"
+          test "$(git -C ../kern rev-parse HEAD)" = "$EDITOR_SHA"
+          test "$(node -p "require('./src/npm.json').commit")" = "$RELEASE_SHA"
           test "$(node -p "require('../kern/package.json').version")" = "$(node -p "require('./src/npm.json').version")"
           npm run sync:kern
           cmp dist/kern/editor.txt ../kern/Kern.html
+          if [ "$CHANGED" = false ]; then git diff --exit-code -- src dist; fi
           npm run verify
           python3 tools/kit.py --check
       - run: npm ci --prefix ../kern/tools/browser --ignore-scripts --no-audit --no-fund
