@@ -35,6 +35,10 @@ export function faq(en) {
           'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. The isolated runner checks which simulated services the program actually reads. Seven correct submissions and targeted errors tested the procedure without calling a model.',
         ],
         [
+          'When is a configuration file enough?',
+          'If the application already lets you change a threshold, a setting and boundary tests may be enough. In <a href="' + revision + '/docs/decisions/rehearsals.md">two synthetic exercises</a>, plain JavaScript, configuration and Kern all produced the expected outputs and states. We have no measured cost comparison for teams yet.',
+        ],
+        [
           'Can I use Kern commercially?',
           'The <a href="' +
             repo +
@@ -71,6 +75,10 @@ export function faq(en) {
         [
           'Wie prüft ihr Änderungen eines Modells?',
           'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Die isolierte Prüfung erkennt, welche simulierten Dienste ein Programm tatsächlich liest. Sieben korrekte Abgaben und gezielt eingebaute Fehler dienten als Probe ohne Modellaufruf.',
+        ],
+        [
+          'Wann reicht eine Konfigurationsdatei?',
+          'Lässt sich eine Schwelle bereits einstellen, genügen dafür oft der Parameter und Grenztests. Bei <a href="' + revision + '/docs/decisions/rehearsals.md">zwei erfundenen Aufgaben</a> lieferten JavaScript, Konfiguration und Kern die erwarteten Ausgaben und Folgezustände. Ein Kostenvergleich aus der Praxis steht aus.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',

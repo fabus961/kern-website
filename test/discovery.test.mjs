@@ -31,7 +31,7 @@ test('Sitemap, crawler rules and project references agree with the site', () => 
 test('Both home pages and the model guide link to the same research, study plan and roles', () => {
   for (const path of ['/', '/en/', '/llms.txt']) {
     const source = read(path)
-    for (const doc of ['decisions/research-review', 'decisions/research-plan', 'decisions/needs', 'decisions/study-s2', 'roles/README'])
+    for (const doc of ['decisions/research-review', 'decisions/research-plan', 'decisions/needs', 'decisions/rehearsals', 'decisions/study-s2', 'roles/README'])
       assert.ok(source.includes('/blob/' + commit + '/docs/' + doc + '.md'), path + ' · ' + doc)
   }
 })
