@@ -31,6 +31,8 @@ test('The public report distinguishes model tokens, simulated decisions and byte
     assert.match(report, /keine neuen Modellaufrufe|no new model calls/)
     assert.match(report, /Widerrufe möglich|withdrawal remained available/)
     assert.match(report, /decisions\/rehearsals\.md/)
+    assert.match(report, /36 Monaten.*7,2 Monaten.*zwölf Monaten|36 months.*7\.2 months.*12-month limit/)
+    assert.match(report, /fiktives Rechenbeispiel|hypothetical example/)
     assert.match(report, /Erhebung ist geschlossen|Data collection is closed/)
     assert.doesNotMatch(report, /\/api\/research\//)
   }
