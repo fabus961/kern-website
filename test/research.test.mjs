@@ -28,3 +28,15 @@ test('The public report distinguishes model tokens, simulated decisions and byte
     assert.doesNotMatch(report, /\/api\/research\//)
   }
 })
+
+test('Privacy pages give the same contact, controller and MySQL storage scope', () => {
+  for (const path of ['forschung/datenschutz/', 'en/research/privacy/']) {
+    const page = read(path + 'index.html')
+      .split('id="exercise"')[1]
+      .split('</main>')[0]
+    assert.ok(page.includes('mailto:research@kern-artificial.dev'))
+    assert.ok(page.includes('https://kern-graph.fabus961.chatgpt.site/impressum/'))
+    assert.match(page, /MySQL/)
+    assert.doesNotMatch(page, /PostgreSQL/)
+  }
+})
