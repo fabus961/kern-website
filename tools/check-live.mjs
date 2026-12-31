@@ -14,6 +14,14 @@ export function checkMap(host, xml, robots) {
   return links
 }
 
+// Bind the advertised feature to the editor that actually ships with this revision.
+export function checkLedgerPage(html, editor = false) {
+  const markers = editor
+    ? ['id="ledger"', 'ledgerStart', 'ledgerExport', 'ledgerRestore']
+    : ['id="ledger"', 'id="ledger-editor"', '/blob/' + commit + '/docs/users/ledger.md']
+  for (const marker of markers) assert.ok(html.includes(marker), 'Missing Ledger marker ' + marker)
+}
+
 async function get(url) {
   const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) })
   assert.equal(response.status, 200, url + ' · HTTP ' + response.status)
@@ -33,11 +41,15 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     for (const [, alternate] of html.matchAll(/hreflang="[^"]+" href="([^"]+)"/g))
       assert.ok(links.includes(alternate), alternate)
     if (url === host + '/' || url === host + '/en/') {
+      checkLedgerPage(html)
       assert.ok(html.includes('/blob/' + commit + '/'), url)
       for (const href of [npm.url, npm.release, npm.changes]) assert.ok(html.includes('href="' + href + '"'), url + ' · ' + href)
     }
+    if (url === host + '/editor.html' || url === host + '/editor') checkLedgerPage(html, true)
     console.log('200', url)
   }
   assert.ok((await get(host + '/kern/data.js')).includes('export const commit="' + commit + '"'))
+  const offline = readFileSync(new URL('../dist/kern/editor.txt', import.meta.url), 'utf8')
+  assert.ok((await get(host + '/kern/editor.txt?rev=' + commit)) === offline, 'Offline editor differs')
   console.log(links.length + ' canonical pages · ' + commit)
 }

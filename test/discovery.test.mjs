@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { checkMap } from '../tools/check-live.mjs'
+import { checkMap, checkLedgerPage } from '../tools/check-live.mjs'
 import { pages, origin, imprint, primary, mirror } from '../tools/metadata.mjs'
 import { commit, version } from '../dist/kern/data.js'
 import { test as check, run, patch } from '../dist/kern/kern.js'
@@ -139,4 +139,15 @@ test('The review exercise is available offline in both languages and excluded fr
     assert.ok(read(home).includes('href="/review.html' + suffix + '"'))
     assert.ok(read(home).includes('href="/kern/review.txt?rev=' + commit + '" download="Kern-Review.html"'))
   }
+})
+
+test('The live Ledger check rejects stale guides, missing actions and incomplete editors', () => {
+  for (const route of ['/', '/en/']) {
+    const html = read(route)
+    checkLedgerPage(html)
+    assert.throws(() => checkLedgerPage(html.replaceAll(commit, 'stale')), /Ledger/)
+    assert.throws(() => checkLedgerPage(html.replace('id="ledger-editor"', '')), /Ledger/)
+  }
+  checkLedgerPage(read('/editor'), true)
+  assert.throws(() => checkLedgerPage(read('/editor').replaceAll('ledgerRestore', ''), true), /Ledger/)
 })

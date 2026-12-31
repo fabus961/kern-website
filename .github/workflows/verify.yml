@@ -94,3 +94,34 @@ jobs:
           KERN_CORE=core node tools/research-browser.mjs
           KERN_CORE=core node tools/npm-browser.mjs
           KERN_CORE=core node tools/playground-browser.mjs
+
+  production:
+    name: Verify the deployed Ledger and editor download
+    if: github.repository == 'fabus961/kern-website' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify, editor]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency:
+      group: kern-primary-check
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Confirm the pinned release on the public host
+        run: |
+          for attempt in 1 2 3; do
+            current=$(git ls-remote https://github.com/fabus961/kern-website.git refs/heads/main | cut -f1)
+            test -n "$current"
+            if test "$current" != "$GITHUB_SHA"; then
+              echo "A newer deployment owns this check."
+              exit 0
+            fi
+            if node tools/check-live.mjs primary; then exit 0; fi
+            if test "$attempt" != 3; then sleep 30; fi
+          done
+          exit 1

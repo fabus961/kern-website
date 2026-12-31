@@ -85,6 +85,8 @@ Edit [the homepage](src/home.html), [tutorial](tools/guide.mjs), [FAQ](tools/faq
 | [Primary](https://kern-artificial.dev/) | `/editor.html` | [Primary sitemap](https://kern-artificial.dev/sitemap.xml) | `node tools/check-live.mjs` |
 | [Sites mirror](https://kern-graph.fabus961.chatgpt.site/) | `/editor` | [Mirror sitemap](https://kern-graph.fabus961.chatgpt.site/sitemap.xml) | `node tools/check-live.mjs sites` |
 
+On a push to main, the [website workflow](.github/workflows/verify.yml) waits for the browser checks, then tests the primary deployment. It verifies both Ledger entry points, the pinned manual, editor controls, sitemap and the actual offline download against the checkout. It retries twice at 30-second intervals and yields to a newer main revision. A failing check does not change the deployment. Compare the public revision with the expected commit before retrying.
+
 Build the mirror in the private hosting checkout with `.openai/hosting.json`. Each sitemap must use its own host. Check status codes and direct responses before submitting the root sitemap. Compare the submitted address and last read date in Search Console with the [sitemap rules](https://support.google.com/webmasters/answer/7451001?hl=en).
 
 The public site links to the project's central imprint. For another operator, adapt the origin and use a private `operator.private.json` outside the web root with string fields `name`, `street`, `city` (postal code and city) and `country`. In the private checkout run `node tools/build.mjs --operator`, repeat with `--operator --check` and run `npm run verify`. The rendered imprint is public and marked noindex. Exclude both the source data and generated imprint from public Git history.
