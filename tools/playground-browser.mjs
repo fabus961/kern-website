@@ -1,0 +1,81 @@
+import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
+import assert from 'node:assert/strict'
+
+const { chromium, firefox } = createRequire(
+  resolve(process.env.KERN_CORE || '../kern', 'tools/browser/package.json'),
+)('playwright')
+const origin = new URL(process.argv[2] || 'http://127.0.0.1:8080').origin
+for (const engine of [chromium, firefox]) {
+  const browser = await engine.launch()
+  try {
+    for (const [path, width] of [
+      ['/', 1340],
+      ['/en/', 375],
+    ]) {
+      const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width, height: 840 } })
+      const errors = []
+      page.on('pageerror', (e) => errors.push(e.message))
+      page.setDefaultTimeout(10000)
+      const frame = page.frameLocator('iframe[data-kern-editor]')
+      const flow = () => page.locator('#flow strong').allTextContents()
+      async function openEditor(name, input) {
+        await page.locator('#continue').press('Enter')
+        await frame.locator('.doc.active .docName', { hasText: name }).waitFor()
+        await frame.locator('#sources [data-key=input]').click()
+        assert.deepEqual(JSON.parse(await frame.locator('#codeText').inputValue()), input)
+        await page.locator('.editor-dialog button').first().click()
+        await page.locator('#continue:focus').waitFor()
+      }
+      await page.goto(origin + path + '#playground')
+      await page.locator('#inputs [name=onHand]').waitFor()
+      assert.deepEqual(await flow(), ['37', '23', '2'])
+      await page.fill('[name=onHand]', '57')
+      assert.deepEqual(await flow(), ['60', '0', '0'])
+      await page.fill('[name=onHand]', '-2')
+      assert.deepEqual(await flow(), ['—', '—', '—'])
+      await page.locator('#continue').press('Enter')
+      assert.equal(await page.locator('.editor-dialog').count(), 0)
+      assert.equal(await page.locator('[name=onHand]:focus').count(), 1)
+      await page.locator('#presets button').last().click()
+      assert.deepEqual(await flow(), ['59', '1', '1'])
+      await openEditor('stock', { onHand: 56, reserved: 9, incoming: 12, target: 60 })
+      await page.locator('[data-example=support]').press('Enter')
+      assert.ok(page.url().endsWith('?example=support#playground'))
+      assert.ok((await page.getAttribute('#language', 'href')).endsWith('?example=support#playground'))
+      assert.deepEqual(await flow(), ['12', 'true', '"onCall"'])
+      assert.deepEqual(await page.locator('#flow span').allTextContents(), ['num', 'bool', 'str'])
+      await page.click('[data-view=trace]')
+      assert.doesNotMatch(await page.textContent('#source'), /normalRoute/)
+      await page.locator('[name=workaround]').press('Space')
+      assert.match(await page.textContent('#source'), /normalRoute/)
+      assert.deepEqual(await flow(), ['12', 'false', '"teamLead"'])
+      await page.fill('[name=minutes]', '29')
+      assert.deepEqual(await flow(), ['12', 'false', '"support"'])
+      await openEditor('support', { affected: 12, minutes: 29, workaround: true })
+      await page.reload()
+      await page.locator('#inputs [name=workaround]').waitFor()
+      assert.deepEqual(await flow(), ['12', 'true', '"onCall"'])
+      for (const example of ['stock', 'support', 'upload', 'monitor', 'batch']) {
+        await page.click('[data-example=' + example + ']')
+        for (const w of [320, 375, 640, 840, 841, 1024, 1440]) {
+          await page.setViewportSize({ width: w, height: 850 })
+          assert.ok(
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            example + ' ' + w,
+          )
+        }
+        assert.equal((await flow()).length, 3)
+      }
+      assert.deepEqual(errors, [])
+      await page.close()
+      console.log(
+        engine.name(),
+        path,
+        '· named values, types, inputs, routing, editor and deep links OK',
+      )
+    }
+  } finally {
+    await browser.close()
+  }
+}

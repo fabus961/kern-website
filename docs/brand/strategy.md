@@ -2,7 +2,7 @@
 
 # Positioning and evidence
 
-Kern is an open-source programming language for typed JSON graphs. Each node names a calculation. People and AI agents can propose a focused change, inspect its effects and run embedded tests before accepting it. The CLI, local editor and JavaScript library are three ways to work with the same program.
+Kern is an open-source, typed dataflow language. A JSON graph connects inputs, calculations and outputs. Each node names a calculation. People and AI agents can propose a focused change, inspect its effects and run embedded tests before accepting it. The CLI, local editor and JavaScript library are three ways to work with the same program.
 
 ## Tagline
 
@@ -12,7 +12,9 @@ The two sentences describe actions available today. Show the deciding node in th
 
 ## Demonstrate one decision
 
-In the [upload planner](https://kern-artificial.dev/en/#playground), exactly 50 MB goes in one piece. At 51 MB the example plans six chunks. The comparison is strictly greater than 50. Changing it to greater than or equal would split a 50 MB file into five parts. A threshold of 50.5 would mishandle 50.25. These are rules of the [sample program](https://github.com/fabus961/kern/blob/main/examples/upload.kern.json), not requirements for upload services.
+In the [restocking example](https://kern-artificial.dev/en/?example=stock#playground), the shop needs 23 units. The supplier ships cartons of twelve. Rounding up gives two cartons, or 24 units. Change the stock on hand to reach the target and the order drops to zero. In [IT support](https://kern-artificial.dev/en/?example=support#playground), show a number, a boolean and a string in one decision.
+
+In the [upload planner](https://kern-artificial.dev/en/?example=upload#playground), exactly 50 MB goes in one piece. At 51 MB the example plans six chunks. The comparison is strictly greater than 50. Changing it to greater than or equal would split a 50 MB file into five parts. A threshold of 50.5 would mishandle 50.25. These are rules of the [sample program](https://github.com/fabus961/kern/blob/main/examples/upload.kern.json), not requirements for upload services.
 
 | Claim | Demonstration | Qualification |
 | --- | --- | --- |

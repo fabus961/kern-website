@@ -461,6 +461,102 @@ h2 {
   display: grid;
   grid-template-columns: 56% minmax(0, 1fr);
 }
+.scenario,
+#flow {
+  grid-column: 1/-1;
+  padding: 22px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.scenario h3 {
+  font-size: clamp(19px, 1.65vw, 23px);
+  letter-spacing: -0.035em;
+}
+#flow {
+  margin: 0;
+  list-style: none;
+  background: linear-gradient(110deg, #0b1917, #101c1b);
+}
+#flow:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(30px, 6vw, 100px);
+}
+#flow li {
+  position: relative;
+  font: 500 14px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+#flow li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: min(-18px, -2.7vw);
+  transform: translate(50%, -50%);
+  color: #6a9c8a;
+  font: 400 24px/1 var(--mono);
+}
+#flow span {
+  font-size: 12px;
+  color: #aac3bb;
+  margin-left: 10px;
+}
+#flow strong {
+  display: block;
+  font-size: 19px;
+  margin-top: 3px;
+  font-weight: 600;
+  color: var(--mint);
+}
+#inputs:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 14px 0 18px;
+}
+#inputs label {
+  font-size: 14px;
+  color: #c1ccca;
+  font-weight: 600;
+}
+#inputs input:not([type='checkbox']) {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: #070a0c;
+  color: var(--mint);
+  padding: 8px 11px;
+  font: 500 16px var(--mono);
+}
+#inputs .flag {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+#inputs input[type='checkbox'] {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--mint);
+}
+#inputs input[aria-invalid='true'] {
+  outline: 2px solid #ffaf98;
+}
+#decision:not(:empty) {
+  color: var(--mint);
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+#decision:not(:empty) + #output {
+  margin-top: 6px;
+  color: #b6c4c0;
+  font-size: 14px;
+}
 .source {
   background: #090d0f;
   min-width: 0;
@@ -497,7 +593,7 @@ h2 {
 }
 #source {
   overflow: auto;
-  height: 388px;
+  height: 420px;
   padding: 20px 24px 32px 0;
   font: 400 14px/1.85 var(--mono);
   tab-size: 2;
@@ -1092,13 +1188,16 @@ footer .brand svg {
   #overview:before {
     mask-image: radial-gradient(ellipse 65% 38% at 50% 73%, black, transparent);
   }
-  .studio,
   .split {
     display: block;
   }
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .source {
+    grid-row: 4;
     border-right: 0;
-    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
   }
   #source {
     height: 312px;
@@ -1120,6 +1219,7 @@ footer .brand svg {
     margin-bottom: 20px;
   }
   .segments {
+    flex-wrap: wrap;
     width: fit-content;
     margin-top: 24px;
   }
@@ -1237,13 +1337,39 @@ footer .brand svg {
   h2 {
     font-size: 36px;
   }
+  .scenario, #flow {
+    padding: 16px 18px;
+  }
+  #flow:not([hidden]) {
+    gap: 22px;
+  }
+  #flow li {
+    font-size: clamp(11px, 3.1vw, 14px);
+  }
+  #flow span {
+    display: block;
+    margin-left: 0;
+  }
+  #flow strong {
+    font-size: 14px;
+  }
+  #flow li:not(:last-child)::after {
+    right: -8px;
+    font-size: 16px;
+  }
+  #inputs:not(:empty) {
+    gap: 10px;
+  }
+  #inputs label {
+    font-size: 13px;
+  }
   .segments {
     width: 100%;
     gap: 0;
   }
   .segments button {
     font-size: clamp(12px, 3.35vw, 15px);
-    padding: 11px 3px;
+    padding: 11px 8px;
     flex: auto;
   }
   .studio,

@@ -169,7 +169,7 @@ output(
   'llms.txt',
   `# Kern
 
-> Kern ${version} is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
+> Kern ${version} is an MIT-licensed, typed dataflow language. Programs are JSON graphs. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
 
 ## Start here
 
@@ -180,6 +180,8 @@ output(
 - [Deutsch und interaktiver Playground](${origin}/)
 - [English editor](${origin}${editorPath}?lang=en)
 - [Deutschsprachiger Editor](${origin}${editorPath})
+- [Restock a shop in full cartons](${origin}/en/?example=stock#playground)
+- [Route a support incident](${origin}/en/?example=support#playground)
 - [Build an upload planner](${origin}/en/learn/)
 - [Anleitung auf Deutsch](${origin}/lernen/)
 - [Operation reference with runnable examples](${origin}/en/operations/)

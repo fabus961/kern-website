@@ -9,10 +9,12 @@ import * as Kern from '../dist/kern/kern.js'
 const root = fileURLToPath(new URL('../dist/', import.meta.url))
 const read = (file) => readFileSync(resolve(root, file), 'utf8').replaceAll('\r\n', '\n')
 
-test('Kern · Version, Herkunft und erwartete Ergebnisse der drei Startbeispiele', () => {
+test('Kern · pinned version and expected outputs for the five playground programs', () => {
   assert.match(version, /^\d+\.\d+\.\d+/)
   assert.match(commit, /^[0-9a-f]{40}$/)
   const expected = {
+    stock: { netStock: 37, shortfall: 23, cartons: 2, orderUnits: 24 },
+    support: { pageOnCall: true, queue: 'onCall' },
     upload: { mode: 'chunked', partCount: 13 },
     batch: { parts: [2, 3, 11], total: 16 },
     monitor: { sampleCount: 3, averageMs: 240, alert: true },
@@ -105,7 +107,10 @@ test('Paket · Offline-Editor enthält Runtime, KI-Anleitung und MIT-Lizenz', ()
     const source = read('kern/' + module + '.js')
       .replace(/^import .* from '\.\/codec\.js';$/gm, '')
       .replace(/^export /gm, '')
-    assert.ok(html.includes(source), 'Offline-Editor und Website verwenden verschiedene Module: ' + module)
+    assert.ok(
+      html.includes(source),
+      'Offline-Editor und Website verwenden verschiedene Module: ' + module,
+    )
   }
   for (const font of ['manrope', 'mono']) {
     assert.match(read('assets/fonts/' + font + '-OFL.txt'), /SIL Open Font License/i)
@@ -183,5 +188,24 @@ test('Download · beide Sprachen bieten das eigenständige Original ohne Hosting
   assert.ok(editorPage(offline, version) === read('editor.html'))
   for (const home of ['index.html', 'en/index.html']) {
     assert.ok(read(home).includes('href="/kern/editor.txt?rev=' + commit + '" download="Kern.html"'))
+  }
+})
+
+test('Both home pages define typed dataflow and both editors carry the same runnable lessons', () => {
+  for (const file of ['index.html', 'en/index.html']) {
+    const home = read(file)
+    assert.match(
+      home,
+      /Kern ist eine typisierte Datenflusssprache\.|Kern is a typed dataflow language\./,
+    )
+    assert.doesNotMatch(home, /Programmiersprache für KI-Agenten|programming language for AI agents/i)
+    assert.deepEqual(
+      [...home.matchAll(/data-example="(\w+)"/g)].map((m) => m[1]).sort(),
+      Object.keys(samples).sort(),
+    )
+  }
+  for (const file of ['editor.html', 'kern/editor.txt']) {
+    const data = JSON.parse(read(file).match(/^const data=(.+);$/m)[1])
+    for (const id of ['stock', 'support']) assert.deepEqual(data.lessons[id], samples[id])
   }
 })

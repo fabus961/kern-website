@@ -54,7 +54,7 @@
         <div class="intro">
           <div class="versionline"><a href="https://github.com/fabus961/kern/blob/{{commit}}/CHANGELOG.md" id="version">v{{version}}</a><span>Open Source</span></div>
           <h1><span data-en="Trace the logic.">Logik verfolgen.</span> <br><em data-en="Test the change.">Änderungen testen.</em></h1>
-          <p data-en="Kern is a programming language for AI agents. Each calculation has a name, so you can see which rules determine the result.">Kern ist eine Programmiersprache für KI-Agenten. Jede Berechnung hat einen Namen. So siehst du, welche Regeln das Ergebnis bestimmen.</p>
+          <p data-en="Kern is a typed dataflow language. You connect inputs, calculations and outputs in a JSON graph. Kern checks that the types match before the program runs.">Kern ist eine typisierte Datenflusssprache. Du verbindest Eingaben, Berechnungen und Ausgaben in einem JSON-Graphen. Kern prüft vor dem Start, ob die Typen zusammenpassen.</p>
           <div class="actions">
             <a class="btn primary" href="#playground"><svg><use href="#play"/></svg><span data-en="Try Kern">Jetzt ausprobieren</span></a>
             <a class="btn" href="#docs"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></a>
@@ -77,18 +77,27 @@
           <div><div class="eyebrow"><svg><use href="#console"/></svg>Playground</div>
           <h2 data-en="Kern in action">Kern in Aktion</h2></div>
           <div class="segments" id="samples" role="group" aria-label="Beispiel" data-label="Example">
-            <button data-example="upload" aria-pressed="true" data-en="Upload planner">Upload-Planer</button>
+            <button data-example="stock" aria-pressed="true" data-en="Restocking">Nachbestellung</button>
+            <button data-example="support" aria-pressed="false" data-en="IT support">IT-Support</button>
+            <button data-example="upload" aria-pressed="false">Upload</button>
             <button data-example="batch" aria-pressed="false" data-en="File batch">Dateistapel</button>
-            <button data-example="monitor" aria-pressed="false">API-Monitor</button>
+            <button data-example="monitor" aria-pressed="false" data-en="API monitor">API-Monitor</button>
           </div>
         </div>
         <noscript><style>.studio,.patch-demo,.segments,.install-copy svg,.terminal button svg,#toggle{display:none!important}.install-copy,.terminal button{cursor:text;user-select:text}</style>
-        <p data-en="The interactive playground requires JavaScript. You can still read the complete walkthrough.">Der interaktive Playground benötigt JavaScript. Die Anleitung funktioniert auch ohne JavaScript.</p></noscript>
+        <p data-en="The interactive examples require JavaScript. You can still follow the rules here.">Die interaktiven Beispiele benötigen JavaScript. Hier kannst du die Regeln nachlesen.</p>
+        <p data-en="Restocking. Of 34 units in stock, nine are reserved and twelve more are on the way. That leaves 37 against a target of 60. The shop orders two cartons of twelve to cover the shortfall of 23.">Nachbestellung. Von 34 Stück sind neun reserviert. Zwölf kommen hinzu. Damit sind 37 von 60 Stück verfügbar. Für die fehlenden 23 Stück bestellt der Laden zwei Kartons mit je zwölf Stück.</p>
+        <p data-en="IT support. Twelve customers are affected. Without a workaround the on-call engineer takes the ticket. With a workaround the team lead takes over after 30 minutes.">IT-Support. Zwölf Kunden sind betroffen. Ohne Ausweichlösung übernimmt die Rufbereitschaft. Mit Ausweichlösung geht das Ticket nach 30 Minuten an die Teamleitung.</p></noscript>
         <div class="studio">
+          <div class="scenario">
+            <h3 id="question"></h3>
+            <p id="hint"></p>
+          </div>
+          <ol id="flow" aria-label="Werte im Datenfluss" data-label="Values in the dataflow"></ol>
           <div class="source">
             <div class="pane-head">
               <div role="group" aria-label="Ansicht" data-label="View" class="views">
-                <button data-view="code" aria-pressed="true">upload.kern.json</button>
+                <button data-view="code" aria-pressed="true">stock.kern.json</button>
                 <button data-view="trace" aria-pressed="false">Trace</button>
                 <button data-view="bytes" aria-pressed="false">Bytecode</button>
               </div>
@@ -97,20 +106,23 @@
             <pre id="source" tabindex="0" aria-label="Programm" data-label="Program"></pre>
           </div>
           <div class="controls">
-            <div class="input-header"><label for="field" id="field-label"></label><button id="reset" data-en="Reset">Zurücksetzen</button></div>
-            <p id="hint"></p>
+            <div class="input-header"><span id="multi-title" data-en="Inputs">Eingaben</span><label for="field" id="field-label"></label><button id="reset" data-en="Reset">Zurücksetzen</button></div>
+            <div id="inputs"></div>
             <div class="input-line"><input id="field" type="text" autocomplete="off" spellcheck="false" aria-describedby="hint"><span id="unit"></span></div>
             <input id="slider" type="range" min="0" max="500" step="1" aria-labelledby="field-label">
             <div class="cases" id="presets"></div>
             <div class="input-header"><span data-en="Result">Ergebnis</span><span id="steps"></span></div>
-            <pre id="output" aria-live="polite"></pre>
+            <div aria-live="polite" aria-atomic="true">
+              <p id="decision"></p>
+              <pre id="output"></pre>
+            </div>
           </div>
           <div class="studio-footer">
             <span id="tests"></span><span id="bytes"></span>
             <a href="{{editor}}" id="continue"><svg><use href="#console"/></svg><span data-en="Continue in editor">Im Editor weiterarbeiten</span></a>
           </div>
         </div>
-        <p class="studio-note" data-en="All examples run locally in your browser. The API monitor uses sample data.">Alle Beispiele laufen lokal in deinem Browser. Der API-Monitor verwendet Beispieldaten.</p>
+        <p class="studio-note" data-en="These examples run locally with sample data. No orders, alerts or tickets are sent.">Alle Beispiele laufen lokal mit Testdaten. Es werden keine Bestellungen, Warnungen oder Tickets verschickt.</p>
       </div>
     </section>
 

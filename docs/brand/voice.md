@@ -15,10 +15,11 @@ Use each sentence of the tagline on its own line in the hero. Keep both full sto
 | Use | English | German UI |
 | --- | --- | --- |
 | Tagline | Trace the logic. Test the change. | Logik verfolgen. Änderungen testen. |
-| Introduction | Kern is a programming language for AI agents. | Kern ist eine Programmiersprache für KI-Agenten. |
+| Introduction | Kern is a typed dataflow language. | Kern ist eine typisierte Datenflusssprache. |
 | Primary action | Try Kern | Jetzt ausprobieren |
 | Tutorial | Learn Kern | Kern lernen |
-| Example | Upload planner | Upload-Planer |
+| First example | Restocking | Nachbestellung |
+| Second example | IT support | IT-Support |
 | Code graph | Node | Knoten |
 | Inspect execution | Trace | Trace |
 | Save a copy | Download offline editor | Offline-Editor herunterladen |
@@ -26,6 +27,7 @@ Use each sentence of the tagline on its own line in the hero. Keep both full sto
 
 ## Terms and feedback
 
+- Name the language first. Explain how the JSON graph connects inputs to outputs and how Kern checks types. Describe AI agents as one possible way to propose an edit.
 - A graph contains named calculations. A node is a single calculation. A trace lists the nodes evaluated for the current inputs. A static dependency may never run.
 - A slice retains dependencies for chosen outputs. A patch replaces specific expressions under a precondition. Explain which outputs might change and show the actual test result.
 - Source is readable JSON. Bytecode contains executable data. The VM runs the program. The host grants storage and external access. Explain which component receives data.

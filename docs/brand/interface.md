@@ -2,7 +2,7 @@
 
 # Interface and Interaction
 
-The homepage guides from the question to a verifiable rule. **Try it now** jumps directly to the Upload planner. There, two inputs suffice to see the difference between 50 and 51 MB. This sequence serves as the model for a new view: name the task, show the editable input, and place the result nearby.
+The homepage guides from the question to a verifiable rule. **Try Kern** opens the playground with the restocking example by default. Change the stock to see the difference between a full shelf and a one-unit shortage. This sequence serves as the model for a new view: name the task, show the editable input, and place the result nearby.
 
 Primarily [Page Template](../../src/home.html), [Stylesheet](../../dist/site.css), [Interaction](../../dist/app.js), and [Example Logic](../../dist/playground.js) are decisive. The following metrics refer to the website. The [Editor](../../dist/editor.html) utilizes Kern's workspace with the site's typography and navigation. The logo leads to the homepage. The footer links to guides and operations in the active language. EN and DE switch the language within the live editor. The offline file contains the same operation logic and uses locally available fonts.
 
@@ -49,15 +49,17 @@ The source view is a focusable, scrollable read area. The filename shows JSON, *
 
 | Example | Input | Test Result |
 | --- | --- | --- |
-| Upload planner | 50 and 51 MB | For 50 MB `direct` applies with one part. For 51 MB `chunked` applies with six parts. |
+| Restocking | 57 and 56 units on hand with the other defaults | No order at 57. At 56 order one carton of twelve. |
+| IT support | Twelve customers, 35 minutes, toggle workaround | On-call with no workaround. Team lead with a workaround. |
+| Upload | 50 and 51 MB | For 50 MB `direct` applies with one part. For 51 MB `chunked` applies with six parts. |
 | File batch | `9,10,11` or `[]` | Four parts total or an empty list with sum 0. The slider is omitted. |
 | API Monitor | 239 and 240 ms | The fixed average is 240 ms. For 239 ms an alarm appears, for equality it is omitted. |
 
-On a change the local VM recalculates immediately. The number field also processes decimal numbers. The slider represents integer values from 0 to 500. A list includes at most 32 numbers, commas separate entries and the dot marks decimal places. **Reset** loads the initial input for the current example.
+On a change the local VM recalculates immediately. The number field also processes decimal numbers. The stock and support inputs accept whole numbers from 0 to 1,000,000,000 and a boolean checkbox where specified. The upload slider uses quarter MB steps. The monitor slider uses whole milliseconds. A list includes at most 32 numbers, commas separate entries and the dot marks decimal places. **Reset** loads the initial input for the current example.
 
 On invalid input, `aria-invalid` marks the field. A specific correction hint replaces the result and the step count disappears. The test number in the footer describes the embedded cases of the example program. Entering your own input does not add a test.
 
-The separate patch demo shows an old instruction and a proposed one with minus and plus. **At 50 MB** it fails at the boundary case. **Over 50 MB** passes all five tests. Both variants use the original program as the starting point.
+The separate patch demo shows an old instruction and a proposed one with minus and plus. **50 MB or more** fails at the boundary. **Over 50.5 MB** misses 50.25 MB. The equivalent comparison passes all six tests. All variants start from the original program.
 
 ## Try operations in the graph
 

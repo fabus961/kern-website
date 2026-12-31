@@ -1,5 +1,5 @@
 import { editHere } from './editor-bridge.js'
-import { programs, readInput, previewPatch } from './playground.js'
+import { programs, readInput, validField, flowValues, previewPatch } from './playground.js'
 
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
@@ -16,7 +16,70 @@ window.addEventListener('hashchange', updateLanguageLink)
 updateLanguageLink()
 const t = (de, en) => (english ? en : de)
 const ui = {
+  stock: {
+    question: t(
+      'Wie viele Kartons muss der Laden nachbestellen?',
+      'How many cartons should the shop order?',
+    ),
+    hint: [
+      'Reservierte Ware geht vom Bestand ab, zugesagte Lieferungen kommen dazu. Der Großhändler liefert nur ganze Kartons mit je 12 Stück.',
+      'Subtract reservations and add confirmed deliveries. The supplier ships only full cartons of 12 units.',
+    ],
+    fields: {
+      onHand: t('Auf Lager', 'On hand'),
+      reserved: t('Reserviert', 'Reserved'),
+      incoming: t('Im Zulauf', 'Incoming'),
+      target: t('Sollbestand', 'Target stock'),
+    },
+    presets: [
+      [0, t('Normalfall', 'Typical order')],
+      [1, t('Ziel erreicht', 'At target')],
+      [2, t('1 fehlt', 'One short')],
+    ],
+    flow: ['netStock', 'shortfall', 'cartons'],
+    decision: ({ cartons, orderUnits }) =>
+      orderUnits
+        ? t(
+            cartons + (cartons === 1 ? ' Karton' : ' Kartons') + ' bestellen (' + orderUnits + ' Stück)',
+            'Order ' +
+              cartons +
+              (cartons === 1 ? ' carton' : ' cartons') +
+              ' (' +
+              orderUnits +
+              ' units)',
+          )
+        : t('Keine Nachbestellung nötig', 'No order needed'),
+  },
+  support: {
+    question: t('Wer übernimmt die Störung?', 'Who should handle the incident?'),
+    hint: [
+      'Bei mindestens 10 Betroffenen ohne Ausweichlösung übernimmt die Rufbereitschaft. Sonst geht das Ticket nach 30 Minuten vom Support an die Teamleitung.',
+      'Page the on-call engineer when at least 10 customers have no workaround. Otherwise, support handles the ticket until the team lead takes over at 30 minutes.',
+    ],
+    fields: {
+      affected: t('Betroffene Kunden', 'Customers affected'),
+      minutes: t('Wartezeit (Min.)', 'Wait time (min)'),
+      workaround: t('Ausweichlösung verfügbar', 'Workaround available'),
+    },
+    presets: [
+      [0, t('Ausfall', 'Outage')],
+      [1, t('Mit Lösung', 'Workaround')],
+      [3, t('9 Kunden', '9 customers')],
+    ],
+    flow: ['affected', 'pageOnCall', 'queue'],
+    decision: ({ queue }) =>
+      ({
+        onCall: t('Rufbereitschaft alarmieren', 'Page the on-call engineer'),
+        teamLead: t('An die Teamleitung übergeben', 'Escalate to the team lead'),
+        support: t('Beim Support belassen', 'Keep with support'),
+      })[queue],
+  },
   upload: {
+    question: t(
+      'Kann die Datei in einem Stück hochgeladen werden?',
+      'Can the file upload in one piece?',
+    ),
+    flow: ['sizeMB', 'chunked', 'mode'],
     label: ['Dateigröße', 'File size'],
     unit: 'MB',
     quick: ['0', '50', t('50,25', '50.25'), '51', '127'],
@@ -26,6 +89,8 @@ const ui = {
     ],
   },
   batch: {
+    question: t('Wie viele Blöcke braucht die Datensicherung?', 'How many chunks does the backup need?'),
+    flow: ['sizes', 'parts', 'total'],
     label: ['Dateigrößen', 'File sizes'],
     unit: 'MB',
     quick: ['[]', '9,10,11', '15,30,101'],
@@ -35,6 +100,11 @@ const ui = {
     ],
   },
   monitor: {
+    question: t(
+      'Soll der API-Monitor eine Warnung auslösen?',
+      'Should the API monitor trigger an alert?',
+    ),
+    flow: ['averageMs', 'slow', 'alert'],
     label: ['Warnschwelle', 'Alert threshold'],
     unit: 'ms',
     quick: ['200', '239', '240', '300'],
@@ -44,7 +114,8 @@ const ui = {
     ],
   },
 }
-let name = 'upload',
+const requested = new URL(location.href).searchParams.get('example')
+let name = Object.hasOwn(ui, requested) ? requested : 'stock',
   view = 'code',
   op = 'ge',
   result = null,
@@ -107,7 +178,75 @@ function showSource() {
   })
   pane.replaceChildren(...rows)
   pane.scrollTo(0, 0)
-  all('[data-view]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.view === view))
+  all('[data-view]').forEach((button) =>
+    button.setAttribute('aria-pressed', button.dataset.view === view),
+  )
+}
+
+function currentInput() {
+  if (!ui[name].fields) return readInput(name, field.value)
+  const raw = {}
+  for (const control of all('#inputs input')) {
+    const value = control.type === 'checkbox' ? control.checked : control.value
+    raw[control.name] = value
+    const type = programs[name].types.inputs[control.name]
+    control.setAttribute('aria-invalid', String(!validField(type, value)))
+  }
+  return readInput(name, raw)
+}
+function setFields(values) {
+  for (const control of all('#inputs input')) {
+    if (control.type === 'checkbox') control.checked = values[control.name]
+    else control.value = values[control.name]
+  }
+}
+function createFields(labels) {
+  const panel = $('#inputs')
+  panel.replaceChildren()
+  if (!labels) return
+  for (const [id, text] of Object.entries(labels)) {
+    const label = document.createElement('label')
+    const control = document.createElement('input')
+    control.name = id
+    control.autocomplete = 'off'
+    control.setAttribute('aria-describedby', 'hint output')
+    if (programs[name].types.inputs[id] === 'bool') {
+      control.type = 'checkbox'
+      label.className = 'flag'
+      label.append(control, text)
+    } else {
+      control.inputMode = 'numeric'
+      label.append(text, control)
+    }
+    control.oninput = execute
+    panel.append(label)
+  }
+}
+function renderFlow(input) {
+  const flow = $('#flow')
+  flow.replaceChildren()
+  const sample = programs[name]
+  const ids = ui[name].flow
+  const steps = input
+    ? flowValues(sample, input, result, ids)
+    : ids.map((id) => ({ id, type: sample.types.inputs[id] ?? sample.types.nodes[id].type }))
+  for (const { id, type, value } of steps) {
+    const step = document.createElement('li')
+    const label = document.createElement('code')
+    const badge = document.createElement('span')
+    const output = document.createElement('strong')
+    label.textContent = id
+    badge.textContent = type
+    badge.title = {
+      num: t('Zahl', 'Number'),
+      bool: t('Wahrheitswert', 'Boolean'),
+      str: t('Text', 'String'),
+      'num[]': t('Liste von Zahlen', 'List of numbers'),
+    }[type]
+    output.textContent = input ? compact(value) : '—'
+    step.append(label, badge, output)
+    flow.append(step)
+  }
 }
 
 function execute() {
@@ -116,18 +255,24 @@ function execute() {
   const steps = $('#steps')
   let input
   try {
-    input = readInput(name, field.value)
+    input = currentInput()
   } catch {
     input = null
   }
-  field.setAttribute('aria-invalid', !input)
+  field.setAttribute('aria-invalid', String(!ui[name].fields && !input))
   $('#continue').setAttribute('aria-disabled', String(!input))
-  $('#continue').href = '/editor.html?' + new URLSearchParams({ example: name, lang: english ? 'en' : 'de' })
+  $('#continue').href =
+    '/editor.html?' + new URLSearchParams({ example: name, lang: english ? 'en' : 'de' })
   output.classList.toggle('error', !input)
   result = null
+  $('#decision').textContent = ''
   if (!input) {
-    output.textContent =
-      name === 'batch'
+    output.textContent = ui[name].fields
+      ? t(
+          'Gib ganze Zahlen von 0 bis 1.000.000.000 ein.',
+          'Enter whole numbers between 0 and 1,000,000,000.',
+        )
+      : name === 'batch'
         ? t(
             'Gib bis zu 32 Zahlen mit Komma als Trennzeichen ein, z. B. 9,10,11. Nutze einen Punkt für Dezimalstellen.',
             'Enter up to 32 comma-separated numbers, e.g. 9,10,11. Use a decimal point for fractions.',
@@ -139,43 +284,59 @@ function execute() {
     steps.textContent = ''
   } else {
     result = vm.run(input, { mock, trace: true })
+    $('#decision').textContent = ui[name].decision?.(result.out) ?? ''
     if (!slider.hidden) slider.value = Object.values(input)[0]
     steps.textContent = result.steps + t(' Schritte', ' steps')
     output.textContent = Object.entries(result.out)
       .map(([k, v]) => k + ' = ' + compact(v))
       .join('\n')
   }
+  renderFlow(input)
+  const selected = ui[name].fields ? compact(input) : field.value.replaceAll(' ', '')
   all('[data-value]').forEach((button) =>
-    button.setAttribute('aria-pressed', button.dataset.value === field.value.replaceAll(' ', '')),
+    button.setAttribute('aria-pressed', button.dataset.value === selected),
   )
   if (view === 'trace') showSource()
 }
-function selectExample(reset = true) {
+function selectExample() {
   const { report, bytes, input } = programs[name],
     config = ui[name]
   all('[data-example]').forEach((button) =>
     button.setAttribute('aria-pressed', button.dataset.example === name),
   )
   $('[data-view=code]').textContent = name + '.kern.json'
-  $('#field-label').textContent = t(...config.label)
-  $('#unit').textContent = config.unit
+  $('#question').textContent = config.question
+  $('#field-label').hidden = !!config.fields
+  $('#multi-title').hidden = !config.fields
+  $('#field-label').textContent = config.fields ? '' : t(...config.label)
+  $('#unit').textContent = config.unit ?? ''
+  $('.input-line').hidden = !!config.fields
+  createFields(config.fields)
+  const url = new URL(language.href)
+  if (name !== 'stock') url.searchParams.set('example', name)
+  else url.searchParams.delete('example')
+  language.href = url.href
   $('#hint').textContent = t(...config.hint)
   $('#tests').textContent = '✓ ' + report.passed + '/' + report.results.length + ' Tests'
   $('#bytes').textContent = bytes.length + ' B Bytecode'
-  slider.hidden = name === 'batch'
+  slider.hidden = !!config.fields || name === 'batch'
   slider.step = name === 'upload' ? '0.25' : '1'
   field.inputMode = slider.hidden ? 'text' : 'decimal'
-  if (reset) {
+  if (config.fields) setFields(input)
+  else {
     const value = Object.values(input)[0]
     field.value = Array.isArray(value) ? value.join(', ') : value
   }
   $('#presets').replaceChildren(
-    ...config.quick.map((value) => {
+    ...(config.presets || config.quick).map((preset) => {
       const button = document.createElement('button')
-      button.dataset.value = value
-      button.textContent = value
+      const [index, label] = config.fields ? preset : [null, preset]
+      const values = config.fields ? programs[name].p.tests[index].in : label
+      button.dataset.value = config.fields ? compact(values) : label
+      button.textContent = label
       button.onclick = () => {
-        field.value = value
+        if (config.fields) setFields(values)
+        else field.value = values
         execute()
       }
       return button
@@ -186,8 +347,11 @@ function selectExample(reset = true) {
 }
 function renderPatch() {
   const { was, set, accepted, report } = previewPatch(op)
-  $('#try-patch').href = '/editor.html?' + new URLSearchParams({ example: 'upload', patch: op, lang: english ? 'en' : 'de' })
-  all('[data-patch]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.patch === op))
+  $('#try-patch').href =
+    '/editor.html?' + new URLSearchParams({ example: 'upload', patch: op, lang: english ? 'en' : 'de' })
+  all('[data-patch]').forEach((button) =>
+    button.setAttribute('aria-pressed', button.dataset.patch === op),
+  )
   $('#old').textContent = '− "chunked": ' + compact(was)
   $('#new').textContent = '+ "chunked": ' + compact(set)
   const verdict = $('#verdict')
@@ -214,10 +378,10 @@ function renderPatch() {
 
 editHere($('#continue'), () => {
   try {
-    return { example: name, input: readInput(name, field.value) }
+    return { example: name, input: currentInput() }
   } catch {
     execute()
-    field.focus()
+    $('#playground input[aria-invalid=true]')?.focus()
     return null
   }
 })
@@ -233,6 +397,9 @@ all('[data-example]').forEach(
   (button) =>
     (button.onclick = () => {
       name = button.dataset.example
+      const url = new URL(location.href)
+      url.searchParams.set('example', name)
+      history.replaceState(null, '', url)
       selectExample()
     }),
 )
@@ -299,11 +466,15 @@ document.addEventListener('focusin', (event) => {
 window.matchMedia('(max-width: 840px)').addEventListener('change', () => openMenu(false))
 const nav = all('nav a[href^="#"]')
 function updateNav() {
-  const above = nav.filter((link) => $(link.hash).getBoundingClientRect().top <= window.innerHeight * 0.32)
+  const above = nav.filter(
+    (link) => $(link.hash).getBoundingClientRect().top <= window.innerHeight * 0.32,
+  )
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4
   const active = bottom ? nav.at(-1) : (above.at(-1) ?? nav[0])
   nav.forEach((link) =>
-    link === active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'),
+    link === active
+      ? link.setAttribute('aria-current', 'location')
+      : link.removeAttribute('aria-current'),
   )
 }
 window.addEventListener('scroll', updateNav, { passive: true })

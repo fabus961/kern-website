@@ -15,17 +15,17 @@ export const pages = [
     path: '/',
     lang: 'de',
     kind: 'home',
-    title: 'Kern – Open-Source-Programmiersprache für KI-Agenten',
+    title: 'Kern – Typisierte Datenflusssprache für Regeln in JSON',
     description:
-      'Mit Kern schreiben KI-Agenten ausführbare JSON-Graphen. Teste Änderungen an einzelnen Knoten und prüfe den Ablauf im Browser – ohne Installation.',
+      'Kern ist eine typisierte Datenflusssprache. Probiere im Browser aus, wie ein Laden nachbestellt oder ein Supportteam Störungen zuweist. Verfolge jeden Schritt im JSON-Graphen.',
   },
   {
     path: '/en/',
     lang: 'en',
     kind: 'home',
-    title: 'Kern – Open-source programming language for AI agents',
+    title: 'Kern – A typed dataflow language for rules in JSON',
     description:
-      'Build typed JSON graphs with Kern. Run code in your browser, inspect the execution trace and test individual changes to a program before applying them.',
+      'Kern is a typed dataflow language. Run restocking and support routing rules in your browser. Follow each step in the JSON graph and test changes.',
   },
   {
     path: '/lernen/',
@@ -119,8 +119,8 @@ export function metadata(page, revision = version) {
       url: origin + '/',
       sameAs: repo,
       description: en
-        ? 'Kern represents programs as typed dataflow graphs in JSON.'
-        : 'Kern beschreibt Programme als typisierte Datenflussgraphen in JSON.',
+        ? 'Kern is an open-source, typed dataflow language with a JSON graph syntax.'
+        : 'Kern ist eine quelloffene, typisierte Datenflusssprache mit JSON-Graphen.',
     },
     {
       '@type': 'SoftwareSourceCode',

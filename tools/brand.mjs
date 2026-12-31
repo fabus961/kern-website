@@ -91,7 +91,7 @@ export function brand(en) {
    <p>${t('Beginne mit einer Entscheidung, die Menschen selbst prüfen können. Nenne die Eingabe, die Regel und das Ergebnis.', 'Start with a decision people can verify. Name the input, the rule and the result.')}</p>
    <blockquote>${t('„Bei 50 MB bleibt die Datei in einem Stück. Bei 51 MB plant Kern sechs Blöcke. Im Trace siehst du, welcher Vergleich darüber entscheidet.“', '“At 50 MB, the file stays in one piece. At 51 MB, Kern plans six chunks. The trace shows which comparison makes the decision.”')}</blockquote>
    <h3>${t('Logik verfolgen. Änderungen testen.', 'Trace the logic. Test the change.')}</h3>
-   <p>${t('Kern ist eine quelloffene Programmiersprache für KI-Agenten. Programme bestehen aus typisierten JSON-Graphen. Menschen und Agenten können einzelne Berechnungen ändern und mit eingebetteten Tests prüfen, wie sich das Ergebnis verändert.', 'Kern is an open-source programming language for AI agents. Programs are typed JSON graphs. People and agents can edit individual calculations and use built-in tests to check how the result changes.')}</p>
+   <p>${t('Kern ist eine quelloffene, typisierte Datenflusssprache. Ein JSON-Graph verbindet Eingaben, Berechnungen und Ausgaben. Menschen und Agenten können einzelne Berechnungen ändern und mit eingebetteten Tests prüfen, wie sich das Ergebnis verändert.', 'Kern is an open-source, typed dataflow language. A JSON graph connects inputs, calculations and outputs. People and agents can edit individual calculations and use built-in tests to check how the result changes.')}</p>
  </section>
  <section class="book-section" id="resources">
    <h2>${t('Material für deinen Beitrag', 'Resources for contributors')}</h2>

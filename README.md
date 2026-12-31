@@ -6,7 +6,14 @@
 
 [![Verify website](https://github.com/fabus961/kern-website/actions/workflows/verify.yml/badge.svg)](https://github.com/fabus961/kern-website/actions/workflows/verify.yml)
 
-This bilingual static site runs [Kern](https://github.com/fabus961/kern) examples in the browser. In the [playground](https://kern-artificial.dev/en/#playground), change the upload size from 50 to 50.25 MB. The trace shows why the planner now produces six chunks. Propose a threshold of 50.5 MB. Test four of six prevents the patch from being applied. Continue in the editor with the same input. The batch example and API monitor also run locally, with synthetic responses.
+[Kern](https://github.com/fabus961/kern) is a typed dataflow language. On this bilingual site the playground executes five programs in the browser. The three highlighted values come from the inputs and the VM trace. Their types come from the checked program.
+
+- [Restocking](https://kern-artificial.dev/en/?example=stock#playground) · Change the stock on hand from 57 to 56. Falling one unit short triggers a full carton of twelve.
+- [IT support](https://kern-artificial.dev/en/?example=support#playground) · Toggle the workaround. See how a count (`num`) affects a decision (`bool`) and a queue name (`str`). The trace shows which branches ran.
+- [Upload](https://kern-artificial.dev/en/?example=upload#playground) · Change the file size from 50 to 50.25 MB. The trace shows why the planner now produces six chunks. Propose a threshold of 50.5 MB. Test four of six prevents the patch from being applied.
+- [File batch](https://kern-artificial.dev/en/?example=batch#playground) and [API monitor](https://kern-artificial.dev/en/?example=monitor#playground) · Try an empty list or a latency threshold equal to the sample mean.
+
+The two practical lessons come from `web/lessons.json` in the pinned Kern revision. The other three programs come from `examples/`. The editor receives the selected example and current typed inputs locally. Only the example name goes into the page URL.
 
 Explore [all 30 operations](https://kern-artificial.dev/en/operations/). Compare `gt` with `ge` at exactly 50. Copy a program with its tests or open it in the editor. The tutorial opens with four tests. Use the language switch to try both versions.
 
@@ -61,6 +68,7 @@ With the [browser tools](https://github.com/fabus961/kern/blob/main/docs/users/e
 node ../kern/tools/browser/site.mjs http://127.0.0.1:8080
 node ../kern/tools/browser/review.mjs http://127.0.0.1:8080
 node tools/npm-browser.mjs http://127.0.0.1:8080
+node tools/playground-browser.mjs http://127.0.0.1:8080
 node tools/research-browser.mjs http://127.0.0.1:8080
 ```
 

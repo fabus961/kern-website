@@ -6,7 +6,7 @@
 
 **Kern — Trace the logic. Test the change.**
 
-Kern is an open-source language for typed JSON graphs. Each calculation has a name. People and AI agents can edit one rule, see which outputs may change and run tests in the same file.
+Kern is an open-source, typed dataflow language. A JSON graph connects inputs, named calculations and outputs. Kern checks types before execution. People and AI agents can edit one rule, see which outputs may change and run tests in the same file.
 
 Use the [approved translations](voice.md) for localized pages. [Download the logo and brand kit](https://kern-artificial.dev/en/brand/). Lead with the full name and describe independent extensions as “for Kern”.
 

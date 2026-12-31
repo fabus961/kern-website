@@ -6,7 +6,7 @@ export function faq(en) {
     ? [
         [
           'What is the Kern programming language?',
-          'Kern is an open-source dataflow language for AI agents and human developers. Each program is a JSON object with typed inputs, named operations, outputs and optional tests.',
+          'Kern is a typed dataflow language. You declare the types of inputs in JSON. Kern works out the type of each calculation and follows references to compute outputs. In the support example numbers (<code>num</code>) and a yes/no flag (<code>bool</code>) determine the queue name (<code>str</code>).',
         ],
         [
           'Does Kern need a language model?',
@@ -48,7 +48,7 @@ export function faq(en) {
     : [
         [
           'Was ist die Programmiersprache Kern?',
-          'Kern ist eine quelloffene Datenflusssprache für KI-Agenten und Menschen. Ein Programm ist ein JSON-Objekt mit typisierten Eingaben, benannten Operationen, Ausgaben und optionalen Tests.',
+          'Kern ist eine typisierte Datenflusssprache. Du gibst die Typen der Eingaben in JSON an. Kern leitet die Typen der Berechnungen ab und folgt den Verweisen bis zum Ergebnis. Im Supportbeispiel bestimmen Zahlen (<code>num</code>) und ein Ja/Nein-Wert (<code>bool</code>), welcher Teamname (<code>str</code>) ausgegeben wird.',
         ],
         [
           'Brauche ich dafür ein Sprachmodell?',

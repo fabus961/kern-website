@@ -16,9 +16,10 @@ const pkg = JSON.parse(read('package.json'))
 assert.equal(pkg.license, 'MIT')
 const { test, run, parse, load, compile } = await import(pathToFileURL(join(dir, 'src/kern.mjs')))
 const samples = {}
-for (const name of ['upload', 'batch', 'monitor']) {
-  const p = parse(read('examples/' + name + '.kern.json'))
-  const input = parse(read('examples/' + name + '.input.json'))
+const lessons = parse(read('web/lessons.json'))
+for (const name of ['stock', 'support', 'upload', 'batch', 'monitor']) {
+  const p = lessons[name]?.p ?? parse(read('examples/' + name + '.kern.json'))
+  const input = lessons[name]?.input ?? parse(read('examples/' + name + '.input.json'))
   const mock = p.api ? parse(read('examples/' + name + '.mock.json')) : undefined
   const report = test(p)
   assert(report.passed > 0 && report.failed === 0)
