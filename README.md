@@ -18,6 +18,8 @@ R-04 verlinkt den [Gesprächsleitfaden](https://github.com/fabus961/kern/blob/ma
 
 [S2](https://github.com/fabus961/kern/blob/main/docs/decisions/study-s2.md) prüft in R-06 auch die Folge der Zugriffe auf künstliche Antworten. Die FAQ trennt diese Proben von den 24 tatsächlichen Modellversuchen aus P1.
 
+[R-07](https://github.com/fabus961/kern/blob/main/tools/study/compare.mjs) prüft zwölf Fälle je Stand. Die technische Ladezeit und der Einrichtungsaufwand eines Teams sind getrennte Größen.
+
 [R-08](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren) prüft Zuteilung und Zeitwertung mit simulierten Entscheidungen. Die dort vorgegebenen Zeiten sind keine gemessenen Vorteile.
 
 Der [Zwischenstand R-12](https://github.com/fabus961/kern/blob/main/docs/decisions/research-status.md) trennt technische Prüfungen, angenommene Kosten und noch fehlende Beobachtungen. Die Startseiten und `llms.txt` verlinken den Stand des jeweils eingebetteten Commits.

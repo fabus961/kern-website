@@ -36,7 +36,7 @@ export function faq(en) {
         ],
         [
           'When is a configuration file enough?',
-          'If the application already lets you change a threshold, a setting and boundary tests may be enough. In <a href="' + revision + '/docs/decisions/rehearsals.md">two synthetic exercises</a>, plain JavaScript, configuration and Kern all produced the expected outputs and states. Our <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb">cost examples</a> use assumptions. We have no measured cost comparison for teams yet.',
+          'If the application already lets you change a threshold, a setting and boundary tests may be enough. In <a href="' + revision + '/docs/decisions/rehearsals.md">two synthetic exercises</a>, plain JavaScript, configuration and Kern all passed 12 cases before and after the change and after rollback. The monitor needs separate rules for the warning and the counter. Our <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb">cost examples</a> use assumptions. We have no measured cost comparison for teams yet.',
         ],
         [
           'Can I use Kern commercially?',
@@ -78,7 +78,7 @@ export function faq(en) {
         ],
         [
           'Wann reicht eine Konfigurationsdatei?',
-          'Lässt sich eine Schwelle bereits einstellen, genügen dafür oft der Parameter und Grenztests. Bei <a href="' + revision + '/docs/decisions/rehearsals.md">zwei erfundenen Aufgaben</a> lieferten JavaScript, Konfiguration und Kern die erwarteten Ausgaben und Folgezustände. Die <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb">Kostenbeispiele</a> beruhen auf Annahmen. Ein Vergleich aus der Praxis steht aus.',
+          'Lässt sich eine Schwelle bereits einstellen, genügen dafür oft der Parameter und Grenztests. Bei <a href="' + revision + '/docs/decisions/rehearsals.md">zwei erfundenen Aufgaben</a> lieferten JavaScript, Konfiguration und Kern in zwölf Fällen vor der Änderung, danach und nach dem Zurücksetzen die erwarteten Ergebnisse. Beim Monitor müssen Warnung und Zähler getrennt einstellbar sein. Die <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb">Kostenbeispiele</a> beruhen auf Annahmen. Ein Vergleich aus der Praxis steht aus.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',
