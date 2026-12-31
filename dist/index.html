@@ -32,7 +32,7 @@
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
-  <script type="module" src="/app.js?rev=4188b416ff52112dfcffae312f0c786777a96e36"></script>
+  <script type="module" src="/app.js?rev=f81df8c97c003d38fb48010f7100e84efcaf8975"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -74,7 +74,7 @@
     <section id="overview">
       <div class="wrap hero">
         <div class="intro">
-          <div class="versionline"><a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/CHANGELOG.md" id="version">v1.2.0</a><span>Open Source</span></div>
+          <div class="versionline"><a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/CHANGELOG.md" id="version">v1.2.0</a><span>Open Source</span></div>
           <h1><span>Code, den KI</span><br><em>versteht.</em></h1>
           <p>Kern ist eine Programmiersprache für KI-Agenten. Verfolge eine Regel im Graphen und teste eine Änderung, bevor du sie übernimmst.</p>
           <div class="actions">
@@ -137,12 +137,12 @@
       <div>
         <div class="eyebrow"><svg><use href="#nodes"/></svg>Graph Patches</div>
         <h2>Ein Knoten ändert die Entscheidung.</h2>
-        <p>Der Upload-Planer teilt Dateien über 50 MB auf. Was passiert, wenn ein Agent daraus „ab 50 MB“ macht? Prüfe beide Änderungen mit den Originaltests.</p>
+        <p>Der Planer teilt Dateien über 50 MB auf. Welche Änderungen wirken sich bei 50 oder 50,25 MB aus? Prüfe jeden Vergleich an denselben sechs Fällen.</p>
       </div>
       <div class="patch-demo">
         <div class="patch-title"><svg><use href="#nodes"/></svg>upload.kern.json <span>/let/chunked</span></div>
         <div class="diff"><code id="old"></code><code id="new"></code></div>
-        <div class="patch-actions"><button class="btn small" data-patch="ge" aria-pressed="true">Ab 50 MB</button><button class="btn small" data-patch="lt" aria-pressed="false">Über 50 MB</button></div>
+        <div class="patch-actions"><button class="btn small" data-patch="ge" aria-pressed="true">Ab 50 MB</button><button class="btn small" data-patch="shift" aria-pressed="false">Über 50,5 MB</button><button class="btn small" data-patch="lt" aria-pressed="false">Über 50 MB</button></div>
         <p id="verdict" aria-live="polite"></p>
         <a id="try-patch" href="/editor.html">Diesen Patch im Editor prüfen →</a>
       </div>
@@ -152,7 +152,7 @@
       <div><div class="eyebrow"><svg><use href="#book"/></svg><span>Dokumentation</span></div>
         <h2>Einstieg in Kern</h2>
         <p>Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
-        <a href="/kern/editor.txt?rev=4188b416ff52112dfcffae312f0c786777a96e36" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span>Offline-Editor herunterladen</span></a>
+        <a href="/kern/editor.txt?rev=f81df8c97c003d38fb48010f7100e84efcaf8975" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span>Offline-Editor herunterladen</span></a>
       </div>
       <div class="resource-list">
         <a href="/lernen/"><svg><use href="#console"/></svg><div><h3>Kern lernen</h3><span>Schritt für Schritt einen Upload-Planer testen</span></div></a>
@@ -161,7 +161,7 @@
         <a href="https://github.com/fabus961/kern/blob/main/docs/ai/README.md"><svg><use href="#nodes"/></svg><div><h3>KI-Dokumentation</h3><span>Modellkontext, Prompts und Änderungen prüfen</span></div></a>
         <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md"><svg><use href="#chip"/></svg><div><h3>Bytecode und Laufzeit</h3><span>Binärformat und virtuelle Maschine</span></div></a>
         <a href="/marke/"><svg><use href="#mark"/></svg><div><h3>Marke und Presse</h3><span>Markenhandbuch, Logos und Vorlagen</span></div></a>
-        <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/roles/README.md#aufträge-nach-120"><svg><use href="#people"/></svg><div><h3>Projektrollen</h3><span>Aufgaben und Übergaben für alle 18 Rollen</span></div></a>
+        <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/roles/README.md#aufträge-nach-120"><svg><use href="#people"/></svg><div><h3>Projektrollen</h3><span>Aufgaben und Übergaben für alle 18 Rollen</span></div></a>
       </div>
     </div></section>
 
@@ -172,17 +172,17 @@
 <details><summary>Brauche ich dafür ein Sprachmodell?</summary><p>Nein. Interpreter, Compiler und Browser-Editor funktionieren ohne KI-Konto. Ein Agent kann ein Programm erzeugen oder einen Patch vorschlagen. Kern prüft die Änderung und führt das Programm lokal aus.</p></details>
 <details><summary>Was unterscheidet Kern von gewöhnlichem JSON?</summary><p>JSON liefert die Schreibweise. Kern legt die Typen und ausführbaren Operationen fest. So vergleicht <code>["gt","$sizeMB",50]</code> eine Eingabe mit 50. Referenzen verbinden die Werte im Graphen.</p></details>
 <details><summary>Muss ich Node.js installieren?</summary><p>Playground und Editor laufen im Browser. Für die Kommandozeile brauchst du Node.js ab Version 20. Die <a href="https://github.com/fabus961/kern#readme">Anleitung im Repository</a> zeigt den lokalen Start.</p></details>
-<details><summary>Was kann ich mit Kern 1.2.0 lokal ausführen?</summary><p>Starte die CLI mit Node.js oder öffne den Offline-Editor. Die Python-VM liest KERN-01-Dateien. Aktiviere Autosave, um Entwürfe in diesem Browser zu behalten. Mit Speichern und Arbeitsbereich sicherst du alle Tabs samt offenen Patches in einer Datei. Eine Sitzung enthält ein einzelnes Programm mit Eingaben und Zustand. Der <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/decisions/ADR-007-isolation.md">experimentelle Runner</a> begrenzt private Stapel. Es gibt keinen öffentlichen Ausführungsdienst. Mehr dazu im <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/CHANGELOG.md">Änderungsprotokoll</a> und im <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/users/editor.md">Editor-Handbuch</a>.</p></details>
-<details><summary>Wird KI-generierter Code damit zuverlässiger?</summary><p>Das ist offen. Im <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen in JavaScript und drei mit einem vorab gewählten Kern-Ausschnitt. Über alle vier Versuche je Variante brauchte es 409 Tokens für JavaScript und 983 für Kern. Die Suche nach dem Ausschnitt war ausgeklammert. Für die <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/decisions/study.md">unabhängige Studie</a> fehlen neue Aufgaben und eine zweite Person zur Prüfung der Sollwerte.</p></details>
+<details><summary>Was kann ich mit Kern 1.2.0 lokal ausführen?</summary><p>Starte die CLI mit Node.js oder öffne den Offline-Editor. Die Python-VM liest KERN-01-Dateien. Aktiviere Autosave, um Entwürfe in diesem Browser zu behalten. Mit Speichern und Arbeitsbereich sicherst du alle Tabs samt offenen Patches in einer Datei. Eine Sitzung enthält ein einzelnes Programm mit Eingaben und Zustand. Der <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/decisions/ADR-007-isolation.md">experimentelle Runner</a> begrenzt private Stapel. Es gibt keinen öffentlichen Ausführungsdienst. Mehr dazu im <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/CHANGELOG.md">Änderungsprotokoll</a> und im <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/users/editor.md">Editor-Handbuch</a>.</p></details>
+<details><summary>Wird KI-generierter Code damit zuverlässiger?</summary><p>Das ist offen. Im <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen in JavaScript und drei mit einem vorab gewählten Kern-Ausschnitt. Über alle vier Versuche je Variante brauchte es 409 Tokens für JavaScript und 983 für Kern. Die Suche nach dem Ausschnitt war ausgeklammert. Für die <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/decisions/study.md">unabhängige Studie</a> fehlen neue Aufgaben und eine zweite Person zur Prüfung der Sollwerte.</p></details>
 <details><summary>Darf ich Kern kommerziell nutzen?</summary><p>Die <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT-Lizenz</a> erlaubt die kommerzielle Nutzung. Bewahre den Urheberrechts- und Lizenzhinweis in Kopien oder wesentlichen Teilen der Software auf.</p></details></div>
  </div></section>
     <section id="roadmap" class="band"><div class="wrap closing">
       <div class="eyebrow">Roadmap</div>
       <h2>Wann hilft Kern?</h2>
-      <p><span>Entdeckst du eine falsche Änderung mit Kern schneller? Die ersten 24 Modellläufe lassen diese Frage offen.</span> <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/decisions/needs.md">Der Gesprächsleitfaden</a> <span>ist vorbereitet. Den Ablauf haben wir mit erfundenen Fällen geprüft. Gespräche stehen noch aus.</span> <a href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/decisions/research-plan.md">Zum Prüfplan</a></p>
+      <p><span>Entdeckst du eine falsche Änderung mit Kern schneller? Die ersten 24 Modellläufe lassen diese Frage offen.</span> <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/decisions/needs.md">Der Gesprächsleitfaden</a> <span>ist vorbereitet. Den Ablauf haben wir mit erfundenen Fällen geprüft. Gespräche stehen noch aus.</span> <a href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/decisions/research-plan.md">Zum Prüfplan</a></p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span>Zur Roadmap</span></a>
-        <a class="btn" href="https://github.com/fabus961/kern/blob/4188b416ff52112dfcffae312f0c786777a96e36/docs/decisions/research-review.md"><span>Forschungsreview</span></a>
+        <a class="btn" href="https://github.com/fabus961/kern/blob/f81df8c97c003d38fb48010f7100e84efcaf8975/docs/decisions/research-review.md"><span>Forschungsreview</span></a>
         <a class="btn" href="https://github.com/fabus961/kern/blob/main/CONTRIBUTING.md"><svg><use href="#git"/></svg><span>Auf GitHub mitmachen</span></a>
       </div>
     </div></section>

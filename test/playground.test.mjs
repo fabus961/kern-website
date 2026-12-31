@@ -23,16 +23,22 @@ test('Playground · Eingaben mit Dezimalpunkt oder Komma und leerer Liste', () =
   }
 })
 
-test('Playground · Originalprogramm bleibt nach beiden Patch-Varianten erhalten', () => {
+test('Playground · Originalprogramm bleibt nach allen drei Patch-Varianten erhalten', () => {
   const { p } = programs.upload
   const initial = structuredClone(p)
   const wrong = previewPatch('ge')
   assert.equal(wrong.accepted, false)
   assert.equal(wrong.report.failed, 1)
   assert.equal(wrong.report.results[2].ok, false)
+  const shifted = previewPatch('shift')
+  assert.equal(shifted.accepted, false)
+  assert.equal(shifted.report.failed, 1)
+  assert.equal(shifted.report.results[3].ok, false)
+  assert.equal(p.tests[3].in.sizeMB, 50.25)
+  assert.throws(() => previewPatch('other'), TypeError)
   const same = previewPatch('lt')
   assert.equal(same.accepted, true)
-  assert.equal(same.report.passed, 5)
+  assert.equal(same.report.passed, 6)
   assert.deepEqual(p, initial)
 })
 

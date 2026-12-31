@@ -114,12 +114,12 @@
       <div>
         <div class="eyebrow"><svg><use href="#nodes"/></svg>Graph Patches</div>
         <h2 data-en="One node changes the decision.">Ein Knoten ändert die Entscheidung.</h2>
-        <p data-en="The upload planner splits files larger than 50 MB. What if an agent changes the comparison to “50 MB or more”? Try both patches against the original tests.">Der Upload-Planer teilt Dateien über 50 MB auf. Was passiert, wenn ein Agent daraus „ab 50 MB“ macht? Prüfe beide Änderungen mit den Originaltests.</p>
+        <p data-en="The planner splits files over 50 MB. Which changes would alter the result at 50 or 50.25 MB? Test each comparison against the same six cases.">Der Planer teilt Dateien über 50 MB auf. Welche Änderungen wirken sich bei 50 oder 50,25 MB aus? Prüfe jeden Vergleich an denselben sechs Fällen.</p>
       </div>
       <div class="patch-demo">
         <div class="patch-title"><svg><use href="#nodes"/></svg>upload.kern.json <span>/let/chunked</span></div>
         <div class="diff"><code id="old"></code><code id="new"></code></div>
-        <div class="patch-actions"><button class="btn small" data-patch="ge" aria-pressed="true" data-en="50 MB or more">Ab 50 MB</button><button class="btn small" data-patch="lt" aria-pressed="false" data-en="Over 50 MB">Über 50 MB</button></div>
+        <div class="patch-actions"><button class="btn small" data-patch="ge" aria-pressed="true" data-en="50 MB or more">Ab 50 MB</button><button class="btn small" data-patch="shift" aria-pressed="false" data-en="Over 50.5 MB">Über 50,5 MB</button><button class="btn small" data-patch="lt" aria-pressed="false" data-en="Over 50 MB">Über 50 MB</button></div>
         <p id="verdict" aria-live="polite"></p>
         <a id="try-patch" href="{{editor}}" data-en="Review this patch in the editor →">Diesen Patch im Editor prüfen →</a>
       </div>

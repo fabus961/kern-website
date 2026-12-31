@@ -29,7 +29,9 @@ export function readInput(name, raw) {
 export function previewPatch(op) {
   const p = samples.upload.p
   const was = p.let.chunked
-  const set = op === 'lt' ? ['lt', 50, '$sizeMB'] : ['ge', '$sizeMB', 50]
+  const changes = { lt: ['lt', 50, '$sizeMB'], ge: ['ge', '$sizeMB', 50], shift: ['gt', '$sizeMB', 50.5] }
+  if (!Object.hasOwn(changes, op)) throw new TypeError('patch')
+  const set = changes[op]
   try {
     const next = patch(p, [{ id: 'chunked', was, set }])
     return { was, set, accepted: true, report: test(next) }

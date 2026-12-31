@@ -75,11 +75,12 @@
   "out": {"partCount": "$partCount"},
   "tests": [
     {"in": {"sizeMB": 50}, "out": {"partCount": 1}},
+    {"in": {"sizeMB": 50.25}, "out": {"partCount": 6}},
     {"in": {"sizeMB": 51}, "out": {"partCount": 6}},
     {"in": {"sizeMB": 60}, "out": {"partCount": 6}}
   ]
 }</code></pre>
-<p>Each entry in <code>let</code> defines one node. The dollar sign in <code>$sizeMB</code> refers to the input. The prefix in <code>$pieces</code> works the same way for a calculated value. All three tests should pass.</p>
+<p>Each entry in <code>let</code> defines one node. The dollar sign in <code>$sizeMB</code> refers to the input. The prefix in <code>$pieces</code> works the same way for a calculated value. All four tests should pass. The second test checks a fractional size of 50.25 MB.</p>
 
 <h2>Read the execution trace</h2>
 <p>Open <strong>Trace</strong>. The comparison <code>gt</code> returns true. The next two nodes divide 51 by 10 and round 5.1 up to 6. The final <code>if</code> selects 6. The command line returns the result and step count together.</p>
@@ -93,7 +94,7 @@
   "was": ["gt", "$sizeMB", 50],
   "set": ["ge", "$sizeMB", 50]
 }]</code></pre>
-<p>Kern checks the old instruction against <code>was</code>, then runs the tests on the proposed version. Exactly 50 MB would now yield five parts. The first test expects one, so Kern rejects the patch. The other two cases alone would have missed the change.</p>
+<p>Kern checks the old instruction against <code>was</code>, then runs the tests on the proposed version. Exactly 50 MB would now yield five parts. The first test expects one, so Kern rejects the patch. The other three cases would miss this change. Moving the threshold to 50.5 MB would fail only the test at 50.25 MB.</p>
 <p>The <code>num</code> type also permits zero and negative values. Enter <code>0</code> and <code>-1</code> in the file size field in the <a href="../#playground">interactive playground</a>. The <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">full upload planner</a> explicitly rejects them. The <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">language reference (German)</a> covers functions, operators and runtime limits.</p>
 <h2>Reuse the rule in a local module</h2>
 <p>In the project directory, run <code>node cli.mjs link examples/batch.bundle.json</code>. Kern checks the version, the content checksum and four tests before it prints a standalone program. See the <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#lokale-module-einbinden">module guide</a>.</p>

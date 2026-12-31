@@ -75,11 +75,12 @@
   "out": {"partCount": "$partCount"},
   "tests": [
     {"in": {"sizeMB": 50}, "out": {"partCount": 1}},
+    {"in": {"sizeMB": 50.25}, "out": {"partCount": 6}},
     {"in": {"sizeMB": 51}, "out": {"partCount": 6}},
     {"in": {"sizeMB": 60}, "out": {"partCount": 6}}
   ]
 }</code></pre>
-<p>Jeder Eintrag in <code>let</code> definiert einen Knoten. Das Dollarzeichen in <code>$sizeMB</code> verweist auf die Eingabe. Mit <code>$pieces</code> greifst du auf dieselbe Weise auf einen berechneten Wert zu. Alle drei Tests sollten bestehen.</p>
+<p>Jeder Eintrag in <code>let</code> definiert einen Knoten. Das Dollarzeichen in <code>$sizeMB</code> verweist auf die Eingabe. Mit <code>$pieces</code> greifst du auf dieselbe Weise auf einen berechneten Wert zu. Alle vier Tests sollten bestehen. Der zweite prüft eine Dateigröße von 50,25 MB.</p>
 
 <h2>Welche Knoten werden ausgeführt?</h2>
 <p>Öffne <strong>Protokoll</strong>. Der Vergleich <code>gt</code> liefert <code>true</code>. Die nächsten beiden Knoten teilen 51 durch 10 und runden 5,1 auf 6 auf. Zum Schluss wählt <code>if</code> die 6 aus. Die Kommandozeile gibt Ergebnis und Schrittzahl zusammen aus.</p>
@@ -93,7 +94,7 @@
   "was": ["gt", "$sizeMB", 50],
   "set": ["ge", "$sizeMB", 50]
 }]</code></pre>
-<p>Kern vergleicht die bisherige Anweisung mit <code>was</code> und führt die Tests mit der vorgeschlagenen Fassung aus. Genau 50 MB würden jetzt fünf Teile ergeben. Der erste Test erwartet einen Teil, deshalb weist Kern den Patch ab. Mit den beiden anderen Fällen allein wäre die Änderung unentdeckt geblieben.</p>
+<p>Kern vergleicht die bisherige Anweisung mit <code>was</code> und führt die Tests mit der vorgeschlagenen Fassung aus. Genau 50 MB würden jetzt fünf Teile ergeben. Der erste Test erwartet einen Teil, deshalb weist Kern den Patch ab. Die anderen drei Fälle würden diese Änderung übersehen. Eine Verschiebung auf 50,5 MB würde nur der Test bei 50,25 MB erkennen.</p>
 <p>Der Typ <code>num</code> erlaubt auch null und negative Werte. Gib im <a href="../#playground">interaktiven Playground</a> die Werte <code>0</code> und <code>-1</code> ins Feld für die Dateigröße ein. Der <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">vollständige Upload-Planer</a> lehnt diese Größen ausdrücklich ab. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">Sprachreferenz</a> erklärt Funktionen, Operationen und Laufzeitgrenzen.</p>
 <h2>Eine Regel als lokales Modul wiederverwenden</h2>
 <p>Führe im Projektordner <code>node cli.mjs link examples/batch.bundle.json</code> aus. Kern prüft die Version, die Prüfsumme des Inhalts und vier Tests. Danach erhältst du ein eigenständiges Programm. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#lokale-module-einbinden">Modulanleitung</a> erklärt den Aufbau.</p>

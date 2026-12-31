@@ -75,7 +75,8 @@ test('The guide code, output, trace and rejected change are reproducible in both
     for (const suffix of ['', '&amp;patch=ge']) {
       assert.ok(read(path).includes('href="/editor.html?' + language + 'example=tutorial' + suffix + '"'))
     }
-    assert.equal(check(p).passed, 3)
+    assert.equal(check(p).passed, 4)
+    assert.throws(() => patch(p, [{ ...changes[0], set: ['gt', '$sizeMB', 50.5] }]), { code: 'TEST', path: '/tests/1' })
     assert.deepEqual(run(p, { sizeMB: 51 }), result)
     assert.equal(run(p, { sizeMB: 50 }, { trace: true }).trace.length, 2)
     assert.throws(() => patch(p, changes), { code: 'TEST' })

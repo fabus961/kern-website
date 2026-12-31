@@ -19,7 +19,7 @@ const ui = {
   upload: {
     label: ['Dateigröße', 'File size'],
     unit: 'MB',
-    quick: ['0', '50', '51', '127'],
+    quick: ['0', '50', t('50,25', '50.25'), '51', '127'],
     hint: [
       'Über 50 MB teilt Kern die Datei in 10-MB-Blöcke. Leere Dateien werden abgelehnt.',
       'Kern splits files over 50 MB into 10 MB chunks and rejects empty files.',
@@ -163,6 +163,7 @@ function selectExample(reset = true) {
   $('#tests').textContent = '✓ ' + report.passed + '/' + report.results.length + ' Tests'
   $('#bytes').textContent = bytes.length + ' B Bytecode'
   slider.hidden = name === 'batch'
+  slider.step = name === 'upload' ? '0.25' : '1'
   field.inputMode = slider.hidden ? 'text' : 'decimal'
   if (reset) {
     const value = Object.values(input)[0]
@@ -191,6 +192,13 @@ function renderPatch() {
   $('#new').textContent = '+ "chunked": ' + compact(set)
   const verdict = $('#verdict')
   verdict.classList.toggle('error', !accepted)
+  if (op === 'shift' && !accepted) {
+    verdict.textContent = t(
+      'Abgelehnt. Bei 50,25 MB bliebe die Datei in einem Teil. Der Test erwartet sechs Blöcke.',
+      'Rejected. At 50.25 MB the file would stay in one piece. The test expects six parts.',
+    )
+    return
+  }
   verdict.textContent = accepted
     ? t(
         'Angenommen. Alle ' +

@@ -52,6 +52,7 @@ test('Kern · Upload-Schwelle und eine Regression bei genau 50 MB', () => {
   for (const [sizeMB, mode, partCount] of [
     [0, 'reject', 0],
     [50, 'direct', 1],
+    [50.25, 'chunked', 6],
     [51, 'chunked', 6],
     [60, 'chunked', 6],
     [61, 'chunked', 7],
