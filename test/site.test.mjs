@@ -209,3 +209,15 @@ test('Both home pages define typed dataflow and both editors carry the same runn
     for (const id of ['stock', 'support']) assert.deepEqual(data.lessons[id], samples[id])
   }
 })
+
+test('Ledger connects the patch demo to the pinned manual and opt-in editor',()=>{
+  for (const [file,title] of [['index.html','Ausgangsregel'],['en/index.html','Original rule']]) {
+    const html=read(file)
+    assert.ok(html.includes('id="ledger"'))
+    assert.ok(html.includes(title))
+    assert.ok(html.includes('/blob/'+commit+'/docs/users/ledger.md'))
+    assert.ok(html.includes('id="ledger-editor"'))
+  }
+  assert.ok(read('editor.html').includes('ledgerStart'))
+  assert.ok(read('llms.txt').includes('docs/users/ledger.md'))
+})

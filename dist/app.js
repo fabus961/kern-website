@@ -349,6 +349,14 @@ function renderPatch() {
   const { was, set, accepted, report } = previewPatch(op)
   $('#try-patch').href =
     '/editor.html?' + new URLSearchParams({ example: 'upload', patch: op, lang: english ? 'en' : 'de' })
+  $('#ledger-editor').href = $('#try-patch').href
+  const proposed = { ge: 'sizeMB ≥ 50', shift: 'sizeMB > 50.5', lt: '50 < sizeMB' }[op]
+  const status = $('#ledger-status')
+  status.classList.toggle('failed', !accepted)
+  status.textContent = (accepted ? t('Bestanden', 'Passed') : t('Abgelehnt', 'Rejected')) +
+    ' · ' + report.passed + '/' + (report.passed + report.failed) + ' Tests'
+  $('#ledger-proposal').textContent = proposed
+  $('#ledger-current').textContent = accepted ? proposed : 'sizeMB > 50'
   all('[data-patch]').forEach((button) =>
     button.setAttribute('aria-pressed', button.dataset.patch === op),
   )
@@ -385,6 +393,7 @@ editHere($('#continue'), () => {
     return null
   }
 })
+editHere($('#ledger-editor'), () => ({ example: 'upload', patch: op }))
 editHere($('#try-patch'), () => ({ example: 'upload', patch: op }))
 
 field.oninput = execute

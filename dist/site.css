@@ -1712,3 +1712,17 @@ body:has(.editor-dialog[open]) { overflow: hidden }
   #navigation { font-size: 13px; gap: 10px; }
   .bar:has(#navigation) .tools { gap: 10px; }
 }
+
+#ledger .actions { margin-top: 26px; flex-wrap: wrap }
+#ledger p + p { margin-top: 14px; max-width: 45ch }
+.ledger-demo ol { list-style: none; padding: 26px 26px 0; margin: 0 }
+.ledger-demo li { position: relative; margin: 0 0 0 7px; padding: 0 0 24px 24px; border-left: 1px solid var(--rim) }
+.ledger-demo li:last-child { border-color: transparent; padding-bottom: 0 }
+.ledger-demo li::before {
+  content: ''; position: absolute; width: 9px; height: 9px; background: var(--mint); border-radius: 50%;
+  left: -5px; top: 7px; box-shadow: 0 0 0 4px var(--surface)
+}
+.ledger-demo code { display: block; font: 15px/1.7 var(--mono); color: var(--muted) }
+.ledger-demo .failed { color: #ffb5a2 }
+.ledger-demo p { padding: 22px 24px 10px; font-size: 15px }
+.ledger-demo > a { display: inline-block; margin: 0 24px 24px; color: var(--mint) }
