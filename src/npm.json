@@ -1,6 +1,6 @@
 {
   "name": "kern-graph",
-  "version": "1.4.1",
-  "commit": "8a4968726a4ec8b2a9f680a507dae830776467fe",
-  "integrity": "sha512-i80DF0ZVr7DRd+Ck45aoV2ByemxUEgLEvYJ4JmFDXQNfpLIib8TZ/6+xnLabijZWnzubuN0UmEKsf1z4Xl+baw=="
+  "version": "1.5.0",
+  "commit": "7fdc4cb51b58b915b582bad9f0b58ed8d89bcc97",
+  "integrity": "sha512-N2ZpPFCqbNSUjQECsQTdeENjfCyNjOJm5VVy3VUsO19gQcIPMZyLRqhcD2Cy0xmZe3oGFyWMS5t/Poq6q32T1Q=="
 }
