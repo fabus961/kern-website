@@ -73,6 +73,8 @@ for (const engine of [chromium, firefox]) {
       await page.locator('#exercise h2').waitFor()
       await open(root + (en ? 'privacy' : 'datenschutz') + '/')
       assert.equal(await page.locator('input').count(), 0)
+      const withdrawal = 'https://research.kern-artificial.dev' + (en ? '/en/research/privacy/' : '/forschung/datenschutz/')
+      assert.equal(await page.locator('#exercise a[href="' + withdrawal + '"]').count(), 1)
     }
     assert.deepEqual(errors, [])
     console.log(engine.name(), 'DE + EN · local previews OK')
