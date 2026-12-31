@@ -27,7 +27,10 @@ test('The public report distinguishes model tokens, simulated decisions and byte
       : 'https://research.kern-artificial.dev/'
     assert.ok(read(path + 'index.html').includes('href="' + destination + '"'))
     const report = read(path + 'index.html').split('id="results"')[1]
-    for (const n of [409, 983, 870, 821, 64]) assert.ok(report.includes(String(n)))
+    for (const n of [409, 983, 870, 821, 64, 288, 58]) assert.ok(report.includes(String(n)))
+    assert.match(report, /keine neuen Modellaufrufe|no new model calls/)
+    assert.match(report, /Widerrufe möglich|withdrawal remained available/)
+    assert.match(report, /decisions\/rehearsals\.md/)
     assert.match(report, /Erhebung ist geschlossen|Data collection is closed/)
     assert.doesNotMatch(report, /\/api\/research\//)
   }
