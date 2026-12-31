@@ -27,7 +27,7 @@ SOFTWARE.
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5+z+u3eGYR0KR45BUvB55N+W5CwjMmJq3E1kH41ADLw='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kern-Editor – JSON-Graphen ausführen und testen</title>
   <meta name="description" content="Öffne Kern-Programme, bearbeite Knoten und prüfe Tests, Trace und Bytecode. Der Editor arbeitet lokal im Browser und lässt sich offline nutzen.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -2820,6 +2820,7 @@ async function ledgerPanel() {
     function field(id, text) {
       const label = el('label', '', text),
         input = el('input', 'ledgerFile')
+      input.autocomplete = 'off'
       input.type = 'file'
       input.id = id
       label.append(input)
@@ -2933,6 +2934,8 @@ async function ledgerPanel() {
   )
   const filters = el('div', 'ledgerTools')
   const search = el('input')
+  search.autocomplete = 'off'
+  search.spellcheck = false
   search.type = 'search'
   search.placeholder = t('Knoten oder Referenz', 'Node or reference')
   search.setAttribute('aria-label', search.placeholder)

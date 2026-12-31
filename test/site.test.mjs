@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
@@ -220,4 +221,16 @@ test('Ledger connects the patch demo to the pinned manual and opt-in editor',()=
   }
   assert.ok(read('editor.html').includes('ledgerStart'))
   assert.ok(read('llms.txt').includes('docs/users/ledger.md'))
+})
+
+test('The hosted editor preserves the script pinned by the offline content security policy', () => {
+  for (const file of ['editor.html', 'kern/editor.txt']) {
+    const html = read(file)
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    assert.equal(scripts.length, 1)
+    const digest = createHash('sha256').update(scripts[0][1]).digest('base64')
+    assert.ok(html.includes("script-src 'sha256-" + digest + "';"))
+    assert.ok(html.includes("script-src-attr 'none'"))
+    assert.ok(html.includes("connect-src 'none'"))
+  }
 })

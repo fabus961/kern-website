@@ -27,7 +27,7 @@ SOFTWARE.
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5+z+u3eGYR0KR45BUvB55N+W5CwjMmJq3E1kH41ADLw='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kern · Lokale Entwicklungsumgebung</title>
 <style>:root{--ground:#101318;--panel:#15191f;--bar:#191d24;--line:#2b303a;--ink:#f1f3f6;--sub:#a4aebe;--dim:#808c9f;--mint:#80edc2;--blue:#8ebeff;--orange:#ffbf91;--purple:#c7acff;--red:#ff909c;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;min-height:570px}svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}button,select,input{font:inherit;color:inherit}button,select{border:none;background:none;cursor:pointer;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:550;padding:9px 12px;line-height:18px;white-space:nowrap}button{color:#c6cdd7}button:hover,select:hover{background:#ffffff0d;color:white}button:disabled{opacity:.45;cursor:default}select{background:var(--bar);color:var(--ink)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:-1px}[hidden]{display:none!important}.grow{flex:1}
@@ -2785,6 +2785,7 @@ async function ledgerPanel() {
     function field(id, text) {
       const label = el('label', '', text),
         input = el('input', 'ledgerFile')
+      input.autocomplete = 'off'
       input.type = 'file'
       input.id = id
       label.append(input)
@@ -2898,6 +2899,8 @@ async function ledgerPanel() {
   )
   const filters = el('div', 'ledgerTools')
   const search = el('input')
+  search.autocomplete = 'off'
+  search.spellcheck = false
   search.type = 'search'
   search.placeholder = t('Knoten oder Referenz', 'Node or reference')
   search.setAttribute('aria-label', search.placeholder)
