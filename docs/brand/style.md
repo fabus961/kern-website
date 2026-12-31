@@ -1,23 +1,23 @@
-[Markenhandbuch](README.md)
+[Brand Handbook](README.md)
 
-# Styleguide für Farbe und Typografie
+# Styleguide for Color and Typography
 
-[Farben interaktiv kopieren](https://kern-artificial.dev/marke/#palette) · [CSS-Variablen](../../dist/assets/brand/tokens.css) · [JSON-Werte](../../dist/assets/brand/tokens.json)
+[Copy Colors Interactively](https://kern-artificial.dev/marke/#palette) · [CSS Variables](../../dist/assets/brand/tokens.css) · [JSON Values](../../dist/assets/brand/tokens.json)
 
-## Farbrollen
+## Color Roles
 
-Die Standardansicht ist dunkel. Auf hellem Papier kehren sich die Rollen von Grundfläche und Text um. Der Wechsel zu Pine erhält den Kontrast des Zeichens. Alle Werte sind sRGB. Prüfe für Drucksachen einen Andruck mit dem Farbprofil der Druckerei.
+The default view is dark. On light paper, the roles of background and text are reversed. Switching to Pine preserves the contrast of the symbol. All values are sRGB. Check for print materials with a color profile from the printer.
 
-| Name | Hex | RGB | Einsatz | Variable der Website |
+| Name | Hex | RGB | Usage | Website Variable |
 | --- | --- | --- | --- | --- |
-| Mint | `#86F5C5` | 134, 245, 197 | Fokus, Zeichen, Primäraktion auf Dunkel | `--mint` |
-| Ink | `#060909` | 6, 9, 9 | Dunkler Grund, Schrift auf hellen Flächen | `--bg` |
-| Chalk | `#F6FAF9` | 246, 250, 249 | Heller Titel, helle Variante des Layouts | `--ink` |
-| Pine | `#0A674E` | 10, 103, 78 | Zeichen und Akzent auf Chalk | `--pine` |
-| Slate | `#A9B3B4` | 169, 179, 180 | Fließtext und Erläuterungen auf Dunkel | `--muted` |
-| Surface | `#0B0F10` | 11, 15, 16 | Abgesetzte Bedienfläche auf Ink | `--surface` |
+| Mint | `#86F5C5` | 134, 245, 197 | Focus, Symbol, Primary Action on Dark | `--mint` |
+| Ink | `#060909` | 6, 9, 9 | Dark Background, Text on Light Surfaces | `--bg` |
+| Chalk | `#F6FAF9` | 246, 250, 249 | Light Title, Light Layout Variant | `--ink` |
+| Pine | `#0A674E` | 10, 103, 78 | Symbol and Accent on Chalk | `--pine` |
+| Slate | `#A9B3B4` | 169, 179, 180 | Body Text and Explanations on Dark | `--muted` |
+| Surface | `#0B0F10` | 11, 15, 16 | Elevated Control Surface on Ink | `--surface` |
 
-**Beim Übernehmen in ein anderes Projekt** bezeichnen die exportierten Variablen Farbnamen, die Website verwendet teilweise funktionale Namen. Die Farbe Ink heißt im Export `--kern-color-ink`, auf der Website definiert `--ink` dagegen die helle Textfarbe Chalk. Nutze das folgende Paar als Ausgangspunkt.
+**When Adopting into Another Project**, the exported variables use color names; the website uses partially functional names. The color Ink is exported as `--kern-color-ink`, while the website defines `--ink` as the light text color Chalk. Use the following pair as a starting point.
 
 ```css
 @import url("./tokens.css");
@@ -34,26 +34,26 @@ Die Standardansicht ist dunkel. Auf hellem Papier kehren sich die Rollen von Gru
 }
 ```
 
-Mint auf Ink erreicht 15,11 zu 1. Auf Chalk erreicht Pine 6,52 zu 1. Vermeide Mint als Schrift auf Chalk. Für Fehler steht ein warmer Ton neben einer ausdrücklichen Meldung. Die [Kontrasttabelle](accessibility.md) dokumentiert weitere Paare und ihre Messmethode.
+Mint on Ink achieves 15.11 to 1. Pine on Chalk achieves 6.52 to 1. Avoid using Mint as text on Chalk. A warm tone stands next to an explicit message for errors. The [Contrast Table](accessibility.md) documents further pairs and their measurement method.
 
-## Typografie
+## Typography
 
-| Anwendungsfall | Familie und Gewicht | Referenzwert auf dem Desktop |
+| Use Case | Family and Weight | Reference Value on Desktop |
 | --- | --- | --- |
-| Wortmarke in der Navigation | Manrope 800 | 29 px, Laufweite −0,047 em |
-| Seitentitel der Startseite | Manrope 700 | 66 bis 98 px, Zeilenhöhe 1,015, Laufweite −0,055 em |
-| Abschnittstitel | Manrope 700 | 38 bis 57 px, Zeilenhöhe 1,13 |
-| Leseabsatz | Manrope 500 | 18 px, Zeilenhöhe 1,65 |
-| Schaltfläche | Manrope 700 | 16 px, Zeilenhöhe 1,3 |
-| Programmtext | JetBrains Mono 400 | 14 px, Zeilenhöhe 1,85 |
-| Ausgabewert | JetBrains Mono 500 | 15 px, Zeilenhöhe 1,7 |
+| Logo in Navigation | Manrope 800 | 29 px, Letter Spacing −0.047 em |
+| Page Title of Homepage | Manrope 700 | 66 to 98 px, Line Height 1.015, Letter Spacing −0.055 em |
+| Section Title | Manrope 700 | 38 to 57 px, Line Height 1.13 |
+| Reading Paragraph | Manrope 500 | 18 px, Line Height 1.65 |
+| Button | Manrope 700 | 16 px, Line Height 1.3 |
+| Program Text | JetBrains Mono 400 | 14 px, Line Height 1.85 |
+| Output Value | JetBrains Mono 500 | 15 px, Line Height 1.7 |
 
-Verwende kurze Titel, die auch in der englischen Fassung funktionieren. Für einen technischen Ausdruck wie `["gt","$sizeMB",50]` dürfen Großschreibung, Anführungszeichen und Leerzeichen die Bedeutung des Originals nicht verändern. Halte Zahlen und Einheiten in Texten möglichst in einer Zeile.
+Use short titles that also work in the English version. For a technical expression like `["gt","$sizeMB",50]`, capitalization, quotation marks, and spaces must not alter the meaning of the original. Keep numbers and units in text on as few lines as possible.
 
-Die Website liefert [Manrope](../../dist/assets/fonts/manrope.woff2) und [JetBrains Mono](../../dist/assets/fonts/mono.woff2) als variable Latin-Webschriften lokal aus. Binde sie für ein Webprojekt per `@font-face` ein. Die Token-Datei allein lädt keine Schrift. Nutze auf Geräten ohne passende Schrift Arial und eine System-Monospace-Schrift als Ersatz. Prüfe bei anderen Schriftsystemen die tatsächlich vorhandenen Zeichen. Für die Logoausgabe sind die Pfade in der SVG-Datei verbindlich.
+The website provides [Manrope](../../dist/assets/fonts/manrope.woff2) and [JetBrains Mono](../../dist/assets/fonts/mono.woff2) as variable Latin web fonts locally. Bind them for a web project via `@font-face`. The token file alone does not load a font. Use Arial and a system monospace font as fallback on devices without matching fonts. Check for actual characters in other font systems. For logo output, the paths in the SVG file are mandatory.
 
-## Abstand, Form und Bewegung
+## Spacing, Shape, and Motion
 
-Für neue Komponenten startet die Skala bei 4 px. Gruppiere zusammengehörige Dinge mit 8 oder 16 px Abstand. Trenne unabhängige Blöcke mit 24 oder 48 px. Die Startseite rechnet große vertikale Abstände je nach Breite aus. Eine Schaltfläche hat regulär 10 px Radius, der große Playground 17 px. Behalte Codezeilen linksbündig und stelle die Ausgabe in direktem räumlichem Bezug zur Eingabe dar.
+For new components, the scale starts at 4 px. Group related items with 8 or 16 px spacing. Separate independent blocks with 24 or 48 px. The homepage calculates large vertical spacing based on width. A button has a regular 10 px radius, while the large playground has 17 px. Keep code lines left-aligned and present output in direct spatial relation to input.
 
-Die Glasflächen der Startseite bleiben an ihrem Platz. Im Zentrum ändert sich nur die Helligkeit. Ein Zustandswechsel muss auch im Standbild erkennbar bleiben. Die Einstellung für reduzierte Bewegung schaltet die Lichtanimation ab. Für neue Ansichten sind die [Komponenten und Breakpoints](interface.md) sowie die [Tastaturprüfung](accessibility.md) der Ausgangspunkt.
+The glass surfaces of the homepage remain in place; only brightness changes in the center. A state change must remain recognizable in the still image. The setting for reduced motion disables the light animation. For new views, [Components and Breakpoints](interface.md) and the [Keyboard Test](accessibility.md) serve as a starting point.

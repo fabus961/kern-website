@@ -158,8 +158,8 @@ export function metadata(page, revision = version) {
       about: main,
     })
   const preview = en
-    ? 'Kern – A programming language for AI agents'
-    : 'Kern – eine Programmiersprache für KI-Agenten'
+    ? 'Kern – Trace the logic. Test the change.'
+    : 'Kern – Logik verfolgen. Änderungen testen.'
   return [
     '<title>' + title + '</title>',
     '<meta name="description" content="' + description + '">',

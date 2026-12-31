@@ -1,6 +1,4 @@
-// Optionaler Neuaufbau der Linkvorschau mit node tools/share.cjs.
-// Nur für dieses Skript genutzt: @napi-rs/canvas 0.1.100 und sharp 0.35.6.
-// Alle Schriften und Bilddaten kommen aus dist/assets.
+// Social preview. Install export tools with npm ci --prefix tools.
 'use strict';
 
 const { readFileSync } = require('node:fs');
@@ -71,9 +69,8 @@ async function render() {
     ctx.fillText(text, x, y);
     return end;
   }
-  line('A programming', 79, 386, 46, 580, -1.65, '#dce4e2');
-  const end = line('language for ', 79, 446, 46, 580, -1.65, '#dce4e2');
-  line('AI agents', end, 446, 46, 740, -1.65, '#86f5c5');
+  line('Trace the logic.', 79, 386, 58, 650, -2.05, '#f6faf9');
+  line('Test the change.', 79, 455, 58, 700, -2.05, '#86f5c5');
 
   const result = await sharp(canvas.toBuffer('image/png'))
     .resize(width, height)

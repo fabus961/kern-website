@@ -45,12 +45,12 @@ export function brand(en) {
   return `
  <div class="book-intro">
    <div>
-     <div class="eyebrow">Brandbook · 1.0</div>
+     <div class="eyebrow">Brandbook · 1.1</div>
      <h1>${t('Die Marke <em>Kern.</em>', 'The <em>Kern</em> brand.')}</h1>
      <p>${t('Du schreibst über Kern, baust eine Integration oder hältst einen Vortrag? Hier findest du die Logos, Farben und Formulierungen für deinen Beitrag.', 'Writing about Kern, building an integration or preparing a talk? Get the logos, colors and language to introduce the project.')}</p>
      <div class="book-actions">
        <a class="btn primary" href="${assets}kern-brand-kit.zip" download>${icon('download')}Brand Kit · ZIP</a>
-       <a class="btn" href="${assets}Kern-Brandbook.pdf">${icon('book')}${t('Brandbook · PDF', 'Brandbook · PDF (DE)')}</a>
+       <a class="btn" href="${assets}Kern-Brandbook.pdf">${icon('book')}${t('Brandbook · PDF (EN)', 'Brandbook · PDF')}</a>
      </div>
    </div>
    <img class="blueprint" src="${assets}construction.svg" alt="${t('K-Zeichen auf einem Raster. Rundherum bleibt ein Viertel der Zeichenhöhe frei.', 'The K mark on a grid with a quarter of its height left clear on all sides.')}" width="540" height="370">
@@ -90,19 +90,19 @@ export function brand(en) {
    <h2>${t('So klingt Kern', 'The voice of Kern')}</h2>
    <p>${t('Beginne mit einer Entscheidung, die Menschen selbst prüfen können. Nenne die Eingabe, die Regel und das Ergebnis.', 'Start with a decision people can verify. Name the input, the rule and the result.')}</p>
    <blockquote>${t('„Bei 50 MB bleibt die Datei in einem Stück. Bei 51 MB plant Kern sechs Blöcke. Im Trace siehst du, welcher Vergleich darüber entscheidet.“', '“At 50 MB, the file stays in one piece. At 51 MB, Kern plans six chunks. The trace shows which comparison makes the decision.”')}</blockquote>
-   <h3>${t('Kurzbeschreibung für die Presse', 'Press description')}</h3>
+   <h3>${t('Logik verfolgen. Änderungen testen.', 'Trace the logic. Test the change.')}</h3>
    <p>${t('Kern ist eine quelloffene Programmiersprache für KI-Agenten. Programme bestehen aus typisierten JSON-Graphen. Menschen und Agenten können einzelne Berechnungen ändern und mit eingebetteten Tests prüfen, wie sich das Ergebnis verändert.', 'Kern is an open-source programming language for AI agents. Programs are typed JSON graphs. People and agents can edit individual calculations and use built-in tests to check how the result changes.')}</p>
  </section>
  <section class="book-section" id="resources">
    <h2>${t('Material für deinen Beitrag', 'Resources for contributors')}</h2>
-   <img class="media-preview" loading="lazy" src="${assets}repository.jpg" width="1600" height="460" alt="${t('Kern – Code, den KI versteht.', 'Kern repository banner with the German tagline.')}">
+   <img class="media-preview" loading="lazy" src="${assets}repository.jpg" width="1600" height="460" alt="${t('Kern – Logik verfolgen. Änderungen testen.', 'Kern – Trace the logic. Test the change.')}">
    <div class="file-list">
      ${file('repository.jpg', 'GitHub · 1600 × 460')}
      <a href="/assets/share.jpg" download>Social · 1200 × 630</a>
      ${file('kern-avatar.png', 'Avatar · 1024 × 1024')}
    </div>
    <p>${t('Verwende einen eigenen Namen für unabhängige Erweiterungen. Beschreibe die Verbindung zum Projekt zum Beispiel mit „für Kern“.', 'Give independent extensions their own names. Use “for Kern” to describe compatibility.')}</p>
-   <h3 class="chapters-heading">${t('Das vollständige Handbuch auf GitHub', 'Full manual on GitHub (German)')}</h3>
+   <h3 class="chapters-heading">${t('Das englische Handbuch auf GitHub', 'Full manual on GitHub')}</h3>
    <div class="chapters">${chapters.map(([slug, label]) => '<a href="' + docs + slug + '.md">' + label + '</a>').join('')}</div>
  </section>`
 }

@@ -32,11 +32,11 @@ export function faq(en) {
         ],
         [
           'How do you check a model’s changes?',
-          'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. An interrupted attempt counts once as a failure after restart. The isolated runner checks which simulated services the program actually reads. We also rehearsed <a href="' + revision + '/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen">six comparison methods</a> with prepared responses. Across both exercises the searched Kern prompts took 870 bytes and the searched JavaScript prompts took 821 bytes. These are byte counts. No model was called during these checks.',
+          'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. An interrupted attempt counts once as a failure after restart. The isolated runner checks which simulated services the program actually reads. We also rehearsed <a href="' + revision + '/docs/decisions/rehearsals.md#r-09--rehearse-six-variants">six comparison methods</a> with prepared responses. Across both exercises the searched Kern prompts took 870 bytes and the searched JavaScript prompts took 821 bytes. These are byte counts. No model was called during these checks.',
         ],
         [
           'When is a configuration file enough?',
-          'If the application already lets you change a threshold, a setting and boundary tests may be enough. In <a href="' + revision + '/docs/decisions/rehearsals.md">two synthetic exercises</a>, plain JavaScript, configuration and Kern all passed 12 cases before and after the change and after rollback. The monitor needs separate rules for the warning and the counter. Our <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb">cost examples</a> use assumptions. We have no measured cost comparison for teams yet.',
+          'If the application already lets you change a threshold, a setting and boundary tests may be enough. In <a href="' + revision + '/docs/decisions/rehearsals.md">two synthetic exercises</a>, plain JavaScript, configuration and Kern all passed 12 cases before and after the change and after rollback. The monitor needs separate rules for the warning and the counter. Our <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-and-r-11--capacity-and-operating-cost">cost examples</a> use assumptions. We have no measured cost comparison for teams yet.',
         ],
         [
           'Can I use Kern commercially?',
@@ -74,11 +74,11 @@ export function faq(en) {
         ],
         [
           'Wie prüft ihr Änderungen eines Modells?',
-          'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Nach einem Neustart zählt ein unterbrochener Versuch einmal als Fehler. Die isolierte Prüfung erkennt, welche simulierten Dienste ein Programm tatsächlich liest. Für <a href="' + revision + '/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen">sechs Vergleichsverfahren</a> haben wir den Ablauf mit vorbereiteten Antworten getestet. Über beide Übungen brauchten die Eingaben mit automatischer Suche bei Kern 870 Bytes und bei JavaScript 821 Bytes. Diese Prüfungen liefen ohne Modellaufruf.',
+          'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Nach einem Neustart zählt ein unterbrochener Versuch einmal als Fehler. Die isolierte Prüfung erkennt, welche simulierten Dienste ein Programm tatsächlich liest. Für <a href="' + revision + '/docs/decisions/rehearsals.md#r-09--rehearse-six-variants">sechs Vergleichsverfahren</a> haben wir den Ablauf mit vorbereiteten Antworten getestet. Über beide Übungen brauchten die Eingaben mit automatischer Suche bei Kern 870 Bytes und bei JavaScript 821 Bytes. Diese Prüfungen liefen ohne Modellaufruf.',
         ],
         [
           'Wann reicht eine Konfigurationsdatei?',
-          'Lässt sich eine Schwelle bereits einstellen, genügen dafür oft der Parameter und Grenztests. Bei <a href="' + revision + '/docs/decisions/rehearsals.md">zwei erfundenen Aufgaben</a> lieferten JavaScript, Konfiguration und Kern in zwölf Fällen vor der Änderung, danach und nach dem Zurücksetzen die erwarteten Ergebnisse. Beim Monitor müssen Warnung und Zähler getrennt einstellbar sein. Die <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb">Kostenbeispiele</a> beruhen auf Annahmen. Ein Vergleich aus der Praxis steht aus.',
+          'Lässt sich eine Schwelle bereits einstellen, genügen dafür oft der Parameter und Grenztests. Bei <a href="' + revision + '/docs/decisions/rehearsals.md">zwei erfundenen Aufgaben</a> lieferten JavaScript, Konfiguration und Kern in zwölf Fällen vor der Änderung, danach und nach dem Zurücksetzen die erwarteten Ergebnisse. Beim Monitor müssen Warnung und Zähler getrennt einstellbar sein. Die <a href="' + revision + '/docs/decisions/rehearsals.md#r-10-and-r-11--capacity-and-operating-cost">Kostenbeispiele</a> beruhen auf Annahmen. Ein Vergleich aus der Praxis steht aus.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',

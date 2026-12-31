@@ -75,7 +75,7 @@ export function research(page) {
     ${row('02', 'review', t('Eine Grenze im Code und in Kern vergleichen', 'Compare a boundary in code and in Kern'))}
     ${row('03', 'feedback', t('Ein Hindernis beim Ausprobieren benennen', 'Identify a difficulty when trying Kern'))}
     </div>
-    <p><a href="https://research.kern-artificial.dev/${en?'en/':''}">${t('Zur Studienseite','Study site')}</a> · ${link('privacy')} · ${doc('research-service', t('Plan für die Erhebung', 'Data collection plan (German)'))}</p>
+    <p><a href="https://research.kern-artificial.dev/${en?'en/':''}">${t('Zur Studienseite','Study site')}</a> · ${link('privacy')} · ${doc('research-service', t('Plan für die Erhebung', 'Data collection plan'))}</p>
     <h2 id="results">${t('Was wissen wir schon?', 'What do we know so far?')}</h2>
     <p>${t('Im Pilotversuch löste dasselbe Modell mit JavaScript und mit Kern jeweils drei von vier Änderungen. Es löste unterschiedliche Aufgaben. Ob Menschen besser prüfen, ist weiterhin offen.', 'In the pilot, the same model solved three of four changes in each language, but it solved different tasks. We still do not know whether people review changes more accurately.')}</p>
     <figure class="evidence">
@@ -83,13 +83,13 @@ export function research(page) {
       <div><span>JavaScript</span><strong>409</strong></div><meter value="409" min="0" max="1000" aria-label="JavaScript · 409 Tokens">409</meter>
       <div><span>${t('Kern mit vorgegebenem Ausschnitt','Kern with a preselected slice')}</span><strong>983</strong></div><meter value="983" min="0" max="1000" aria-label="Kern · 983 Tokens">983</meter>
     </figure>
-    <p>${t('Diese beiden Varianten gehören zu 24 Modellversuchen. Die Suche nach dem Ausschnitt ist hier noch nicht eingerechnet. Aus dieser kleinen Stichprobe lässt sich keine allgemeine Ersparnis ableiten.','These two variants were part of 24 model runs. Finding the slice is not included. This small sample does not establish a general saving.')} ${doc('research-review',t('Pilotversuch nachlesen','Read about the pilot (German)'))}</p>
+    <p>${t('Diese beiden Varianten gehören zu 24 Modellversuchen. Die Suche nach dem Ausschnitt ist hier noch nicht eingerechnet. Aus dieser kleinen Stichprobe lässt sich keine allgemeine Ersparnis ableiten.','These two variants were part of 24 model runs. Finding the slice is not included. This small sample does not establish a general saving.')} ${doc('research-review',t('Pilotversuch nachlesen','Read about the pilot'))}</p>
     <h3>${t('Was die technischen Proben zeigen','What the technical checks show')}</h3>
-    <p>${t('Für zwei erfundene Arbeitsabläufe genügten vorhandene Einstellungen. Bei der Suche brauchte Variante F 870 Eingabebytes gegenüber 821 bei B. Die Antworten waren vorbereitet. Bytes messen hier die Textmenge, keine Modellkosten.','Existing settings sufficed for two fictional workflows. In the search exercise, variant F needed 870 input bytes and B needed 821. The responses were prepared in advance. Bytes measure text size here, not model cost.')} ${doc('rehearsals',t('Übungen wiederholen','Repeat the exercises (German)'))}</p>
+    <p>${t('Für zwei erfundene Arbeitsabläufe genügten vorhandene Einstellungen. Bei der Suche brauchte Variante F 870 Eingabebytes gegenüber 821 bei B. Die Antworten waren vorbereitet. Bytes messen hier die Textmenge, keine Modellkosten.','Existing settings sufficed for two fictional workflows. In the search exercise, variant F needed 870 input bytes and B needed 821. The responses were prepared in advance. Bytes measure text size here, not model cost.')} ${doc('rehearsals',t('Übungen wiederholen','Repeat the exercises'))}</p>
     <p>${t('Im lokalen Browsertest gaben acht simulierte Plätze jede Änderung frei. Die Auswertung erkannte acht kritische Fehlfreigaben mit Kern. Nach einem Widerruf fehlten acht von 64 Entscheidungen. Der Bericht ließ das Ergebnis daraufhin offen.','In the local browser test, eight simulated participants accepted every change. Scoring caught eight critical false approvals with Kern. A withdrawal removed eight of 64 decisions and the report then withheld the result.')}</p>
     <h3>${t('Welche Daten fehlen?','What evidence is missing?')}</h3>
     <p>${t('Zuerst fehlen fünf freiwillige Gespräche aus mindestens zwei Teams. Erst bei einem wiederkehrenden Problem folgt die Prüfung mit acht Personen und neuen Aufgaben. Die Erhebung ist geschlossen.','We still need five voluntary interviews across at least two teams. A review with eight people and fresh tasks depends on identifying a recurring problem. Data collection is closed.')}</p>
-    <p>${doc('research-status', t('Befunde und Grenzen', 'Findings and limitations (German)'))} · ${doc('research-plan', t('Prüfplan', 'Study plan (German)'))}</p>`
+    <p>${doc('research-status', t('Befunde und Grenzen', 'Findings and limitations'))} · ${doc('research-plan', t('Prüfplan', 'Study plan'))}</p>`
     )
   }
   const privacy = `<h2>${t('Wer ist verantwortlich?', 'Who is responsible?')}</h2>
@@ -107,6 +107,6 @@ export function research(page) {
     <div id="exercise">${page.kind === 'privacy' ? privacy : `<noscript>${t('Für diese Übung brauchst du JavaScript.', 'This exercise requires JavaScript.')}</noscript>`}</div>
     </div>
     ${page.kind === 'review' ? `<p><a href="/review.html${en ? '?lang=en' : ''}">${t('Vollständige Offline-Übung öffnen', 'Open full offline exercise')}</a></p>` : ''}
-    <p>${link('research')}${page.kind === 'privacy' ? ' · ' + doc('research-service', t('Erhebungsplan', 'Plan (German)')) : ' · ' + link('privacy')}</p>`
+    <p>${link('research')}${page.kind === 'privacy' ? ' · ' + doc('research-service', t('Erhebungsplan', 'Plan')) : ' · ' + link('privacy')}</p>`
   )
 }

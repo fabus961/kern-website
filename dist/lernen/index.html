@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kern – eine Programmiersprache für KI-Agenten">
+  <meta property="og:image:alt" content="Kern – Logik verfolgen. Änderungen testen.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kern lernen – Upload-Planer mit JSON-Graph und Tests">
   <meta name="twitter:description" content="Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.">
   <meta name="twitter:image" content="https://kern-artificial.dev/assets/share.jpg">
-  <meta name="twitter:image:alt" content="Kern – eine Programmiersprache für KI-Agenten">
+  <meta name="twitter:image:alt" content="Kern – Logik verfolgen. Änderungen testen.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-artificial.dev/#site","name":"Kern","url":"https://kern-artificial.dev/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-artificial.dev/#language","name":"Kern","url":"https://kern-artificial.dev/","sameAs":"https://github.com/fabus961/kern","description":"Kern beschreibt Programme als typisierte Datenflussgraphen in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-artificial.dev/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.3.0","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-artificial.dev/#language"}},{"@type":"TechArticle","@id":"https://kern-artificial.dev/lernen/#page","name":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","headline":"Kern lernen – Upload-Planer mit JSON-Graph und Tests","url":"https://kern-artificial.dev/lernen/","inLanguage":"de","isPartOf":{"@id":"https://kern-artificial.dev/#site"},"about":{"@id":"https://kern-artificial.dev/#language"},"description":"Schreibe dein erstes Kern-Programm. Am Beispiel eines Upload-Planers lernst du Knoten, Trace und Tests für die Grenze zwischen 50 und 51 MB kennen.","image":"https://kern-artificial.dev/assets/share.jpg"}]}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
@@ -97,9 +97,9 @@
 <p>Kern vergleicht die bisherige Anweisung mit <code>was</code> und führt die Tests mit der vorgeschlagenen Fassung aus. Genau 50 MB würden jetzt fünf Teile ergeben. Der erste Test erwartet einen Teil, deshalb weist Kern den Patch ab. Die anderen drei Fälle würden diese Änderung übersehen. Eine Verschiebung auf 50,5 MB würde nur der Test bei 50,25 MB erkennen.</p>
 <p>Der Typ <code>num</code> erlaubt auch null und negative Werte. Gib im <a href="../#playground">interaktiven Playground</a> die Werte <code>0</code> und <code>-1</code> ins Feld für die Dateigröße ein. Der <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">vollständige Upload-Planer</a> lehnt diese Größen ausdrücklich ab. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">Sprachreferenz</a> erklärt Funktionen, Operationen und Laufzeitgrenzen.</p>
 <h2>Eine Regel als lokales Modul wiederverwenden</h2>
-<p>Führe im Projektordner <code>node cli.mjs link examples/batch.bundle.json</code> aus. Kern prüft die Version, die Prüfsumme des Inhalts und vier Tests. Danach erhältst du ein eigenständiges Programm. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#lokale-module-einbinden">Modulanleitung</a> erklärt den Aufbau.</p>
+<p>Führe im Projektordner <code>node cli.mjs link examples/batch.bundle.json</code> aus. Kern prüft die Version, die Prüfsumme des Inhalts und vier Tests. Danach erhältst du ein eigenständiges Programm. Die <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#link-local-modules">Modulanleitung</a> erklärt den Aufbau.</p>
 <h2>Kompilierte Regeln in Python ausführen</h2>
-<p>Kompiliere den Dateistapel einmal und lade ihn in Python ab Version 3.10 mit <code>load</code>. Jeder Lauf erhält eigene Register. Das <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md#bytecode-in-python-ausführen">Python-Beispiel</a> prüft eine Liste mit Dateigrößen und eine leere Liste.</p>
+<p>Kompiliere den Dateistapel einmal und lade ihn in Python ab Version 3.10 mit <code>load</code>. Jeder Lauf erhält eigene Register. Das <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md#execute-bytecode-in-python">Python-Beispiel</a> prüft eine Liste mit Dateigrößen und eine leere Liste.</p>
 <a class="btn" href="/">Zurück zu Kern</a>
 </main>
 <footer><div class="wrap">

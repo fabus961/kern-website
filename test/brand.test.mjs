@@ -60,13 +60,13 @@ test('Brandbook · sRGB-Kontraste stimmen mit den dokumentierten Werten überein
   }
   const css = read('dist/site.css').toUpperCase()
   const pairs = [
-    ...read('docs/brand/accessibility.md').matchAll(/`(#[\dA-F]{6})` \| `(#[\dA-F]{6})` \| (\d+,\d+) ∶ 1/g),
+    ...read('docs/brand/accessibility.md').matchAll(/`(#[\dA-F]{6})` \| `(#[\dA-F]{6})` \| (\d+\.\d+) ∶ 1/g),
   ]
   assert.ok(pairs.length >= 15)
   for (const [, fg, bg, expected] of pairs) {
     assert.ok(css.includes(fg) && css.includes(bg), fg + ' / ' + bg)
     const [a, b] = [luminance(fg), luminance(bg)].sort((a, b) => a - b)
-    assert.equal(((b + 0.05) / (a + 0.05)).toFixed(2).replace('.', ','), expected, fg + ' / ' + bg)
+    assert.equal(((b + 0.05) / (a + 0.05)).toFixed(2), expected, fg + ' / ' + bg)
   }
 })
 test('Brandbook · skalierbare Schriftzüge, freigegebene Rastermaße und vollständige PDF', () => {
@@ -88,4 +88,15 @@ test('Brandbook · skalierbare Schriftzüge, freigegebene Rastermaße und vollst
   const pdf = bytes(dir + 'Kern-Brandbook.pdf').toString('latin1')
   assert.ok(pdf.startsWith('%PDF-') && pdf.trimEnd().endsWith('%%EOF'))
   assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, 8)
+})
+
+test('The two homepages, press material and README share the approved tagline', () => {
+  for (const [prefix, tagline] of [['', 'Logik verfolgen. Änderungen testen.'], ['en/', 'Trace the logic. Test the change.']]) {
+    const home = read('dist/' + prefix + 'index.html')
+    const heading = home.match(/<h1>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/\s+/g,' ').trim()
+    assert.equal(heading, tagline)
+    assert.ok(read('dist/' + (prefix ? 'en/brand' : 'marke') + '/index.html').includes(tagline))
+    assert.ok(read('docs/brand/voice.md').includes(tagline))
+    if (prefix) assert.ok(read('README.md').includes(tagline))
+  }
 })

@@ -1,86 +1,86 @@
-[Markenhandbuch](README.md)
+[Brand Handbook](README.md)
 
-# Oberfläche und Interaktion
+# Interface and Interaction
 
-Die Startseite führt von der Frage zur überprüfbaren Regel. **Jetzt ausprobieren** springt direkt zum Upload-Planer. Dort reichen zwei Eingaben, um den Unterschied zwischen 50 und 51 MB zu sehen. Für eine neue Ansicht ist diese Abfolge das Vorbild. Benenne die Aufgabe, zeige die veränderbare Eingabe und platziere das Ergebnis in ihrer Nähe.
+The homepage guides from the question to a verifiable rule. **Try it now** jumps directly to the Upload planner. There, two inputs suffice to see the difference between 50 and 51 MB. This sequence serves as the model for a new view: name the task, show the editable input, and place the result nearby.
 
-Maßgeblich sind [Seitenvorlage](../../src/home.html), [Stylesheet](../../dist/site.css), [Interaktion](../../dist/app.js) und [Beispiellogik](../../dist/playground.js). Die folgenden Maße beziehen sich auf die Website. Der [Editor](../../dist/editor.html) nutzt den Arbeitsbereich von Kern mit der Typografie und Navigation der Website. Das Zeichen führt zur Startseite. Die Fußzeile verlinkt Anleitung und Operationen in der aktiven Sprache. EN und DE wechseln die Sprache im laufenden Editor. Die Offline-Datei enthält dieselbe Bedienlogik und nutzt lokal verfügbare Schriften.
+Primarily [Page Template](../../src/home.html), [Stylesheet](../../dist/site.css), [Interaction](../../dist/app.js), and [Example Logic](../../dist/playground.js) are decisive. The following metrics refer to the website. The [Editor](../../dist/editor.html) utilizes Kern's workspace with the site's typography and navigation. The logo leads to the homepage. The footer links to guides and operations in the active language. EN and DE switch the language within the live editor. The offline file contains the same operation logic and uses locally available fonts.
 
-## Aufbau und Größen
+## Structure and Sizes
 
-Auf großen Bildschirmen hält `.wrap` den Inhalt zentriert auf `min(85%, 1192px)`. Bei 1440 CSS-Pixeln Breite bleiben links und rechts je 124 px. Die 80 px hohe Kopfzeile bleibt per `position: sticky` am oberen Rand. Für `scroll-padding-top` gilt derselbe Wert. Dadurch bleibt beim Anspringen einer Sektion Platz für die Navigation.
+On large screens, `.wrap` keeps content centered at `min(85%, 1192px)`. At 1440 CSS pixels width, there are 124 px left on each side. The 80 px high header remains at the top via `position: sticky`. The same value applies to `scroll-padding-top`, ensuring space for navigation when a section is reached.
 
-| Bereich | Aufbau auf großen Bildschirmen | Wofür der Platz dient |
+| Area | Layout on Large Screens | Purpose of Space |
 | --- | --- | --- |
-| Einstieg | Mindesthöhe `clamp(602px, 48.5vw, 712px)`, Textspalte 53 %, Bild ab 44 % mit 68 % Breite | Versionslink, Claim, kurze Einordnung, zwei Aktionen und kopierbarer npm-Befehl |
-| Abschnitt | Oben und unten `clamp(68px, 7vw, 116px)`, Trennlinie 1 px | Eine Aufgabe pro Abschnitt. Der Playground beginnt mit etwas weniger Abstand. |
-| Playground | 56 % Quellansicht, Rest Bedienelemente, gemeinsame Fußzeile | Programm, Eingabe und Ergebnis lassen sich gleichzeitig vergleichen. |
-| Patch, Dokumentation und FAQ | 44 % Text, 48 % Demonstration oder Verweise | Die Frage steht neben dem Beispiel oder der Antwort. |
-| Leseseiten | `min(88%, 780px)` für den Hauptinhalt | Längere Anleitungen erhalten eine durchgehende Lesespalte. |
+| Entry | Minimum height `clamp(602px, 48.5vw, 712px)`, text column 53 %, image from 44 % with 68 % width | Version link, tagline, brief context, two actions, and copyable npm command |
+| Section | Top and bottom `clamp(68px, 7vw, 116px)`, divider line 1 px | One task per section. The Playground begins with slightly less spacing. |
+| Playground | 56 % source view, rest controls, shared footer | Program, input, and result can be compared simultaneously. |
+| Patch, Documentation, and FAQ | 44 % text, 48 % demonstration or references | The question stands next to the example or answer. |
+| Readings | `min(88%, 780px)` for main content | Longer guides receive a continuous reading column. |
 
-Auf der Startseite hat die Hauptüberschrift Manrope 700 in `clamp(66px, 7vw, 98px)` mit 1,015-facher Zeilenhöhe. Das letzte Wort steht in einem Mintverlauf auf der zweiten Zeile. Abschnittsüberschriften nutzen `clamp(38px, 3.8vw, 57px)`, Ressourcentitel 21 px, Fließtext 18 px. Die kleine Abschnittsbezeichnung in JetBrains Mono 500 mit 14 px hilft bei der Orientierung. Ein einzelnes `h1`, die `h2` der Abschnitte und die `h3` der Ressourcen bilden die Dokumentstruktur.
+On the homepage, the main title uses Manrope 700 in `clamp(46px, 4.95vw, 70px)` for German and `min(5.95vw, 85px)` for English, with a line height of 1.09. Set the second sentence in a mint gradient on its own line. Section titles use `clamp(38px, 3.8vw, 57px)`, resource titles 21 px, body text 18 px. The small section label in JetBrains Mono 500 at 14 px aids orientation. A single `h1`, the `h2` of sections, and the `h3` of resources form the document structure.
 
-Die Navigation zeigt **Editor** zwischen Playground und Operationen. Von 841 bis 925 px bleibt der GitHub-Link als beschriftetes Symbol sichtbar. Auf der Lernseite führen Programm und Patch in denselben Editor-Dialog. Für die Beispiele gelten dieselben vier Tests wie im angezeigten Quelltext. Beim ersten Aufruf ist die Dateigröße 51 MB.
+Navigation shows **Editor** between Playground and Operations. From 841 to 925 px, the GitHub link remains visible as a labeled icon. On the learning page, Program and Patch lead to the same editor dialog. The examples use the same four tests as in the displayed source code. On the first call, the file size is 51 MB.
 
-## Prüfübung
+## Testing
 
-Die Roadmap führt zur [Prüfübung](../../dist/review.html) und zum Download derselben Datei. Die eigenständige Ansicht nutzt Systemschriften, lokale Beispieldaten und eine feste Tab-Reihenfolge. Prüfe vor dem Start den Wechsel der Sprache. Nach dem Start muss jeder Auftrag den Fokus erhalten. Vergleiche bei 375 und 1240 Pixeln die Bedienelemente für Gleichstand, Rücksetzen, Folgezustand, Testergebnis und Begründung. Nach **Wert zurücksetzen** muss die Tabulatortaste zur gemeinsamen Ansage von Ausgabe, Folgezustand und Testergebnis führen. Der nächste Fokus gilt der Begründung. Achte beim Tabben auf wiederholte Ansagen. Der Sprachwechsel vor dem Start behält den Übungsplatz bei. Es gibt keine Übertragung der Entscheidungen. Änderungen am Ablauf erfolgen [in Kern](https://github.com/fabus961/kern/tree/main/tools/study).
+The roadmap leads to [Testing](../../dist/review.html) and the download of the same file. The standalone view uses system fonts, local sample data, and a fixed tab order. Check language switching before starting. After starting, each task must receive focus. Compare controls for equality, reset, next state, test result, and explanation at 375 and 1240 pixels. After **Reset value**, the Tab key must lead to the unified announcement of output, next state, and test result. The next focus is the explanation. Pay attention to repeated announcements when tabbing. Pre-start language switching retains the practice place. There is no transfer of decisions. Changes to the flow occur [in Kern](https://github.com/fabus961/kern/tree/main/tools/study).
 
-## Aktionen und Zustände
+## Actions and States
 
-| Element | Maße im Standardlayout | Verhalten |
+| Element | Dimensions in Standard Layout | Behavior |
 | --- | --- | --- |
-| Primäraktion `.btn.primary` | Mindestens 54 px hoch, Radius 10 px, 12 × 23 px Innenabstand, 16 px Manrope 700 | Mintfläche mit dunkler Schrift. Beim Überfahren wird sie heller. |
-| Zweitaktion `.btn` | Gleiche Grundmaße, 11 px zwischen Symbol und Text | Dunkle Fläche mit Kontur. Hover und gedrückter Zustand verwenden einen grünen Hintergrund und Minttext. |
-| Kompakte Aktion `.btn.small` | Mindestens 42 px hoch, 10 × 16 px Innenabstand, Radius 9 px, 15 px Schrift | GitHub-Link und Varianten der Patch-Demo. |
-| Beispielwahl `.segments` | 4 px Innenabstand, 3 px zwischen Optionen, 12 px Außenradius | Eine aktive Option mit `aria-pressed="true"`, heller Beschriftung, unterer Markierung und eigener Fläche. |
-| Zahlenfeld `#field` | Mindestens 46 px hoch, Radius 8 px, 17 px JetBrains Mono 500 | Das Label benennt die Größe. Die Einheit steht am rechten Rand. |
-| Kopiermeldung `#toast` | 15 px Schrift, 12 × 18 px Innenabstand, unten mittig | „Kopiert“ oder ein Hinweis zur manuellen Kopie der markierten Auswahl. Die Meldung verschwindet nach 2,6 Sekunden. |
+| Primary Action `.btn.primary` | Minimum 54 px height, Radius 10 px, 12 × 23 px padding, 16 px Manrope 700 font | Mint background with dark text. It becomes lighter on hover. |
+| Secondary Action `.btn` | Same base dimensions, 11 px between icon and text | Dark surface with outline. Hover and pressed states use a green background and mint text. |
+| Compact Action `.btn.small` | Minimum 42 px height, 10 × 16 px padding, Radius 9 px, 15 px font | GitHub link and variants of the patch demo. |
+| Segment Selection `.segments` | 4 px padding, 3 px between options, 12 px outer radius | An active option with `aria-pressed="true"`, lighter label text, bottom marker, and its own surface. |
+| Number Field `#field` | Minimum 46 px height, Radius 8 px, 17 px JetBrains Mono 500 font | The label names the size. The unit is positioned on the right side. |
+| Copy Notification `#toast` | 15 px font, 12 × 18 px padding, bottom centered | "Copied" or a hint for manually copying the selected selection. The message disappears after 2.6 seconds. |
 
-**Einstieg in Kern** zeigt die npm-Version und zwei Befehle. Mit der ersten Zeile installierst du `kern-graph` im Projekt. Die zweite prüft drei Rundungsfälle. Jede Kopieraktion übernimmt die eigene Zeile ohne das Dollarzeichen. Prüfe bei verweigertem Zwischenablagezugriff die Textauswahl. Der Changelog-Link in diesem Abschnitt verweist auf den Paketstand. Die Version oberhalb der Hauptüberschrift gehört zur eingebetteten Laufzeit.
+**Getting Started with Kern** displays the npm version and two commands. With the first line you install `kern-graph` in the project. The second checks three rounding cases. Each copy action takes over its own line without the dollar sign. Check for text selection when clipboard access is denied. The changelog link in this section refers to the package status. The version above the main heading belongs to the embedded runtime.
 
-Verwende einen Link zum Wechsel des Ortes und einen Button für eine Zustandsänderung am selben Ort. Der direkte Link zum Editor öffnet die vollständige Umgebung. **Offline-Editor herunterladen** speichert die eigenständige HTML-Datei ohne Website-Navigation. Die Beschriftung macht die Absicht deutlich.
+Use a link to change location and a button for state change at the same location. The direct link to the editor opens the full environment. **Download Offline Editor** saves the standalone HTML file without website navigation. The label makes the intent clear.
 
-Die Auswahl **Speichern → Arbeitsbereich · JSON** im Editor exportiert alle offenen Programme. Die Datei enthält private Eingaben und auch unfertige Texte. Beim Öffnen bestätigt der Benutzer das Ersetzen des bisherigen Arbeitsbereichs. Teste den Abbruch mit einem offenen Entwurf.
+Selecting **Save → Workspace · JSON** in the editor exports all open programs. The file contains private inputs and also unfinished text. When opening, the user confirms replacing the previous workspace. Test the abort with an open draft.
 
-## So reagiert der Playground
+## How the Playground Responds
 
-Die Quellansicht ist ein fokussierbarer, scrollbarer Lesebereich. Der Dateiname zeigt JSON, **Trace** die tatsächlich berechneten Knoten und **Bytecode** jeweils bis zu zwölf Bytes pro Zeile. Die gewählte Ansicht bleibt beim Wechsel des Beispiels aktiv. Die Kopieraktion übernimmt die gerade angezeigte Fassung. **Im Editor weiterarbeiten** öffnet den vollständigen Editor im Dialog. Die [Übergabe](../../dist/editor-bridge.js) lädt ihn beim ersten Öffnen und hält ihn bis zum Seitenwechsel bereit. Beide Seiten prüfen die Herkunft und das sendende Fenster. Nur mitgelieferte Beispiele lassen sich auswählen. Die Eingaben gehen direkt an den Editor, ohne im Link zu erscheinen. Wer den Link in einem neuen Tab öffnet, erhält die Ausgangswerte des Beispiels.
+The source view is a focusable, scrollable read area. The filename shows JSON, **Trace** the actually calculated nodes, and **Bytecode** up to twelve bytes per line. The selected view remains active when switching examples. The copy action takes over the currently displayed version. **Continue in Editor** opens the full editor in a dialog. The [Handover](../../dist/editor-bridge.js) loads it on first open and keeps it ready until page switch. Both sides check origin and sending window. Only provided examples can be selected. Inputs go directly to the editor, not appearing in the link. Whoever opens the link in a new tab receives the example's output values.
 
-| Beispiel | Eingabe | Prüfergebnis |
+| Example | Input | Test Result |
 | --- | --- | --- |
-| Upload-Planer | 50 und 51 MB | Bei 50 gilt `direct` mit einem Teil. Bei 51 gilt `chunked` mit sechs Teilen. |
-| Dateistapel | `9,10,11` oder `[]` | Vier Teile insgesamt oder eine leere Liste mit Summe 0. Der Schieberegler entfällt. |
-| API-Monitor | 239 und 240 ms | Der feste Mittelwert beträgt 240 ms. Bei 239 erscheint ein Alarm, bei Gleichstand entfällt er. |
+| Upload planner | 50 and 51 MB | For 50 MB `direct` applies with one part. For 51 MB `chunked` applies with six parts. |
+| File batch | `9,10,11` or `[]` | Four parts total or an empty list with sum 0. The slider is omitted. |
+| API Monitor | 239 and 240 ms | The fixed average is 240 ms. For 239 ms an alarm appears, for equality it is omitted. |
 
-Bei einer Änderung rechnet die lokale VM sofort neu. Das Zahlenfeld verarbeitet auch Dezimalzahlen. Der Schieberegler bildet die ganzzahligen Werte von 0 bis 500 ab. Eine Liste umfasst höchstens 32 Zahlen, Kommas trennen Einträge und der Punkt markiert Dezimalstellen. **Zurücksetzen** lädt für das aktuelle Beispiel die Ausgangseingabe.
+On a change the local VM recalculates immediately. The number field also processes decimal numbers. The slider represents integer values from 0 to 500. A list includes at most 32 numbers, commas separate entries and the dot marks decimal places. **Reset** loads the initial input for the current example.
 
-Bei ungültiger Eingabe markiert `aria-invalid` das Feld. Ein konkreter Korrekturhinweis ersetzt das Ergebnis und die Schrittzahl verschwindet. Die Testzahl in der Fußzeile beschreibt die eingebetteten Fälle des Beispielprogramms. Eine eigene Eingabe fügt keinen Test hinzu.
+On invalid input, `aria-invalid` marks the field. A specific correction hint replaces the result and the step count disappears. The test number in the footer describes the embedded cases of the example program. Entering your own input does not add a test.
 
-Die separate Patch-Demo zeigt eine alte und eine vorgeschlagene Anweisung mit Minus und Plus. **Ab 50 MB** scheitert am Grenzfall. **Über 50 MB** besteht alle fünf Tests. Beide Varianten verwenden das ursprüngliche Programm als Ausgangspunkt.
+The separate patch demo shows an old instruction and a proposed one with minus and plus. **At 50 MB** it fails at the boundary case. **Over 50 MB** passes all five tests. Both variants use the original program as the starting point.
 
-## Operationen im Graphen ausprobieren
+## Try operations in the graph
 
-Die [Sprachreferenz](../../dist/operationen/index.html) verbindet den Operationsnamen mit der Signatur und einem ausführbaren Beispiel. Auf breiten Bildschirmen steht links das Suchfeld mit den nach Themen geordneten Operationen. Bis 840 px Breite öffnet **Operation wählen** diese Liste. Ein exakter Name wie `gt` hat Vorrang vor Treffern im Text. Eingabe öffnet den ersten Treffer. Der Link zur anderen Sprache behält die gewählte Operation im URL-Fragment.
+The [Language Reference](../../dist/operationen/index.html) links the operation name with its signature and an executable example. On wide screens, a search field with thematically sorted operations stands on the left. Up to 840 px width opens **Choose Operation** this list. An exact name like `gt` takes precedence over text matches. Input opens the first match. The link to the other language keeps the selected operation in the URL fragment.
 
-Der Graph führt von den Eingabefeldern über die Operation zum Ergebnis. Bis 600 px läuft der Datenfluss von oben nach unten. Zahlen erlauben ein Dezimalkomma oder einen Punkt. Listen verwenden die JSON-Schreibweise mit Dezimalpunkt. Textfelder übernehmen auch Leerzeichen und führende Dollarzeichen. Bei einer ungültigen Eingabe verschwindet das vorige Ergebnis und ein Hinweis erklärt die Korrektur.
+The graph flows from input fields through the operation to the result. Up to 600 px, data flow runs top to bottom. Numbers allow a decimal comma or a dot. Lists use JSON notation with a decimal point. Text fields also accept spaces and leading dollar signs. On invalid input, the previous result disappears and a hint explains the correction.
 
-Unter **Testfälle** lädt jede Schaltfläche die angezeigten Eingaben. **Zurücksetzen** lädt den ersten Fall. **Programm** öffnet den gesamten Quelltext. **Programm kopieren** übernimmt das ursprüngliche Beispiel mit allen Testfällen. Die aktuellen Eingaben verändern diese Vorlage nicht. Ohne JavaScript sind die Signaturen, Erklärungen und Programme für alle Operationen untereinander lesbar.
+Under **Test Cases**, each button loads the displayed inputs. **Reset** loads the first case. **Program** opens the entire source text. **Copy Program** takes over the original example with all test cases. Current inputs do not change this template. Without JavaScript, signatures, explanations, and programs for all operations are readable one below the other.
 
-## Responsive Verhalten
+## Responsive Behavior
 
-Alle Werte beziehen sich auf die Breite des Browserfensters in CSS-Pixeln. Bei mehreren passenden Regeln gilt die Kaskade des Stylesheets.
+All values refer to the browser window width in CSS pixels. With multiple matching rules, the stylesheet cascade applies.
 
-| Breite | Wesentliche Anpassung |
+| Width | Key Adjustment |
 | --- | --- |
-| Ab 1650 px | Der Einstiegsbereich erhält 750 px Mindesthöhe. |
-| Bis 1160 px | Inhaltsbreite 90 %, geringere Innenabstände, 24 px in der Bedienfläche. |
-| Bis 990 px | Inhaltsbreite 92 %, Kopfzeile 70 px, Quellspalte 53 %, Hauptüberschrift 6,95 vw. |
-| Bis 840 px | Inhaltsbreite 89 %, Menüschalter, zentrierter Einstieg mit Motiv darunter. Playground und zweispaltige Abschnitte stehen untereinander. Quellansicht 312 px hoch. |
-| Bis 560 px | Kopfzeile 64 px, Hauptüberschrift `clamp(42px, 13.2vw, 72px)`, Fließtext 16 px, Abschnittstitel 36 px. Quellansicht 270 px, Bedienfläche mit 18 px Innenabstand. |
-| Bis 540 px | Auf Leseseiten werden die Kopfzeilenaktionen kompakter. |
-| Bis 489 px | Bildbeschriftungen entfallen. |
-| Bis 415 px | Neben dem Installationsbefehl steht der kurze npm-Link. Die Paketversion bleibt im Dokumentationsabschnitt sichtbar. |
-| Bis 380 px | Aktionen im Einstieg und Abschluss stehen einzeln über die volle Breite. Die drei Quellansichten verwenden 10 px Schrift. |
+| At 1650 px | The entry area receives a 750 px minimum height. |
+| Up to 1160 px | Content width 90 %, smaller inner margins, 24 px in the control panel. |
+| Up to 990 px | Content width 92 %, header 70 px, source column 53 %, German title 5.35vw. |
+| Up to 840 px | Content width 89 %, menu toggle, centered hero with artwork below, English title `min(11.45vw, 80px)`. Playground and two-column sections stand one below the other. Source view 312 px high. |
+| Up to 560 px | Header 64 px, German title `clamp(30px, 9.85vw, 55px)`, body text 16 px, section title 36 px. Source view 270 px, control panel with 18 px inner margin. |
+| Up to 540 px | On reading pages, header actions become more compact. |
+| Up to 489 px | Image captions are removed. |
+| Up to 415 px | Next to the install command stands the short npm link. The package version remains visible in the documentation section. |
+| Up to 380 px | Actions in entry and exit stand individually across full width. The three source views use 10 px font size. |
 
-Wechsle für die Abnahme zwischen beiden Sprachfassungen. Prüfe besonders die längsten Buttontexte, die Ansicht `monitor.kern.json` und die Meldung zu ungültigen Listen. Die [Bedienprüfung](accessibility.md) beschreibt die Schritte mit Tastatur, Vergrößerung und reduzierter Bewegung.
+Switch between both language versions for acceptance review. Pay special attention to the longest button texts, the view `monitor.kern.json`, and the message about invalid lists. The [Control Review](accessibility.md) describes steps with keyboard, zoom, and reduced movement.

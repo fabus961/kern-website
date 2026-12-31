@@ -32,6 +32,15 @@ for (const engine of [chromium, firefox]) {
     for (const en of [false, true]) {
       const response = await page.goto(origin + (en ? '/en/' : '/'))
       assert.ok(response.ok())
+      await page.evaluate(() => document.fonts.ready)
+      for (const width of [320, 375, 840, 841, 1280, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 800 })
+        const lines = await page.locator('.intro h1').evaluate((heading) =>
+          Math.round(heading.offsetHeight / parseFloat(getComputedStyle(heading).lineHeight)),
+        )
+        assert.equal(lines, 2, 'Tagline at ' + width + 'px in ' + (en ? 'English' : 'German'))
+      }
+      await page.setViewportSize({ width: 1280, height: 800 })
       await page.waitForFunction(
         () => typeof document.querySelector('.install-copy')?.onclick === 'function',
       )

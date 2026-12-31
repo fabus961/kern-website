@@ -1,65 +1,30 @@
-[![Kern – Code, den KI versteht. Zur Projektwebsite](dist/assets/brand/repository.jpg)](https://kern-artificial.dev/)
+[![Kern — Trace the logic. Test the change.](dist/assets/brand/repository.jpg)](https://kern-artificial.dev/en/)
 
-# Kern Website
+# Kern website
 
-[Website](https://kern-artificial.dev/) · [Marke und Presse](https://kern-artificial.dev/marke/) · [Kern lernen](https://kern-artificial.dev/lernen/) · [English](https://kern-artificial.dev/en/)
+[English](https://kern-artificial.dev/en/) · [Deutsch](https://kern-artificial.dev/) · [Learn Kern](https://kern-artificial.dev/en/learn/) · [Editor](https://kern-artificial.dev/editor.html?lang=en) · [Brand and press](https://kern-artificial.dev/en/brand/)
 
-[![Website prüfen](https://github.com/fabus961/kern-website/actions/workflows/verify.yml/badge.svg)](https://github.com/fabus961/kern-website/actions/workflows/verify.yml)
+[![Verify website](https://github.com/fabus961/kern-website/actions/workflows/verify.yml/badge.svg)](https://github.com/fabus961/kern-website/actions/workflows/verify.yml)
 
-Die deutsch- und englischsprachige Website für [Kern](https://github.com/fabus961/kern) enthält einen interaktiven Playground. Ändere im Upload-Planer die Dateigröße von 50 auf 50,25 MB und verfolge im Trace, warum aus einem Teil sechs werden. Probiere unter **Graph Patches** die Grenze 50,5 MB. Der vierte von sechs Tests verhindert die Übernahme. Der Dateistapel und der API-Monitor laufen ebenfalls lokal im Browser. Der Monitor verwendet Beispieldaten. **Im Editor weiterarbeiten** öffnet den [Editor](https://kern-artificial.dev/editor.html) auf derselben Seite. Eingaben bleiben beim Wechsel erhalten. Für die Integrationsprüfung gegen eine lokale Website gibt es [einen Browsertest im Kern-Projekt](https://github.com/fabus961/kern/blob/main/tools/browser/site.mjs).
+This bilingual static site runs [Kern](https://github.com/fabus961/kern) examples in the browser. In the [playground](https://kern-artificial.dev/en/#playground), change the upload size from 50 to 50.25 MB. The trace shows why the planner now produces six chunks. Propose a threshold of 50.5 MB. Test four of six prevents the patch from being applied. Continue in the editor with the same input. The batch example and API monitor also run locally, with synthetic responses.
 
-Unter [Operationen](dist/operationen/index.html) und [Operations](dist/en/operations/index.html) kannst du alle 30 Operationen einzeln ausprobieren. Öffne auf dem lokalen Webserver [den Vergleich gt](http://localhost:8080/operationen/#gt). Setze `$sizeMB` auf 50 und vergleiche das Ergebnis mit `ge`. **Programm kopieren** übernimmt das Beispiel samt Tests. Eigene Eingaben bleiben im Browser.
+Explore [all 30 operations](https://kern-artificial.dev/en/operations/). Compare `gt` with `ge` at exactly 50. Copy a program with its tests or open it in the editor. The tutorial opens with four tests. Use the language switch to try both versions.
 
-[Benutzerhandbuch](https://github.com/fabus961/kern/blob/main/docs/users/README.md) · [KI-Dokumentation](https://github.com/fabus961/kern/blob/main/docs/ai/README.md) · [Roadmap](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
+[User manual](https://github.com/fabus961/kern/blob/main/docs/users/README.md) · [AI documentation](https://github.com/fabus961/kern/blob/main/docs/ai/README.md) · [Roadmap](https://github.com/fabus961/kern/blob/main/ROADMAP.md) · [Project roles](https://github.com/fabus961/kern/blob/main/docs/roles/README.md)
 
-Der [Forschungsreview](https://github.com/fabus961/kern/blob/main/docs/decisions/research-review.md), die [Prüfblätter](https://github.com/fabus961/kern/blob/main/docs/decisions/research-plan.md) und die [Aufträge der Rollen](https://github.com/fabus961/kern/blob/main/docs/roles/README.md) werden im Kern-Projekt gepflegt. Bei neuen Befunden zuerst die dortigen Nachweise prüfen. Danach den Kern-Stand synchronisieren und die Aussagen in FAQ, Roadmap-Abschnitt und `llms.txt` gemeinsam abgleichen. Halte gemessene Pilotwerte und geplante Vergleiche auch in der englischen Fassung auseinander.
+## Serve the site
 
-Der [Erhebungsplan R-14 bis R-24](https://github.com/fabus961/kern/blob/main/docs/decisions/research-service.md) trennt Übung, Bedarf und Feedback. Eine echte Erhebung braucht eine eigene Freigabe.
-
-R-04 verlinkt den [Gesprächsleitfaden](https://github.com/fabus961/kern/blob/main/docs/decisions/needs.md) am eingebetteten Stand. Die Website erhebt keine Antworten. Den synthetischen Test getrennt von tatsächlichen Nutzungsdaten ausweisen.
-
-[S2](https://github.com/fabus961/kern/blob/main/docs/decisions/study-s2.md) prüft in R-06 auch die Folge der Zugriffe auf künstliche Antworten. Die FAQ trennt diese Proben von den 24 tatsächlichen Modellversuchen aus P1.
-
-[R-07](https://github.com/fabus961/kern/blob/main/tools/study/compare.mjs) prüft zwölf Fälle je Stand. Die technische Ladezeit und der Einrichtungsaufwand eines Teams sind getrennte Größen.
-
-[R-08](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren) prüft Zuteilung und Zeitwertung mit simulierten Entscheidungen. Die [Prüfübung](https://kern-artificial.dev/review.html) ist auf beiden Startseiten verlinkt. Die Synchronisierung erzeugt die eigenständige HTML-Datei aus dem Kern-Commit. Die Transportkopie `dist/kern/review.txt` vermeidet vom Hosting hinzugefügte Skripte beim Download. Prüfe sie mit `node ../kern/tools/browser/review.mjs http://127.0.0.1:8080`. Bei fehlender Begründung zählt die volle Zeitgrenze. Die dort vorgegebenen Zeiten sind keine gemessenen Vorteile.
-
-[R-09](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#suchkosten-und-gegenproben) vergleicht unter anderem F mit B. Prüfe Byteangaben aus `node tools/study/arms.mjs report` und die getrennten P1-Tokenzahlen vor jeder Änderung. Die [Wiederaufnahme](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#wiederaufnahme-nach-prozessende) ist ausschließlich mit öffentlichen Aufgaben geprüft.
-
-Der [Zwischenstand R-12](https://github.com/fabus961/kern/blob/main/docs/decisions/research-status.md) trennt technische Prüfungen, angenommene Kosten und noch fehlende Beobachtungen. Die Startseiten und `llms.txt` verlinken den Stand des jeweils eingebetteten Commits.
-
-Die Hinweise zur lokalen Nutzung auf beiden Startseiten verlinken das Änderungsprotokoll und das Editor-Handbuch des eingebetteten Kern-Commits. Schon im HTML stehen die Version und der Link zum zugehörigen Commit. Das Playground-Skript lässt die Versionsanzeige unverändert, auch wenn ein Cache kurzzeitig ältere Beispieldaten liefert.
-
-## Markenhandbuch und Vorlagen
-
-Die [Website-Dokumentation](docs/README.md) verbindet das [Markenhandbuch](docs/brand/README.md) mit dem [Styleguide](docs/brand/style.md), den [Komponenten](docs/brand/interface.md) und den [deutschen und englischen Textvorlagen](docs/brand/communications.md).
-
-[![Kern auf dunklem und hellem Grund](dist/assets/brand/lockups.svg)](https://kern-artificial.dev/marke/#logos)
-
-| Du möchtest … | Hier findest du das Material |
-| --- | --- |
-| Kern vorstellen | [Brandbook · PDF](https://kern-artificial.dev/assets/brand/Kern-Brandbook.pdf) · [Presse und Präsentation](docs/brand/communications.md) |
-| Logo und Bilddateien verwenden | [Brand Kit · ZIP](https://kern-artificial.dev/assets/brand/kern-brand-kit.zip) · [Dateiübersicht](docs/brand/kit.md) |
-| Die Gestaltung übernehmen | [CSS](dist/assets/brand/tokens.css) · [JSON](dist/assets/brand/tokens.json) · [Kontraste und Tastatur](docs/brand/accessibility.md) |
-| Eine Änderung einreichen | [Exporte und Prüfungen](docs/brand/maintenance.md) |
-
-## Lokal starten
-
-Wechsle ins Stammverzeichnis dieses Repositorys und starte den Webserver mit Python 3.
+Run from the root of this repository, then visit [localhost](http://127.0.0.1:8080/en/). The checked-in files under `dist/` are ready to serve. Browser modules need HTTP.
 
 ```sh
 python3 -m http.server 8080 --directory dist
 ```
 
-Öffne [localhost:8080](http://localhost:8080/). Die statische Website liegt vollständig in `dist/` und benötigt keinen Build. Der Browser lädt die JavaScript-Module über HTTP.
+The homepage download saves a self-contained `Kern.html` with runtime, tests, examples and both languages. The [download source](dist/kern/editor.txt) uses a text extension to keep host-injected scripts out of the offline file. The [online editor](dist/editor.html) has its own metadata. Compare the download with `cmp Kern.html ../kern/Kern.html`.
 
-Wähle **Offline-Editor herunterladen** auf der [Startseite](https://kern-artificial.dev/). Öffne die gespeicherte Datei `Kern.html` direkt im Browser. Der Editor enthält die Laufzeit, Beispiele und Tests. Mit **EN** und **DE** wechselst du zwischen Englisch und Deutsch. Die [Lernseite](https://kern-artificial.dev/lernen/) öffnet ihr Programm mit vier Tests direkt im Editor. Offline findest du es unter **Sprache & KI** und **Beispiele aus den Anleitungen**.
+## Install Kern from npm
 
-Der Download liefert [die unveränderte Kern-Datei](dist/kern/editor.txt) mit der Transportendung `.txt` und dem vorgeschlagenen Dateinamen `Kern.html`. So bleibt der Download unabhängig von Metadaten und Skripten der gehosteten [Online-Ansicht](dist/editor.html). Vergleiche nach einer Veröffentlichung den tatsächlichen Download mit dem Quellstand über `cmp Kern.html ../kern/Kern.html`.
-
-## Kern über npm installieren
-
-Die [Startseite](https://kern-artificial.dev/#install) verlinkt auf [kern-graph](https://www.npmjs.com/package/kern-graph), die Versionshinweise, das Changelog und die JavaScript-API. Mit Node.js ab 20 kannst du das Rundungsbeispiel in einem leeren Projekt ausführen.
+Use Node.js 20 or later. Run in an empty project. The rounding example should pass three tests.
 
 ```sh
 npm install kern-graph
@@ -67,68 +32,75 @@ npx kern --version
 npx kern ops round | npx kern test -
 ```
 
-Erwartet werden drei bestandene Tests. `node tools/npm-browser.mjs` prüft die Kopieraktionen, die Auswahl bei gesperrter Zwischenablage und die Links für beide Sprachen am lokalen Webserver. Ein anderes Ziel kann als URL übergeben werden.
+The [installation section](https://kern-artificial.dev/en/#install) links to [npm](https://www.npmjs.com/package/kern-graph), the release, changelog and JavaScript API. The package version comes from a [verified snapshot](src/npm.json) with name, version, commit and integrity. The editor revision is shown separately. The build works offline.
 
-Der [Paketstand](src/npm.json) enthält ausschließlich Name, Version, Commit und Integritätsangabe. Der Build benötigt keinen Netzzugriff. `npm run verify:npm` gleicht die Angaben mit der öffentlichen Registry und dem stabilen GitHub-Release ab. Das [Prüfskript](tools/npm-release.mjs) vergleicht den annotierten Tag und die Prüfsummen des npm-Archivs in beiden Diensten. `npm run sync:npm` übernimmt eine höhere, bestätigte Version. Aktualisiere anschließend die eingebettete Laufzeit mit dem zugehörigen Kern-Commit.
+[One release per feature](https://github.com/fabus961/kern/blob/main/docs/maintainers/README.md) starts in the language repository. One English `feat:` commit on main triggers a minor release, `fix:` and `perf:` a patch. For breaking changes include `!` and the migration footer. Documentation and tooling alone do not trigger publication.
 
-Der [automatische Abgleich](.github/workflows/npm.yml) ist zweimal pro Stunde geplant und kann in GitHub Actions manuell gestartet werden. Ein neuer stabiler Release aktualisiert beide Sprachfassungen, Dokumentation, Playground, Beispiele und Editor. Vor dem Push prüft der Workflow die Dateien, die Browserbedienung und erneut die öffentliche Version. Danach prüft er das Deployment auf [kern-artificial.dev](https://kern-artificial.dev/). Bei unverändertem Paket erzeugt er keinen Commit. Ein manueller Lauf prüft in diesem Fall den kompletten Ablauf bis zum Push, ohne die Website auf einen älteren Quellstand zurückzusetzen.
+The [website workflow](.github/workflows/npm.yml) checks twice an hour and on manual dispatch. The [verifier](tools/npm-release.mjs) compares the public npm archive and integrity with the stable GitHub release, annotated tag and checksums. A new verified version updates both languages, guides, playground, examples and editor. The workflow tests the pages and browser behavior, rechecks the public package before pushing and checks the primary deployment. No change means no commit. The separate Sites mirror needs its own build and publication.
 
-Bei abweichenden Versionsnummern oder Prüfsummen bleibt der letzte Stand online. Prüfe den fehlenden Release-Schritt im [Kern-Workflow](https://github.com/fabus961/kern/actions/workflows/verify.yml). Bei einem konkurrierenden Website-Push übernimmt der nächste Lauf den aktuellen Stand. Bei einer Störung nach dem Push prüfe das Hosting anhand des Website-Commits. Der separate Sites-Spiegel benötigt weiterhin seinen eigenen Build und die Veröffentlichung aus seiner Hosting-Kopie.
+If versions or checksums disagree, keep the last verified snapshot. Check the [release workflow](https://github.com/fabus961/kern/actions/workflows/verify.yml). After a concurrent push, synchronize from the latest website commit. After a successful push, compare the deployed commit with main.
 
-## Kern aktualisieren und prüfen
+## Sync and test
 
-Für die Werkzeuge genügt Node.js ab Version 20 mit npm. Zum Aktualisieren brauchst du zusätzlich eine saubere lokale Arbeitskopie von [Kern](https://github.com/fabus961/kern) unter `../kern`.
+Use a clean checkout of the matching Kern revision in `../kern` or pass a path to `npm run sync:kern -- /path/to/kern`. Use `sync:npm` to advance the snapshot after publication. For a development preview, leave the stable package snapshot unchanged.
 
 ```sh
+npm run sync:npm
 npm run sync:kern
+npm run build
 npm run verify
+npm run verify:npm
+python3 tools/kit.py --check
 ```
 
-[Das Synchronisationsskript](tools/sync-kern.mjs) übernimmt Laufzeit, Beispiele, KI-Anleitung, Lizenz und Offline-Editor. Version und Commit stehen in [data.js](dist/kern/data.js). Für einen anderen Quellpfad verwende `npm run sync:kern -- /pfad/zu/kern`.
+The [sync script](tools/sync-kern.mjs) copies the runtime, examples, AI guide, license, offline editor and review exercise from the specified commit. Inspect [data.js](dist/kern/data.js) for the version and revision. [Operations](tools/operations.mjs) use runtime signatures and [tested examples](src/operations.json) copied from `examples/operations.json` when present. [Tests](test/site.test.mjs) exercise source and bytecode, local links, resources and editor integrity. See the [dependency policy](.github/DEPENDENCIES.md) for automatic updates and review requirements.
 
-Die [Referenz](tools/operations.mjs) verwendet die Signaturen der eingebetteten Laufzeit. Die [Beispielprogramme](src/operations.json) entsprechen `examples/operations.json` aus Kern. Bei der Synchronisierung aus älteren Kern-Ständen ohne diese Datei bleibt die lokale Kopie erhalten. Der Website-Build prüft die Vollständigkeit und führt die eingebetteten Tests aus. Bei Änderungen an den Beispielen beide Sprachfassungen in [der Bedienprüfung](docs/brand/interface.md) berücksichtigen.
-
-Nach Änderungen an Vorlagen zuerst `npm run build` ausführen. `npm run verify` vergleicht die generierten Dateien und testet den Stand. Mit `python3 tools/kit.py --check` prüfst du die Downloads im ZIP. Die [Tests](test/site.test.mjs) prüfen die Beispiele als Quellprogramm und Bytecode, den Offline-Editor sowie lokale Links und Ressourcen.
-
-Die [Browserprüfung](.github/workflows/verify.yml) lädt den in der Website genannten Kern-Commit und vergleicht die Offline-Datei byteweise. Danach startet sie einen lokalen Webserver und testet die Einbettung in Chromium und Firefox. Bei laufendem Webserver auf Port 8080 kannst du den Test mit `node ../kern/tools/browser/site.mjs` wiederholen. Die [Anleitung](https://github.com/fabus961/kern/blob/main/docs/users/editor.md#bedienprüfung) nennt die Browserpakete.
-
-Führe nach dem Deployment im zugehörigen Kern-Klon `npm run verify:site -- https://kern-artificial.dev` aus. Die Prüfung kontrolliert Commit, Version, Laufzeit, Codec und KI-Anleitung. In beiden Sprachen lädt sie den Editor herunter und prüft nach dem Dateivergleich die Offline-Bedienung sowie den Import unvollständiger Entwürfe. Die lokale CI verwendet denselben Ablauf auf Loopback.
-
-## Website und Auffindbarkeit
-
-Die deutsche und englische Startseite entstehen aus [der gemeinsamen Vorlage](src/home.html). Die [Anleitung](tools/guide.mjs) und die [FAQ](tools/faq.mjs) liefern auch ohne JavaScript vollständiges HTML. Nach Änderungen erzeugt `npm run build` die Seiten, Sitemap, robots.txt und eine optionale Linkliste für Modellwerkzeuge in llms.txt. `npm run verify` erkennt veraltete Ausgaben und führt die Beispiele aus.
-
-[Die Metadaten](tools/metadata.mjs) definieren die öffentliche Basis-URL, kanonische Seiten, Sprachvarianten und die Linkvorschau. Das [Bildskript](tools/share.cjs) benötigt nur für eine neue Vorschau die dort angegebenen Grafikpakete. Der Build erzeugt die Online-Ansicht des Editors aus der unveränderten Offline-Datei. Veröffentliche den Inhalt von `dist/` im Stammverzeichnis der Domain. Prüfe dabei die ausgelieferten HTTP-Header und Statuscodes.
-
-Die primäre Domain [kern-artificial.dev](https://kern-artificial.dev/) liefert den Editor unter `/editor.html` aus. Reiche [die Sitemap im Stammverzeichnis](https://kern-artificial.dev/sitemap.xml) für diese Domain ein. In der privaten Hosting-Kopie mit `.openai/hosting.json` erzeugt derselbe Build die [Sites-Sitemap](https://kern-graph.fabus961.chatgpt.site/sitemap.xml) mit `/editor`. Das Impressum bleibt zentral auf Sites. Jede Fassung benötigt ihren eigenen Build.
-
-Prüfe nach dem Hochladen mit `node tools/check-live.mjs` oder `node tools/check-live.mjs sites` den veröffentlichten Stand. Das Werkzeug verlangt direkte Antworten, die erzeugte URL-Liste, dieselbe Domain in robots.txt und den kanonischen Seiten sowie den erwarteten Kern-Commit. Bei „URL nicht zulässig“ zuerst die tatsächlich eingereichte Adresse mit allen Einträgen vergleichen. [Google erklärt den Gültigkeitsbereich](https://support.google.com/webmasters/answer/7451001?hl=de). Die Übernahme in der Search Console lässt sich getrennt am letzten Lesezeitpunkt kontrollieren.
-
-### Impressum für eine eigene Instanz
-
-Das öffentliche Repository verlinkt auf das Impressum des Kern-Projekts. Für eine eigene Website musst du die Basis-URL und die Betreiberangaben anpassen. Halte die persönlichen Daten außerhalb der öffentlichen Versionsverwaltung. Lege in der Hosting-Arbeitskopie eine `operator.private.json` mit den Zeichenketten `name`, `street`, `city` (PLZ und Ort) und `country` an. Prüfe die für dein Angebot erforderlichen Angaben.
+With the [browser tools](https://github.com/fabus961/kern/blob/main/docs/users/editor.md#accessibility-testing) installed in the neighboring repository and the server running, repeat the [CI checks](.github/workflows/verify.yml) in Chromium and Firefox.
 
 ```sh
-node tools/build.mjs --operator
-node tools/build.mjs --operator --check
-npm run verify
+node ../kern/tools/browser/site.mjs http://127.0.0.1:8080
+node ../kern/tools/browser/review.mjs http://127.0.0.1:8080
+node tools/npm-browser.mjs http://127.0.0.1:8080
+node tools/research-browser.mjs http://127.0.0.1:8080
 ```
 
-Die fertige Seite unter `/impressum/` ist öffentlich lesbar. Sie trägt `noindex` und fehlt in der Sitemap. Veröffentliche ausschließlich die Dateien unter `dist/`. Die Konfigurationsdatei gehört nicht ins Webverzeichnis.
+Check the copy buttons with clipboard access allowed and blocked. From the matching Kern checkout run `npm run verify:site -- https://kern-artificial.dev` after deployment. It checks revision, runtime, codec and AI guide, then compares the downloaded editor byte for byte and tests offline behavior including incomplete drafts.
 
-## Lizenzen
+## Hosting and discovery
 
-Der [Website-Code](LICENSE) und die [mitgelieferte Kern-Laufzeit](dist/kern/LICENSE.txt) stehen unter der MIT-Lizenz. Beide variablen Schriften werden lokal als WOFF2 ausgeliefert und stehen unter der SIL Open Font License 1.1.
+Edit [the homepage](src/home.html), [tutorial](tools/guide.mjs), [FAQ](tools/faq.mjs) and [metadata](tools/metadata.mjs). Build both languages together. Verify the generated HTML, canonical and language links, sitemap, robots.txt and llms.txt. Publish only `dist/` at the domain root.
 
-| Schrift | Quelle des Latin-Schriftsatzes | Lizenz |
+| Deployment | Editor | Sitemap | Check |
+| --- | --- | --- | --- |
+| [Primary](https://kern-artificial.dev/) | `/editor.html` | [Primary sitemap](https://kern-artificial.dev/sitemap.xml) | `node tools/check-live.mjs` |
+| [Sites mirror](https://kern-graph.fabus961.chatgpt.site/) | `/editor` | [Mirror sitemap](https://kern-graph.fabus961.chatgpt.site/sitemap.xml) | `node tools/check-live.mjs sites` |
+
+Build the mirror in the private hosting checkout with `.openai/hosting.json`. Each sitemap must use its own host. Check status codes and direct responses before submitting the root sitemap. Compare the submitted address and last read date in Search Console with the [sitemap rules](https://support.google.com/webmasters/answer/7451001?hl=en).
+
+The public site links to the project's central imprint. For another operator, adapt the origin and use a private `operator.private.json` outside the web root with string fields `name`, `street`, `city` (postal code and city) and `country`. In the private checkout run `node tools/build.mjs --operator`, repeat with `--operator --check` and run `npm run verify`. The rendered imprint is public and marked noindex. Exclude both the source data and generated imprint from public Git history.
+
+## Research and evidence
+
+[Research overview](https://kern-artificial.dev/en/research/) · [Study plan](https://github.com/fabus961/kern/blob/main/docs/decisions/research-plan.md) · [Collection plan](https://github.com/fabus961/kern/blob/main/docs/decisions/research-service.md)
+
+Keep the FAQ, roadmap excerpt, [results](https://kern-artificial.dev/en/research/#results) and llms.txt consistent with the embedded commit. The report is maintained manually. The two overview pages are indexed. The eight practice and information pages are excluded from the sitemap. Edit [page content](tools/research.mjs) and [local choices](dist/research.js) together. The static preview blocks form submission and connections. Hosting infrastructure may make requests of its own.
+
+- R-04 links to the [interview guide](https://github.com/fabus961/kern/blob/main/docs/decisions/needs.md). The preview collects no answers. Distinguish the 24 pilot model runs from synthetic S2 checks of response order and state.
+- R-07 checks twelve cases per version. Report technical load time separately from team setup effort.
+- R-08 tests assignment and timing on simulated decisions. The [review exercise](https://kern-artificial.dev/review.html?lang=en) has its own offline copy in `dist/kern/review.txt`. A missing explanation incurs the full time limit. Simulated times cannot establish a benefit.
+- R-09 compares variants including F and B. Verify bytes with `node tools/study/arms.mjs report` in Kern. Keep pilot tokens separate. Restart checks used public tasks.
+- R-12 records [findings and limitations](https://github.com/fabus961/kern/blob/main/docs/decisions/research-status.md). Keep assumptions, measurements and missing observations distinct.
+- R-23 requires separate approval before collection. The [Node.js and MySQL service](https://research.kern-artificial.dev/en/) remains closed for real participation. Check [service status](https://research.kern-artificial.dev/healthz). Enter withdrawal codes only on that subdomain. Privacy contact is `research@kern-artificial.dev`.
+
+## Brand and licensing
+
+[Documentation](docs/README.md) · [Brand guide](docs/brand/README.md) · [Brand book](https://kern-artificial.dev/assets/brand/Kern-Brandbook.pdf) · [Brand kit](https://kern-artificial.dev/assets/brand/kern-brand-kit.zip) · [Export instructions](docs/brand/maintenance.md)
+
+[![Kern on dark and light backgrounds](dist/assets/brand/lockups.svg)](https://kern-artificial.dev/en/brand/#logos)
+
+The [website](LICENSE) and [embedded runtime](dist/kern/LICENSE.txt) use the MIT license. Both Latin variable fonts are served locally under SIL OFL 1.1.
+
+| Typeface | Source | License |
 | --- | --- | --- |
-| Manrope | [@fontsource-variable/manrope 6.0.0](https://www.npmjs.com/package/@fontsource-variable/manrope/v/6.0.0) | [OFL](dist/assets/fonts/manrope-OFL.txt) |
-| JetBrains Mono | [@fontsource-variable/jetbrains-mono 6.0.1](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/6.0.1) | [OFL](dist/assets/fonts/mono-OFL.txt) |
-
-## Forschungsbereich
-
-[Deutsch](https://kern-artificial.dev/forschung/) · [English](https://kern-artificial.dev/en/research/). Nur die beiden Übersichten ergänzen die Sitemap. Acht Übungs- und Informationsseiten bleiben außerhalb des Index. Pflege Texte in `tools/research.mjs` und Auswahlfelder in `dist/research.js`. Das Vorschauformular hat keine Datenschnittstelle. Die Browserrichtlinie sperrt Verbindungen und Formularversand. Die lokale Testinstallation nutzt einen separaten Einstieg und synthetische Sitzungen. Der bestehende Offline-Review bleibt eigenständig.
-
-Der öffentliche [Ergebnisbericht](https://kern-artificial.dev/forschung/#results) wird redaktionell in beiden Sprachen geführt. Kontrolliere Werte und Einheiten anhand des synchronisierten Kern-Stands. Der Bericht liest keine Datenbank aus. Für die Bedientests mit installierten Browserpaketen im benachbarten Kern-Projekt nutze `node tools/research-browser.mjs http://127.0.0.1:8080`. Die Prüfung erwartet für die Übungen ausschließlich Lesezugriffe. Der Schutz der Sites-Startseite kann unabhängig von einer Übung Anfragen an den Hosting-Dienst senden.
-
-Die Datenschutzseiten verweisen auf die verantwortliche Stelle im zentralen Impressum und nennen `research@kern-artificial.dev`. Die getrennte technische Probe läuft mit Node.js und MySQL. Der [Dienststatus](https://research.kern-artificial.dev/healthz) zeigt, ob die Erhebung gesperrt ist. Beide Sprachfassungen verlinken den Widerruf auf der Research-Subdomain. Codes werden ausschließlich dort im Formular eingegeben. Die Website übermittelt weiterhin keine Antworten. Die eigenständige Studienseite [auf Deutsch](https://research.kern-artificial.dev/) und [Englisch](https://research.kern-artificial.dev/en/) verweist auf die Vorschau. Die Datenerhebung bleibt geschlossen.
+| Manrope | [Manrope 6.0.0](https://www.npmjs.com/package/@fontsource-variable/manrope/v/6.0.0) | [OFL](dist/assets/fonts/manrope-OFL.txt) |
+| JetBrains Mono | [JetBrains Mono 6.0.1](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/6.0.1) | [OFL](dist/assets/fonts/mono-OFL.txt) |

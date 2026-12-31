@@ -1,29 +1,25 @@
-# Kern Brand Kit · 1.0
+# Kern Brand Kit · 1.1
 
-**Code, den KI versteht.** · **Code that AI understands.**
+**Trace the logic. Test the change.** On the German site use “Logik verfolgen. Änderungen testen.”
 
-[Brandbook](https://kern-artificial.dev/marke/) · [English guidelines](https://kern-artificial.dev/en/brand/) · [Projekt](https://github.com/fabus961/kern)
+[Brand guide](https://kern-artificial.dev/en/brand/) · [German site](https://kern-artificial.dev/marke/) · [Project](https://github.com/fabus961/kern)
 
-## Eine Datei auswählen
+## Choose a file
 
-| Datei im ZIP | Verwenden für |
+| File in the ZIP | Use |
 | --- | --- |
-| `kern-dark.svg` und `kern-dark.png` | Dunkler Hintergrund. Zeichen in Mint, Schrift in Chalk. |
-| `kern-light.svg` und `kern-light.png` | Heller Hintergrund. Zeichen in Pine, Schrift in Ink. |
-| `kern-black.svg`, `kern-white.svg` | Einfarbiges Logo für Druck, Schablone und inverse Darstellung. |
-| `kern-mark-*.svg` | Einzelzeichen in Mint, Schwarz und Weiß für bekannte Kontexte. |
-| `kern-avatar.svg`, `kern-avatar.png` | Quadratisches Profilbild, auch für runde Ausschnitte. |
-| `repository.jpg`, `share.jpg` | README-Banner auf Deutsch und Linkvorschau auf Englisch. |
-| `core.webp` | Die drei Glasebenen der Startseite auf schwarzem Grund. |
-| `tokens.json`, `tokens.css` | Farben, Schriften, Abstände und weitere Werte für neue Oberflächen. |
-| `manrope.woff2`, `mono.woff2` | Variable Webschriften für Fließtext und Code. |
+| `kern-dark.svg` and `kern-dark.png` | Dark backgrounds, mint mark and chalk wordmark |
+| `kern-light.svg` and `kern-light.png` | Light backgrounds, pine mark and ink wordmark |
+| `kern-black.svg` and `kern-white.svg` | One-color printing, stencils and reverse applications |
+| `kern-mark-*.svg` | Standalone mint, black and white marks in familiar contexts |
+| `kern-avatar.svg` and `kern-avatar.png` | Square and circular profile images |
+| `repository.jpg` and `share.jpg` | English README banner and social preview |
+| `core.webp` | Three glass layers for the home page illustration |
+| `tokens.json` and `tokens.css` | Color, type, spacing and other interface values |
+| `manrope.woff2` and `mono.woff2` | Variable web fonts for text and code |
 
-Lass um das Logo mindestens ein Viertel der Zeichenhöhe frei. Die Kombination aus Zeichen und Name ist mindestens 96 px breit, das Einzelzeichen mindestens 20 px. Im Fließtext heißt das Projekt **Kern**. Ein eigener Projektname mit dem Zusatz „für Kern“ eignet sich für unabhängige Erweiterungen.
+Prefer SVG for scalable artwork and transparent PNG for slides. Leave at least a quarter of the mark height clear on every side. Minimum widths are 96 px for the full logo and 20 px for the mark. Name the project **Kern**. Give independent projects their own names and use “for Kern” to describe compatibility.
 
-## Usage in English
+## Licenses
 
-Choose `kern-dark` for dark backgrounds and `kern-light` for light ones. Use the SVGs for scalable artwork, the transparent PNGs in slide decks, and the avatar in a square or circular profile. Keep one quarter of the symbol height clear on every side. Minimum widths are 96 px for the full logo and 20 px for the symbol. Identify independent projects by their own names and use “for Kern” to describe compatibility.
-
-## Lizenzen und Herkunft
-
-Das Kit enthält die MIT-Lizenz des Projekts in `LICENSE`. Für Manrope und JetBrains Mono gelten die beigefügten Dateien `manrope-OFL.txt` und `mono-OFL.txt`. Gib die Hinweise bei Weitergabe mit.
+The kit includes the project MIT license in `LICENSE`. Keep the accompanying `manrope-OFL.txt` and `mono-OFL.txt` notices when redistributing Manrope and JetBrains Mono.

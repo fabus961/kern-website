@@ -1,39 +1,39 @@
-[Markenhandbuch](README.md)
+[Brandbook](README.md)
 
-# Bildwelt und Diagramme
+# Visual World and Diagrams
 
-![Drei Glasflächen um einen leuchtenden Kern neben der englischen Projektbeschreibung](../../dist/assets/share.jpg)
+![Three glass panels around a glowing Kern center next to the English project description](../../dist/assets/share.jpg)
 
-## Das Titelmotiv
+## The Title Motif
 
-Das [Originalmotiv](../../dist/assets/core.webp) zeigt drei voneinander getrennte Glasflächen, einen leuchtenden Mittelpunkt und feine Leitungen. Es ist eine für Kern erzeugte Illustration. Sie stellt keine physische Hardware dar. Die Begriffe Graph, Bytecode und VM an der Website-Grafik geben Orientierung. Für die tatsächliche Abfolge verwende ein beschriftetes Diagramm.
+The [original motif](../../dist/assets/core.webp) shows three separate glass panels, a glowing center point, and fine conduits. It is an illustration generated for Kern. It does not represent physical hardware. The terms Graph, Bytecode, and VM on the website graphic provide orientation. For the actual sequence, use a labeled diagram.
 
-Lege die Illustration auf Ink und halte helle Kanten von der Schrift fern. Auf breiten Flächen steht der Text links, der leuchtende Mittelpunkt rechts. Für einen schmalen Ausschnitt darf eine der äußeren Flächen angeschnitten sein, solange die Mitte lesbar bleibt. Auf Smartphones wandert das Motiv unter die Handlungsoptionen. Eine helle Druckseite erhält lieber die helle Logovariante und ein konkretes Beispiel.
+Place the illustration on Ink and keep bright edges away from the text. On broad areas, the text stands on the left, and the glowing center point is on the right. For a narrow excerpt, one of the outer panels may be cropped as long as the center remains readable. On smartphones, the motif moves under the action options. A light print page prefers the light logo variant and a concrete example.
 
-## Formate
+## Formats
 
-| Medium | Vorlage | Bildaufbau |
+| Medium | Template | Image Layout |
 | --- | --- | --- |
-| GitHub | [1600 × 460 px](../../dist/assets/brand/repository.jpg) | Deutsche Wortmarke mit Claim links und angeschnittene Glasflächen rechts. Prüfe die Miniatur auch bei 360 px Breite. |
-| Linkvorschau | [1200 × 630 px](../../dist/assets/share.jpg) | Englische Einordnung und vollständiges Logo. Halte den zentralen Teil der Illustration beim Zuschneiden sichtbar. |
-| Profilbild | [1024 × 1024 px](../../dist/assets/brand/kern-avatar.png) | Quadrat mit Einzelzeichen und Platz für eine kreisrunde Maske. |
-| Präsentation | [Brandbook als PDF](../../dist/assets/brand/Kern-Brandbook.pdf) | Beginne mit der Entscheidung bei 50 oder 51 MB. Zeige danach die konkrete Anweisung im Kontext. |
+| GitHub | [1600 × 460 px](../../dist/assets/brand/repository.jpg) | English tagline on the left and cropped glass panels on the right. Check the thumbnail also at 360 px width. |
+| Link Preview | [1200 × 630 px](../../dist/assets/share.jpg) | English framing and complete logo. Keep the central part of the illustration visible when cropping. |
+| Profile Picture | [1024 × 1024 px](../../dist/assets/brand/kern-avatar.png) | Square with the mark and space for a circular mask. |
+| Presentation | [Brandbook as PDF](../../dist/assets/brand/Kern-Brandbook.pdf) | Start with the decision at 50 or 51 MB. Then show the concrete instruction in context. |
 
-Setze Text als echten Text, wenn das Medium es zulässt. Ein unverzichtbarer Wert steht neben dem Bild noch einmal im Satz. Für den verlinkten README-Banner genügt „Kern – Code, den KI versteht. Zur Projektwebsite“. Bei einem rein dekorativen Motiv neben derselben Überschrift genügt ein leeres Alt-Attribut.
+Use live text whenever possible. Repeat essential values in the caption. For the README banner, use “Kern — Trace the logic. Test the change.” For a decorative illustration next to an identical heading, leave the alt attribute empty.
 
-## So entsteht ein fachlich richtiges Diagramm
+## How to Create a Technically Correct Diagram
 
-Ausgangspunkt ist die [Terminal-Demo](https://github.com/fabus961/kern#im-terminal). Die Eingabe besteht aus den drei Messwerten 180, 240 und 300 ms.
+The starting point is the [Terminal Demo](https://github.com/fabus961/kern#im-terminal). The input consists of the three measured values 180, 240, and 300 ms.
 
-1. Beginne links mit den Rohwerten. Zeichne zwei Verbindungen, weil Summe und Anzahl dieselbe Liste lesen.
-2. Zeige die Summe 720 und die Anzahl 3 in getrennten Knoten. Beide speisen die Division.
-3. Beschrifte das Ergebnis der Division mit 240 ms. Vergleiche es erst danach mit der Schwelle 200 ms.
-4. Schreibe `true` als Ergebnis aus. Bei der zweiten Schwelle 250 ms wechselt die Ausgabe zu `false`. Unterlege den Status zusätzlich mit Farbe.
+1. Start on the left with the raw values. Draw two connections because Sum and Count read the same list.
+2. Show the sum 720 and the count 3 in separate nodes. Both feed the division.
+3. Label the result of the division as 240 ms. Compare it with the threshold 200 ms only afterwards.
+4. Write `true` as the result. At the second threshold 250 ms, the output switches to `false`. Additionally mark the status with color.
 
-[Diagramm im Sprach-Repository ansehen](https://github.com/fabus961/kern/blob/main/docs/assets/kern.svg)
+[View Diagram in Language Repository](https://github.com/fabus961/kern/blob/main/docs/assets/kern.svg)
 
-Führe die Demo erneut aus, wenn du Werte, Operatoren oder den Ablauf veränderst. Für alternative Daten zeichne eine neue Variante und ändere die Bildbeschreibung mit. Verwende synthetische Eingaben. Entferne persönliche Pfade, Anmeldedaten und echte Kundendaten aus Bildschirmaufnahmen.
+Run the demo again if you change values, operators, or the flow. For alternative data, draw a new variant and update the image description accordingly. Use synthetic inputs. Remove personal paths, login credentials, and real customer data from screenshots.
 
-## Bewegung
+## Motion
 
-Bewegung darf zeigen, welcher Knoten eine neue Eingabe erhält oder eine Ausgabe liefert. Binde den Wechsel an die echte Ausführung. Das sanfte Licht im Titelmotiv bleibt rein dekorativ. Bei reduzierter Bewegung bleiben Bild, Verbindungen und alle Resultate in ihrer endgültigen Position sichtbar.
+Motion may show which node receives a new input or provides an output. Bind the switch to the actual execution. The soft light in the title motif remains purely decorative. With reduced motion, keep the image, connections, and all results visible in their final position.

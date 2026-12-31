@@ -1,49 +1,49 @@
-[Markenhandbuch](README.md)
+[Brand Handbook](README.md)
 
-# Zeichen, Schriftzug und Schutzraum
+# Mark, logo and clear space
 
-![Kern auf Ink und auf Chalk](../../dist/assets/brand/lockups.svg)
+![Kern on Ink and on Chalk](../../dist/assets/brand/lockups.svg)
 
-Das Zeichen verbindet einen senkrechten Strich, einen nach links gerichteten Winkel und einen einzelnen Punkt. Zusammen bilden sie das K. Der Punkt gibt einer einzelnen Berechnung im Graphen einen sichtbaren Ort. Er bleibt auch im kleinsten Zeichen erhalten.
+The mark combines a vertical line, an angle pointing left, and a single dot. Together they form the K. The dot provides a visible location for a single calculation in the graph. It remains even in the smallest character.
 
-## Welche Datei passt?
+## Which file fits?
 
-| Anwendung | Vektor | Raster |
+| Application | Vector | Raster |
 | --- | --- | --- |
-| Dunkler Hintergrund | [Mint und Chalk](../../dist/assets/brand/kern-dark.svg) | [Transparentes PNG](../../dist/assets/brand/kern-dark.png) |
-| Heller Hintergrund | [Pine und Ink](../../dist/assets/brand/kern-light.svg) | [Transparentes PNG](../../dist/assets/brand/kern-light.png) |
-| Einfarbig, zum Beispiel auf einem Etikett | [Schwarz](../../dist/assets/brand/kern-black.svg) oder [Weiß](../../dist/assets/brand/kern-white.svg) | Exportiere bei Bedarf direkt aus dem Vektor. |
-| Kompakte Ansicht mit sichtbarem Namen | [Mint](../../dist/assets/brand/kern-mark-mint.svg) · [Schwarz](../../dist/assets/brand/kern-mark-black.svg) · [Weiß](../../dist/assets/brand/kern-mark-white.svg) | Für ein Profilbild die Variante mit Grundfläche nutzen. |
-| Profilbild mit quadratischem oder rundem Zuschnitt | [Avatar](../../dist/assets/brand/kern-avatar.svg) | [Avatar mit 1024 × 1024 px](../../dist/assets/brand/kern-avatar.png) |
-| Browser-Tab | [Favicon](../../dist/assets/mark.svg) | Das Zeichen hat eine eigene dunkle Grundfläche. |
+| Dark background | [Mint and Chalk](../../dist/assets/brand/kern-dark.svg) | [Transparent PNG](../../dist/assets/brand/kern-dark.png) |
+| Light background | [Pine and Ink](../../dist/assets/brand/kern-light.svg) | [Transparent PNG](../../dist/assets/brand/kern-light.png) |
+| Single color, for example on a label | [Black](../../dist/assets/brand/kern-black.svg) or [White](../../dist/assets/brand/kern-white.svg) | Export directly from the vector if needed. |
+| Compact view with visible name | [Mint](../../dist/assets/brand/kern-mark-mint.svg) · [Black](../../dist/assets/brand/kern-mark-black.svg) · [White](../../dist/assets/brand/kern-mark-white.svg) | Use the version with base area for a profile picture. |
+| Profile picture with square or round crop | [Avatar](../../dist/assets/brand/kern-avatar.svg) | [Avatar with 1024 × 1024 px](../../dist/assets/brand/kern-avatar.png) |
+| Browser tab | [Favicon](../../dist/assets/mark.svg) | The mark has its own dark base area. |
 
-**Erstkontakt.** Verwende das vollständige Logo auf der Startfolie, dem Deckblatt und bei der ersten Nennung in fremden Medien. Steht der Name bereits daneben, reicht das Zeichen. Für einen hellen oder wechselnden Bildhintergrund wähle eine einfarbige Fläche unter dem Logo. Ein transparenter Export enthält keine Hintergrundfarbe.
+**First Contact.** Use the full logo on the start slide, cover page, and at the first mention in external media. If the name is already present next to it, the mark alone suffices. For a light or changing image background, choose a single-color area under the logo. A transparent export contains no background color.
 
-## Geometrie
+## Geometry
 
-![Das Kern-Zeichen hat vier Einheiten Höhe und je eine Einheit Schutzraum.](../../dist/assets/brand/construction.svg)
+![The Kern character has four units of height and one unit of clearance per side.](../../dist/assets/brand/construction.svg)
 
-Die Zeichenfläche misst 40 × 40 Einheiten. Definiere **x als ein Viertel dieser Höhe**. Halte mindestens x rund um die gesamte sichtbare Kombination von Text, Schnittkanten, Logos und Bedienelementen frei. Der Freiraum liegt außerhalb des exportierten Logos.
+The mark area measures 40 × 40 units. Define **x as one quarter of this height**. Keep at least x clear around the entire visible combination of text, cut edges, logos, and controls. This free space lies outside the exported logo.
 
-| Einsatz | Größe der Datei auf der Fläche | Schutzraum pro Seite |
+| Use case | File size on the area | Clearance per side |
 | --- | --- | --- |
-| Einzelzeichen | 20 × 20 px, reguläre Mindestgröße | 5 px |
-| Einzelzeichen in einer Leiste | 32 × 32 px | 8 px |
-| Vollständiges Logo | 96 px breit, reguläre Mindestgröße | Auf 8 px aufrunden |
-| Vollständiges Logo | 248 × 80 px | 20 px |
+| Single character | 20 × 20 px, regular minimum size | 5 px |
+| Single character in a strip | 32 × 32 px | 8 px |
+| Full logo | 96 px wide, regular minimum size | Round up to 8 px |
+| Full logo | 248 × 80 px | 20 px |
 
-Eine Ausnahme ist das Favicon in der Browserleiste, das bei 16 px noch erkennbar sein muss. Beim Avatar ist der Abstand zur Kante bereits eingerechnet. Lade das Quadrat vollständig hoch und prüfe die runde Vorschau.
+An exception is the Favicon in the browser bar, which must still be recognizable at 16 px. For the Avatar, the distance from the edge is already accounted for. Upload the square fully and check the round preview.
 
-Die Kombination hat eine Zeichenfläche von 124 × 40. Der Schriftzug folgt Manrope 800 mit enger Laufweite. Die Vektordateien enthalten Buchstaben als Pfade und benötigen keine installierte Schrift. Das Zeichen in der responsiven Navigation steht neben echtem Text. Für Druck und externe Layouts verwende den freigegebenen Export.
+The combination has a character area of 124 × 40. The text follows Manrope 800 with tight tracking. The vector files contain letters as paths and do not require an installed font. The mark in the responsive navigation stands next to real text. For print and external layouts, use the approved export.
 
-## Typische Fehler und ihre Korrektur
+## Typical Errors and Their Correction
 
-| Befund | Korrektur |
+| Finding | Correction |
 | --- | --- |
-| Der Punkt verschmilzt mit dem Winkel. | Größere Ausgabe wählen und direkt aus SVG exportieren. |
-| Das Mint verschwindet auf Weiß. | Zur hellen Variante mit Pine wechseln. |
-| Ein breites Logo wurde in ein quadratisches Profilfeld gepresst. | Den Avatar mit seiner eigenen Fläche verwenden. |
-| Das Zeichen wirkt verzerrt oder trägt Schatten und Farbverlauf. | Originalproportionen wiederherstellen und Effekte entfernen. |
-| Zwei Logos stehen direkt nebeneinander. | Für beide den jeweiligen Schutzraum einplanen und ihre Beziehung im Text benennen. |
+| The dot merges with the angle. | Choose a larger output and export directly as SVG. |
+| The Mint disappears on white. | Switch to the light variant with Pine. |
+| A wide logo was forced into a square profile field. | Use the Avatar with its own area. |
+| The mark appears distorted or has shadows or gradients. | Restore its proportions and remove the effects. |
+| Two logos stand directly side by side. | Plan a protected area for each and name their relationship in the text. |
 
-Wenn ein verlinktes Logo allein steht, gib dem Link ein zugängliches Ziel wie „Kern – Startseite“. Steht der Name im selben Link als Text, bleibt das zusätzliche Bild dekorativ. Im Text reicht die Schreibweise „Kern“ ohne grafischen Ersatz.
+If a linked logo stands alone, assign an accessible target to the link such as "Kern – Home". If the name appears in the same link as text, the additional image remains decorative. In the text, the form "Kern" without a graphical substitute is sufficient.

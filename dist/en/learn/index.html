@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kern – A programming language for AI agents">
+  <meta property="og:image:alt" content="Kern – Trace the logic. Test the change.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Learn Kern – Build and test a JSON upload planner">
   <meta name="twitter:description" content="Write your first Kern program. Follow a file upload decision from input to output and use a boundary test to catch a faulty patch at 50 MB.">
   <meta name="twitter:image" content="https://kern-artificial.dev/assets/share.jpg">
-  <meta name="twitter:image:alt" content="Kern – A programming language for AI agents">
+  <meta name="twitter:image:alt" content="Kern – Trace the logic. Test the change.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-artificial.dev/#site","name":"Kern","url":"https://kern-artificial.dev/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-artificial.dev/#language","name":"Kern","url":"https://kern-artificial.dev/","sameAs":"https://github.com/fabus961/kern","description":"Kern represents programs as typed dataflow graphs in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-artificial.dev/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.3.0","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-artificial.dev/#language"}},{"@type":"TechArticle","@id":"https://kern-artificial.dev/en/learn/#page","name":"Learn Kern – Build and test a JSON upload planner","headline":"Learn Kern – Build and test a JSON upload planner","url":"https://kern-artificial.dev/en/learn/","inLanguage":"en","isPartOf":{"@id":"https://kern-artificial.dev/#site"},"about":{"@id":"https://kern-artificial.dev/#language"},"description":"Write your first Kern program. Follow a file upload decision from input to output and use a boundary test to catch a faulty patch at 50 MB.","image":"https://kern-artificial.dev/assets/share.jpg"}]}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
@@ -95,11 +95,11 @@
   "set": ["ge", "$sizeMB", 50]
 }]</code></pre>
 <p>Kern checks the old instruction against <code>was</code>, then runs the tests on the proposed version. Exactly 50 MB would now yield five parts. The first test expects one, so Kern rejects the patch. The other three cases would miss this change. Moving the threshold to 50.5 MB would fail only the test at 50.25 MB.</p>
-<p>The <code>num</code> type also permits zero and negative values. Enter <code>0</code> and <code>-1</code> in the file size field in the <a href="../#playground">interactive playground</a>. The <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">full upload planner</a> explicitly rejects them. The <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">language reference (German)</a> covers functions, operators and runtime limits.</p>
+<p>The <code>num</code> type also permits zero and negative values. Enter <code>0</code> and <code>-1</code> in the file size field in the <a href="../#playground">interactive playground</a>. The <a href="https://github.com/fabus961/kern/blob/main/examples/upload.kern.json">full upload planner</a> explicitly rejects them. The <a href="https://github.com/fabus961/kern/blob/main/docs/users/language.md">language reference</a> covers functions, operators and runtime limits.</p>
 <h2>Reuse the rule in a local module</h2>
-<p>In the project directory, run <code>node cli.mjs link examples/batch.bundle.json</code>. Kern checks the version, the content checksum and four tests before it prints a standalone program. See the <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#lokale-module-einbinden">module guide</a>.</p>
+<p>In the project directory, run <code>node cli.mjs link examples/batch.bundle.json</code>. Kern checks the version, the content checksum and four tests before it prints a standalone program. See the <a href="https://github.com/fabus961/kern/blob/main/docs/users/cli.md#link-local-modules">module guide</a>.</p>
 <h2>Run compiled rules in Python</h2>
-<p>Compile the batch example once, then call <code>load</code> in Python 3.10 or later. Each run has its own registers. The <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md#bytecode-in-python-ausführen">Python example</a> checks a list of file sizes and an empty list.</p>
+<p>Compile the batch example once, then call <code>load</code> in Python 3.10 or later. Each run has its own registers. The <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md#execute-bytecode-in-python">Python example</a> checks a list of file sizes and an empty list.</p>
 <a class="btn" href="/en/">Back to Kern</a>
 </main>
 <footer><div class="wrap">

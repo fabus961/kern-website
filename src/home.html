@@ -53,8 +53,8 @@
       <div class="wrap hero">
         <div class="intro">
           <div class="versionline"><a href="https://github.com/fabus961/kern/blob/{{commit}}/CHANGELOG.md" id="version">v{{version}}</a><span>Open Source</span></div>
-          <h1><span data-en="Code that AI">Code, den KI</span><br><em data-en="understands.">versteht.</em></h1>
-          <p data-en="Kern is a programming language for AI agents. Trace a rule through a graph and test a change before you accept it.">Kern ist eine Programmiersprache für KI-Agenten. Verfolge eine Regel im Graphen und teste eine Änderung, bevor du sie übernimmst.</p>
+          <h1><span data-en="Trace the logic.">Logik verfolgen.</span> <br><em data-en="Test the change.">Änderungen testen.</em></h1>
+          <p data-en="Kern is a programming language for AI agents. Each calculation has a name, so you can see which rules determine the result.">Kern ist eine Programmiersprache für KI-Agenten. Jede Berechnung hat einen Namen. So siehst du, welche Regeln das Ergebnis bestimmen.</p>
           <div class="actions">
             <a class="btn primary" href="#playground"><svg><use href="#play"/></svg><span data-en="Try Kern">Jetzt ausprobieren</span></a>
             <a class="btn" href="#docs"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></a>
@@ -138,8 +138,8 @@
           <button data-copy="example" aria-label="Testbefehl kopieren" data-label="Copy test command"><span aria-hidden="true">$</span><code>npx kern ops round | npx kern test -</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
           <p data-en="Run these commands in your project. The second runs three rounding tests.">Installiere Kern in deinem Projekt. Der zweite Befehl prüft drei Beispiele zum Runden.</p>
         </div>
-        <div class="package-links"><a href="{{releaseUrl}}" data-en="Release notes">Versionshinweise</a><a href="{{changesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern/tree/v{{npmVersion}}#mit-npm-installieren" data-en="JavaScript API">JavaScript-API</a></div>
-        <p class="offline-info" data-en="Take the editor offline as a single HTML file. Use EN or DE to switch languages. The full manual is in German.">Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
+        <div class="package-links"><a href="{{releaseUrl}}" data-en="Release notes">Versionshinweise</a><a href="{{changesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern/tree/v{{npmVersion}}#readme" data-en="JavaScript API">JavaScript-API</a></div>
+        <p class="offline-info" data-en="Take the editor offline as a single HTML file. Use EN or DE to switch languages.">Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
         <a href="/kern/editor.txt?rev={{commit}}" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span data-en="Download offline editor">Offline-Editor herunterladen</span></a>
       </div>
       <div class="resource-list">
@@ -149,7 +149,7 @@
         <a href="https://github.com/fabus961/kern/blob/main/docs/ai/README.md"><svg><use href="#nodes"/></svg><div><h3 data-en="AI documentation">KI-Dokumentation</h3><span data-en="Model context, prompts and safe edits">Modellkontext, Prompts und Änderungen prüfen</span></div></a>
         <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md"><svg><use href="#chip"/></svg><div><h3 data-en="Bytecode and runtime">Bytecode und Laufzeit</h3><span data-en="Binary format and virtual machine">Binärformat und virtuelle Maschine</span></div></a>
         <a href="{{brand}}"><svg><use href="#mark"/></svg><div><h3 data-en="Brand and press kit">Marke und Presse</h3><span data-en="Brand guidelines, logos and press resources">Markenhandbuch, Logos und Vorlagen</span></div></a>
-        <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/roles/README.md#aufträge-nach-120"><svg><use href="#people"/></svg><div><h3 data-en="Project roles">Projektrollen</h3><span data-en="Tasks and handoffs for all 18 roles (in German)">Aufgaben und Übergaben für alle 18 Rollen</span></div></a>
+        <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/roles/README.md#responsibilities-and-handoffs"><svg><use href="#people"/></svg><div><h3 data-en="Project roles">Projektrollen</h3><span data-en="Tasks and handoffs for all 22 roles">Aufgaben und Übergaben für alle 22 Rollen</span></div></a>
       </div>
     </div></section>
 
@@ -157,11 +157,11 @@
     <section id="roadmap" class="band"><div class="wrap closing">
       <div class="eyebrow">Roadmap</div>
       <h2 data-en="Where does Kern help?">Wann hilft Kern?</h2>
-      <p><span data-en="Can you spot a faulty change more quickly with Kern? Our first 24 model runs leave that question open. So far, we have tested the scoring with 64 simulated decisions.">Entdeckst du eine falsche Änderung mit Kern schneller? Die ersten 24 Modellläufe lassen diese Frage offen. Die Auswertung haben wir bisher mit 64 simulierten Entscheidungen geprüft.</span> <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-status.md" data-en="Findings so far (in German)">Zum Zwischenstand</a></p>
-      <p class="study-links"><a href="{{review}}" data-en="Try a review">Prüfübung starten</a> · <a href="/kern/review.txt?rev={{commit}}" download="Kern-Review.html" data-en="Save offline">Offline speichern</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/needs.md" data-en="Interview guide (in German)">Gesprächsleitfaden</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-plan.md" data-en="Study plan (in German)">Prüfplan</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-service.md" data-en="Data collection plan (in German)">Erhebungsplan</a></p>
+      <p><span data-en="Can you spot a faulty change more quickly with Kern? Our first 24 model runs leave that question open. So far, we have tested the scoring with 64 simulated decisions.">Entdeckst du eine falsche Änderung mit Kern schneller? Die ersten 24 Modellläufe lassen diese Frage offen. Die Auswertung haben wir bisher mit 64 simulierten Entscheidungen geprüft.</span> <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-status.md" data-en="Findings so far">Zum Zwischenstand</a></p>
+      <p class="study-links"><a href="{{review}}" data-en="Try a review">Prüfübung starten</a> · <a href="/kern/review.txt?rev={{commit}}" download="Kern-Review.html" data-en="Save offline">Offline speichern</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/needs.md" data-en="Interview guide">Gesprächsleitfaden</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-plan.md" data-en="Study plan">Prüfplan</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-service.md" data-en="Data collection plan">Erhebungsplan</a></p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span data-en="View roadmap">Zur Roadmap</span></a>
-        <a class="btn" href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-review.md"><span data-en="Research review (in German)">Forschungsreview</span></a>
+        <a class="btn" href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-review.md"><span data-en="Research review">Forschungsreview</span></a>
         <a class="btn" href="https://github.com/fabus961/kern/blob/main/CONTRIBUTING.md"><svg><use href="#git"/></svg><span data-en="Contribute on GitHub">Auf GitHub mitmachen</span></a>
       </div>
     </div></section>

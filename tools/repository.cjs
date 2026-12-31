@@ -1,5 +1,4 @@
-// Banner für die README-Dateien. Lokal mit node tools/repository.cjs erzeugen.
-// Optionale Werkzeuge für dieses Layout sind @napi-rs/canvas 0.1.100 und sharp 0.35.6.
+// README banner. Install the exact export tools with npm ci --prefix tools.
 'use strict';
 
 const { mkdirSync, readFileSync } = require('node:fs');
@@ -92,11 +91,11 @@ async function wordmark(ctx) {
     return end;
   }
   line('Kern', 304, 241, 190, 800, -0.047, ink);
-  const x = line('Code, den KI ', 111, 350, 62, 680, -0.043, ink);
+  const x = line('Trace the logic. ', 111, 350, 48, 680, -0.043, ink);
   const shade = ctx.createLinearGradient(x, 314, x + 250, 350);
   shade.addColorStop(0, '#a4fbd2');
   shade.addColorStop(1, '#68e6b4');
-  line('versteht.', x, 350, 62, 700, -0.043, shade);
+  line('Test the change.', x, 350, 48, 700, -0.043, shade);
 }
 
 async function render() {

@@ -295,10 +295,18 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(66px, 7vw, 98px);
+  font-size: clamp(46px, 4.95vw, 70px);
   letter-spacing: -0.055em;
-  line-height: 1.015;
+  line-height: 1.09;
   margin: 26px 0 24px -0.046em;
+}
+html[lang='en'] .intro h1 {
+  font-size: min(5.95vw, 85px);
+}
+@media (max-width: 840px) {
+  html[lang='en'] .intro h1 {
+    font-size: min(11.45vw, 80px);
+  }
 }
 h1 em {
   font-style: normal;
@@ -963,7 +971,7 @@ footer .brand svg {
     min-height: 49px;
   }
   h1 {
-    font-size: 6.95vw;
+    font-size: 5.35vw;
   }
   .intro p {
     font-size: 17px;
@@ -1053,7 +1061,7 @@ footer .brand svg {
     justify-content: center;
   }
   h1 {
-    font-size: clamp(54px, 11vw, 86px);
+    font-size: clamp(44px, 9.85vw, 72px);
     margin: 18px 0 20px;
   }
   .intro p {
@@ -1172,8 +1180,8 @@ footer .brand svg {
     gap: 12px;
   }
   h1 {
-    font-size: clamp(42px, 13.2vw, 72px);
-    line-height: 1.04;
+    font-size: clamp(30px, 9.85vw, 55px);
+    line-height: 1.13;
     margin: 20px 0;
   }
   .intro p,

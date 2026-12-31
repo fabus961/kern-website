@@ -1,7 +1,7 @@
-"""Kern Brandbook als PDF aus den lokalen Schrift- und Bilddateien.
+"""Build the Kern brand book from local fonts and assets.
 
-Voraussetzungen: Python 3, reportlab, fonttools und brotli.
-Im Website-Projekt mit python3 tools/brandbook.py erzeugen.
+Install the dependencies in tools/requirements.txt.
+Run python3 tools/brandbook.py from the website root.
 """
 from io import BytesIO
 from pathlib import Path
@@ -25,8 +25,8 @@ PINE, SLATE, SURFACE = "#0A674E", "#A9B3B4", "#0B0F10"
 LEAF, RULE, PALE = "#405955", "#293736", "#CCDCD7"
 TEXT, BOLD, HEAVY, MONO = "Body", "Title", "Brand", "Code"
 PUBLIC = re.search(r"export const primary\s*=\s*['\"]([^'\"]+)", (ROOT / "tools/metadata.mjs").read_text(encoding="utf-8"))[1]
-SITE = PUBLIC.rstrip("/") + "/"
-MANUAL = SITE + "marke/"
+SITE = PUBLIC.rstrip("/") + "/en/"
+MANUAL = SITE + "brand/"
 
 
 def register_fonts():
@@ -58,10 +58,10 @@ class Book:
         rl_config.useA85 = False
         register_fonts()
         self.c = Canvas(str(OUTPUT), pagesize=(W, H), pageCompression=1,
-                        invariant=1, initialFontName=TEXT, lang="de-DE")
-        self.c.setTitle("Kern Brandbook | Ausgabe 1.0")
+                        invariant=1, initialFontName=TEXT, lang="en-US")
+        self.c.setTitle("Kern Brandbook | Edition 1.1")
         self.c.setAuthor("Kern")
-        self.c.setSubject("Markenprofil, Zeichen, Farben, Typografie, Sprache und Anwendungen")
+        self.c.setSubject("Brand profile, mark, colors, typography, voice and applications")
         self.c.setCreator("Kern / tools/brandbook.py")
 
     def box(self, x, y, w, h, fill=None, radius=0, edge=None, weight=1):
@@ -84,11 +84,11 @@ class Book:
     def text(self, x, y, s, size=16, face=TEXT, color=None, track=0, right=False, limit=None):
         width = pdfmetrics.stringWidth(s, face, size) + track * max(0, len(s) - 1)
         if limit is not None and width > limit + 0.1:
-            raise ValueError(f"{s!r} ist {width:.1f} pt breit, verfügbar sind {limit} pt")
+            raise ValueError(f"{s!r} requires {width:.1f} pt of {limit} pt")
         if right:
             x -= width
         if x < 0 or x + width > W + .5:
-            raise ValueError(f"Seitenrand überschritten: {s}")
+            raise ValueError(f"Outside page bounds: {s}")
         t = self.c.beginText(x, H - y)
         t.setFont(face, size)
         t.setFillColor(HexColor(color or self.fg))
@@ -153,32 +153,32 @@ class Book:
         self.c.addOutlineEntry(name, key)
         if num == 1:
             self.label(M, 50, "OPEN SOURCE   /   KERN")
-            self.label(W - M, 50, "AUSGABE 1.0", CHALK, right=True)
+            self.label(W - M, 50, "EDITION 1.1", CHALK, right=True)
             return
         self.mark(M, 27, 21, self.accent)
         self.label(M + 37, 43, name.upper())
         self.label(W - M, 43, f"{num:02d} / 08", self.muted, right=True)
         self.line(M, 65, W - M, 65, self.rule, .8)
         self.line(M, 548, W - M, 548, self.rule, .8)
-        self.text(M, 575, "Kern Brandbook   /   1.0", 11.5, MONO, self.muted)
-        self.external(W - 194, 575, "Markenhandbuch", MANUAL)
+        self.text(M, 575, "Kern Brandbook   /   1.1", 11.5, MONO, self.muted)
+        self.external(W - 194, 575, "Brand guide", MANUAL)
 
     def cover(self):
         self.begin("Kern Brandbook", 1)
         self.c.drawImage(str(BRAND / "repository.jpg"), 0, H - 373, width=W, height=276)
         self.line(M, 409, W - M, 409, RULE)
         self.text(M - 3, 493, "Kern Brandbook", 70, BOLD, track=-3.2)
-        self.para(M, 540, ["Profil, Gestaltung und Sprache der Marke"], 540, 18)
+        self.para(M, 540, ["Visual identity and editorial guidelines"], 540, 18)
         self.external(657, 540, "Website", SITE)
-        self.external(767, 540, "Markenhandbuch", MANUAL)
+        self.external(767, 540, "Brand guide", MANUAL)
         self.c.showPage()
 
     def profile(self):
-        self.begin("Profil", 2, CHALK)
-        self.heading("Was ändert ein Megabyte?")
+        self.begin("Profile", 2, CHALK)
+        self.heading("What changes with one megabyte?")
         self.para(M, 177, [
-            "Kern ist eine quelloffene Programmiersprache für KI-Agenten. Jede Berechnung hat einen Namen.",
-            "Ein Agent kann eine einzelne Regel ändern. Ein Test zeigt, ob die erwartete Entscheidung erhalten bleibt."
+            "Kern is an open-source language for typed graphs. Each calculation has a name.",
+            "An agent can change a rule. A test checks whether the decision still matches the requirement."
         ], 840, 17, 26)
         self.box(M, 242, 840, 194, INK, 14)
         self.line(480, 266, 480, 412, RULE)
@@ -190,18 +190,18 @@ class Book:
             else:
                 for i in range(6):
                     self.box(x + i * 34, 366, 30 if i < 5 else 3, 29, MINT, 1.5)
-            self.text(x + 198, 387, "Ein Teil" if count == 1 else "Sechs Teile", 18, BOLD, CHALK)
-        self.label(M, 476, "UPLOAD-PLANER")
+            self.text(x + 198, 387, "One part" if count == 1 else "Six parts", 18, BOLD, CHALK)
+        self.label(M, 476, "UPLOAD PLANNER")
         self.para(M + 203, 476, [
-            "Bis einschließlich 50 MB bleibt die Datei im Beispiel am Stück.",
-            "Darüber plant Kern Blöcke von höchstens 10 MB. Bei 51 MB",
-            "bleibt nach fünf vollen Blöcken genau ein Megabyte übrig."
+            "The example sends files up to and including 50 MB in one piece.",
+            "For larger files, Kern plans chunks of up to 10 MB each.",
+            "At 51 MB, five full chunks leave exactly one megabyte."
         ], 620, 16, 22)
         self.c.showPage()
 
     def sign(self):
         self.begin("Logo", 3)
-        self.heading("Zeichen und Wortmarke")
+        self.heading("Mark and wordmark")
         self.box(M, 166, 362, 338, SURFACE, 12, RULE)
         # 40 units of height, 10 units of clear space on each side.
         x, y, step = 109, 203, 4.4
@@ -219,23 +219,23 @@ class Book:
         self.box(460, 276, 440, 114, CHALK, 9)
         self.logo(483, 302, 62, False)
         self.para(460, 430, [
-            "Die Wortmarke steht in Manrope 800. Halte rundum",
-            "ein Viertel der Zeichenhöhe frei. Bei 40 Einheiten",
-            "Höhe sind das 10 Einheiten auf jeder Seite."
+            "Use Manrope 800 for the wordmark. Allow a quarter",
+            "of the mark’s height on every side. A mark 40 units",
+            "high needs 10 units of clear space all around."
         ], 440, 16, 23)
-        self.text(M, 527, "Minimum   /   Zeichen 20 px   ·   Kombination 96 px breit   ·   Favicon als Ausnahme 16 px", 14, MONO, MINT)
+        self.text(M, 527, "Minimum   /   Mark 20 px   ·   Lockup 96 px wide   ·   Favicon exception 16 px", 14, MONO, MINT)
         self.c.showPage()
 
     def colors(self):
-        self.begin("Farben", 4, CHALK)
-        self.heading("Sechs Farben für Kern")
+        self.begin("Colors", 4, CHALK)
+        self.heading("Six colors for Kern")
         pairs = [
-            ("Mint", MINT, INK, "Akzent auf dunklem Grund"),
-            ("Ink", INK, CHALK, "Grundfläche und dunkler Text"),
-            ("Chalk", CHALK, INK, "Helle Schrift und Papier"),
-            ("Pine", PINE, CHALK, "Akzent auf hellem Grund"),
-            ("Slate", SLATE, INK, "Begleittext auf Ink"),
-            ("Surface", SURFACE, CHALK, "Bedienflächen auf Ink"),
+            ("Mint", MINT, INK, "Accent on dark backgrounds"),
+            ("Ink", INK, CHALK, "Background and dark text"),
+            ("Chalk", CHALK, INK, "Light text and paper"),
+            ("Pine", PINE, CHALK, "Accent on light backgrounds"),
+            ("Slate", SLATE, INK, "Secondary text on Ink"),
+            ("Surface", SURFACE, CHALK, "Controls on Ink"),
         ]
         for i, (name, shade, fore, role) in enumerate(pairs):
             x = M + (i % 3) * 284
@@ -244,16 +244,16 @@ class Book:
             self.text(x + 18, y + 45, name, 29, BOLD, fore, -1.05)
             self.text(x + 18, y + 78, shade, 15, MONO, fore)
             self.text(x + 18, y + 116, role, 14, TEXT, fore, limit=236)
-        self.label(M, 501, "KONTRAST")
+        self.label(M, 501, "CONTRAST")
         self.para(M + 154, 501, [
-            "Mint auf Ink erreicht 15,11 zu 1. Pine auf Chalk erreicht 6,52 zu 1.",
-            "Prüfe Texte über einem Bild oder Verlauf direkt an der jeweiligen Stelle."
+            "Mint on Ink has a 15.11 to 1 contrast ratio. Pine on Chalk reaches 6.52 to 1.",
+            "Check contrast where each line appears over an image or gradient."
         ], 685, 15, 21)
         self.c.showPage()
 
     def type(self):
-        self.begin("Typografie", 5)
-        self.heading("Sprache und Code")
+        self.begin("Typography", 5)
+        self.heading("Words and code")
         self.line(480, 168, 480, 512, RULE)
         for x, letters, label, face, data in [
             (M, "Aa", "Manrope", HEAVY, "500   /   700   /   800"),
@@ -263,45 +263,45 @@ class Book:
             self.text(x, 360, label, 31, BOLD, CHALK, -1)
             self.label(x, 390, data)
         self.para(M, 435, [
-            "Manrope führt durch die Seite. Nutze 500 für",
-            "Fließtext, 700 für Überschriften und Aktionen",
-            "sowie 800 für den Namen im Logo."
+            "Use Manrope 500 for body text, 700 for",
+            "headings and actions, and 800 for the",
+            "Kern wordmark."
         ], 393, 16, 23)
         self.para(522, 435, [
-            "In Code und Messwerten stehen die Zeichen",
-            "in gleich breiten Spalten. Lass Bezeichner in",
-            "beiden Sprachfassungen unverändert."
+            "Align code and measurements in columns",
+            "of equal width. Keep identifiers the same",
+            "in both language versions."
         ], 378, 16, 23)
-        self.text(M, 523, "Gib eine Dateigröße ein.", 18, BOLD)
+        self.text(M, 523, "Enter a file size.", 18, BOLD)
         self.text(522, 523, '["gt","$sizeMB",50]', 17, MONO, MINT)
         self.c.showPage()
 
     def voice(self):
-        self.begin("Sprache und Ton", 6, CHALK)
-        self.heading("Was ändert ein Wort?")
+        self.begin("Voice and tone", 6, CHALK)
+        self.heading("What does one word change?")
         self.para(M, 177, [
-            "Sprich die Menschen direkt an. Zeige, welche Eingabe zählt und welcher Test die Änderung erkennt.",
-            "Beim Upload-Planer entscheidet schon der Unterschied zwischen „über“ und „ab“."
+            "Address readers directly. Show which input matters and which test catches the change.",
+            "Compare “over” with “or more” in the upload planner."
         ], 840, 17, 26)
         self.box(M, 241, 411, 175, MINT, 10)
         self.box(489, 241, 411, 175, INK, 10)
         for x, word, outcome, phrase, color in [
-                (85, "Über 50 MB", "Ein Teil bei genau 50 MB.", "Over 50 MB", INK),
-                (514, "Ab 50 MB", "Fünf Teile bei genau 50 MB.", "50 MB or more", CHALK)]:
+                (85, "Over 50 MB", "One part at exactly 50 MB.", "size > 50", INK),
+                (514, "50 MB or more", "Five parts at exactly 50 MB.", "size >= 50", CHALK)]:
             self.text(x, 305, word, 42, BOLD, color, -1.6)
             self.text(x, 349, outcome, 18, TEXT, color)
-            self.text(x, 392, "EN   /   " + phrase, 14, MONO, color)
-        self.label(M, 464, "RÜCKMELDUNG")
+            self.text(x, 392, "RULE   /   " + phrase, 14, MONO, color)
+        self.label(M, 464, "FEEDBACK")
         self.para(241, 464, [
-            "„Patch abgelehnt. Bei 50 MB erwartet der Test einen Teil.",
-            "Die Änderung ergibt fünf.“"
+            "“Patch rejected. At 50 MB, the test expects one part.",
+            "The proposed change produces five.”"
         ], 660, 21, 28, INK)
-        self.text(241, 524, "Der erste Satz nennt das Ergebnis. Danach folgt der konkrete Unterschied.", 15, TEXT, LEAF)
+        self.text(241, 524, "State the outcome first. Then give the exact difference.", 15, TEXT, LEAF)
         self.c.showPage()
 
     def interface(self):
-        self.begin("Oberfläche", 7)
-        self.heading("Von der Eingabe zum Ergebnis")
+        self.begin("Interface", 7)
+        self.heading("From input to result")
         # Simplified vector view of the upload planner. Values match the 51 MB example.
         self.box(M, 171, 840, 264, "#0E1314", 13, "#32403F")
         self.line(525, 171, 525, 435, "#32403F")
@@ -318,8 +318,8 @@ class Book:
             end = self.text(86, y, '"' + name + '"', 15, MONO, "#B4C6FF")
             end = self.text(end, y, ": ", 15, MONO, CHALK)
             self.text(end, y, value + ("," if i < 2 else ""), 15, MONO, "#8CE4B5")
-        self.text(86, 405, "Ausschnitt aus dem Upload-Planer", 13, MONO, SLATE)
-        self.text(551, 206, "Dateigröße", 16, BOLD)
+        self.text(86, 405, "Upload planner excerpt", 13, MONO, SLATE)
+        self.text(551, 206, "File size", 16, BOLD)
         self.box(550, 227, 324, 45, "#070A0C", 7, "#647777")
         self.text(565, 256, "51", 17, MONO, MINT)
         self.text(857, 256, "MB", 15, MONO, SLATE, right=True)
@@ -328,43 +328,43 @@ class Book:
             active = item == "51"
             self.box(x, 286, 58, 31, "#182021", 5, MINT if active else "#647777")
             self.text(x + 29 - 4.2 * len(item), 307, item, 14, MONO, MINT if active else CHALK)
-        self.text(551, 354, "Ergebnis", 16, BOLD)
+        self.text(551, 354, "Result", 16, BOLD)
         self.text(551, 384, 'mode = "chunked"', 15, MONO, MINT)
         self.text(551, 408, "partCount = 6", 15, MONO, MINT)
-        self.label(M, 480, "BEDIENUNG")
+        self.label(M, 480, "INTERACTION")
         self.para(241, 480, [
-            "Halte Eingabe und Ergebnis nah beieinander. Auf schmalen Bildschirmen",
-            "steht der Code darüber. Bestätige jede Entscheidung in Worten und prüfe",
-            "den Ablauf mit Tastatur, Vergrößerung und reduzierter Bewegung."
+            "Keep inputs close to results. On narrow screens, place code above",
+            "the controls. Explain each decision in words. Test keyboard navigation,",
+            "zoom and reduced motion."
         ], 659, 16, 22)
         self.c.showPage()
 
     def applications(self):
-        self.begin("Anwendungen", 8, CHALK)
-        self.heading("Kern im Einsatz")
+        self.begin("Applications", 8, CHALK)
+        self.heading("Kern in use")
         self.c.drawImage(str(ASSETS / "share.jpg"), M, H - 177 - 252, 480, 252)
-        self.label(M, 463, "LINKVORSCHAU   /   1200 × 630 PX")
+        self.label(M, 463, "LINK PREVIEW   /   1200 × 630 PX")
         self.para(M, 497, [
-            "Zeige das Logo mit einer kurzen Einordnung.",
-            "Das Motiv behält rechts Platz für die drei Ebenen."
+            "Pair the logo with the two-line tagline.",
+            "Leave space on the right for the three layers."
         ], 479, 16, 22)
         self.box(579, 177, 115, 115, INK)
         self.mark(579 + 115 * 12/64, 177 + 115 * 12/64, 115 * 40/64, MINT)
-        self.label(718, 214, "PROFILBILD")
+        self.label(718, 214, "AVATAR")
         self.para(718, 247, [
-            "Halte um das Zeichen",
-            "ausreichend Platz für",
-            "den runden Zuschnitt."
+            "Leave enough space",
+            "around the mark for",
+            "a circular crop."
         ], 182, 15, 20)
         self.line(579, 324, 900, 324, PALE)
-        self.label(579, 361, "VOR DER FREIGABE")
+        self.label(579, 361, "BEFORE RELEASE")
         self.para(579, 398, [
-            "Prüfe Logo, Kontrast und Bildausschnitt",
-            "in der Zielgröße. Vergleiche die Aussage",
-            "mit dem ausführbaren Beispiel."
+            "Check the logo, contrast and crop",
+            "at the final size. Verify each claim",
+            "against a runnable example."
         ], 321, 15, 22)
-        self.external(579, 509, "Website öffnen", SITE)
-        self.external(743, 509, "Playground öffnen", SITE + "#playground")
+        self.external(579, 509, "Open website", SITE)
+        self.external(743, 509, "Open playground", SITE + "#playground")
         self.c.showPage()
 
     def write(self):
@@ -372,7 +372,7 @@ class Book:
                      self.voice, self.interface, self.applications]:
             page()
         self.c.save()
-        print(f"{OUTPUT.name} · 8 Seiten · {OUTPUT.stat().st_size} Bytes")
+        print(f"{OUTPUT.name} · 8 pages · {OUTPUT.stat().st_size} Bytes")
 
 
 if __name__ == "__main__":
