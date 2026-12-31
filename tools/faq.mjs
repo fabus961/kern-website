@@ -32,7 +32,7 @@ export function faq(en) {
         ],
         [
           'How do you check a model’s changes?',
-          'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. So far we have tested the scoring with synthetic cases. Recording simulated service access is the next step.',
+          'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. The isolated runner checks which simulated services the program actually reads. Seven correct submissions and targeted errors tested the procedure without calling a model.',
         ],
         [
           'Can I use Kern commercially?',
@@ -70,7 +70,7 @@ export function faq(en) {
         ],
         [
           'Wie prüft ihr Änderungen eines Modells?',
-          'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Bisher haben wir die Wertung mit künstlichen Fällen getestet. Als Nächstes folgt die Aufzeichnung simulierter Dienstzugriffe.',
+          'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Die isolierte Prüfung erkennt, welche simulierten Dienste ein Programm tatsächlich liest. Sieben korrekte Abgaben und gezielt eingebaute Fehler dienten als Probe ohne Modellaufruf.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',
