@@ -184,7 +184,7 @@ output(
 - [S2 scoring, isolated mock reads and complete attempt checks on synthetic cases (German)](${repo}/blob/${commit}/docs/decisions/study-s2.md)
 - [Synthetic exercises with JavaScript, settings and Kern (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md)
 - [Local review exercise, simulated assignments and scoring without participants (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren)
-- [Six comparison arms with fixed synthetic responses and no model calls (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen)
+- [Six comparison arms, input bytes and fixed responses without model calls (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen)
 - [Capacity and payback scenarios based on assumptions (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb)
 - [Proposed evaluation and decision criteria (German)](${repo}/blob/${commit}/docs/decisions/research-plan.md)
 - [Research tasks for each project role (German)](${repo}/blob/${commit}/docs/roles/README.md)
