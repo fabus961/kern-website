@@ -204,6 +204,7 @@ output(
 - [Technical reference](${repo}/blob/${commit}/docs/ai/reference.md)
 - [Machine-readable model context](${repo}/blob/${commit}/docs/ai/context.json)
 - [Release notes](${repo}/blob/${commit}/CHANGELOG.md)
+- [Ledger Vault, costs and pinned recovery](${repo}/blob/${commit}/docs/users/vault.md)
 - [Kern Ledger and signed backups](${repo}/blob/${commit}/docs/users/ledger.md)
 - [Offline editor guide](${repo}/blob/${commit}/docs/users/editor.md)
 - [Bytecode specification](${repo}/blob/${commit}/BYTECODE.md)
