@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-73QV/gPaaExqJOcwhq6jUAKXtX67CjmOEvD9HnDbnPY='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vTdg+H8sBSeZKbPFZibEhSr/742k1Sn/iBcoHdvVwtA='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kern · Regeländerungen prüfen</title>
 <style>
 *{box-sizing:border-box}
@@ -64,8 +64,10 @@ pre{margin:.85rem 0;background:#0f1716;border-left:3px solid var(--mint);padding
 <p id="legend"></p>
 <label for="probe" id="probeLabel"></label>
 <div class="row"><select id="probe"></select><button id="reset"></button></div>
-<div id="results" role="group" tabindex="0" aria-live="polite" aria-atomic="true" aria-labelledby="outcome"><span id="outcome" aria-hidden="true"></span></div>
-<div id="tests" role="group" tabindex="0" aria-labelledby="testCount"><span id="testCount" aria-hidden="true"></span></div>
+<div id="results" role="group" tabindex="0" aria-live="polite" aria-atomic="true" aria-labelledby="outcome tests">
+<span id="outcome" aria-hidden="true"></span>
+<p id="tests" aria-hidden="true"></p>
+</div>
 </div><div><label for="experience" id="experienceLabel"></label>
 <select id="experience"></select>
 <div id="decision" hidden>
@@ -160,7 +162,7 @@ function exercise(practice){
   $('reset').onclick=()=>{$('probe').selectedIndex=0;inspect()};
   text('reset','Wert zurücksetzen','Reset value');
   inspect();
-  text('testCount',task.tests+' von 2 Tests bestanden · '+(n-1)+unit+' und '+(n+1)+unit,
+  text('tests',task.tests+' von 2 Tests bestanden · '+(n-1)+unit+' und '+(n+1)+unit,
     task.tests+' of 2 tests passed · '+(n-1)+unit+' and '+(n+1)+unit);
   text('experienceLabel','Erfahrung mit dieser Darstellung','Experience with this format');
   options('experience',[['','Bitte wählen','Select'],['new','Neu','New'],['some','Gelegentlich','Occasional'],['regular','Regelmäßig','Regular']]);
