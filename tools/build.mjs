@@ -185,6 +185,7 @@ output(
 - [Synthetic exercises with JavaScript, settings and Kern (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md)
 - [Local review exercise, simulated assignments and scoring without participants (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren)
 - [Six comparison arms, input bytes and fixed responses without model calls (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen)
+- [Restart and interruption checks with synthetic attempts (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#wiederaufnahme-nach-prozessende)
 - [Capacity and payback scenarios based on assumptions (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb)
 - [Proposed evaluation and decision criteria (German)](${repo}/blob/${commit}/docs/decisions/research-plan.md)
 - [Research tasks for each project role (German)](${repo}/blob/${commit}/docs/roles/README.md)

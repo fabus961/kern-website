@@ -22,7 +22,7 @@ R-04 verlinkt den [Gesprächsleitfaden](https://github.com/fabus961/kern/blob/ma
 
 [R-08](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren) prüft Zuteilung und Zeitwertung mit simulierten Entscheidungen. Die [Prüfübung](https://kern-artificial.dev/review.html) ist auf beiden Startseiten verlinkt. Die Synchronisierung erzeugt die eigenständige HTML-Datei aus dem Kern-Commit. Die Transportkopie `dist/kern/review.txt` vermeidet vom Hosting hinzugefügte Skripte beim Download. Prüfe sie mit `node ../kern/tools/browser/review.mjs http://127.0.0.1:8080`. Bei fehlender Begründung zählt die volle Zeitgrenze. Die dort vorgegebenen Zeiten sind keine gemessenen Vorteile.
 
-[R-09](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#suchkosten-und-gegenproben) vergleicht unter anderem F mit B. Prüfe Byteangaben aus `node tools/study/arms.mjs report` und die getrennten P1-Tokenzahlen vor jeder Änderung.
+[R-09](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#suchkosten-und-gegenproben) vergleicht unter anderem F mit B. Prüfe Byteangaben aus `node tools/study/arms.mjs report` und die getrennten P1-Tokenzahlen vor jeder Änderung. Die [Wiederaufnahme](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#wiederaufnahme-nach-prozessende) ist ausschließlich mit öffentlichen Aufgaben geprüft.
 
 Der [Zwischenstand R-12](https://github.com/fabus961/kern/blob/main/docs/decisions/research-status.md) trennt technische Prüfungen, angenommene Kosten und noch fehlende Beobachtungen. Die Startseiten und `llms.txt` verlinken den Stand des jeweils eingebetteten Commits.
 
