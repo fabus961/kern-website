@@ -1307,6 +1307,7 @@ function notify(msg){
   timer=setTimeout(()=>$('toast').hidden=true,2800);
 }
 async function clipboard(s,b){
+  if(ledgerPrivate.has(currentDoc)&&!confirm(ledgerText('Text aus einem Ledger-Tab unverschlüsselt in die Zwischenablage kopieren?','Copy plain text from a Ledger tab to the clipboard?')))return;
   const fallback=()=>{
     const field=el('textarea');field.value=s;
     field.style.cssText='position:fixed;left:0;top:0;opacity:0';
@@ -1319,7 +1320,12 @@ async function clipboard(s,b){
     else notify(tr('Kopiert'));
   }catch{show(tr('Text zum Kopieren'));const field=el('textarea');field.value=s;$('dialogBody').append(field);field.select()}
 }
-function save(name,text,type='application/json'){
+function save(name,text,type,docs=[currentDoc]){
+  if(!confirmPlaintext(docs))return false;
+  downloadFile(name,text,type);
+  return true;
+}
+function downloadFile(name,text,type='application/json'){
   const a=el('a'), url=URL.createObjectURL(new Blob([text],{type}));
   a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
@@ -1397,9 +1403,10 @@ function readContext(){
     throw Error(tr('Unter Laufzeit sind nur state und mock erlaubt.'));
   return ctx;
 }
-function loadProgram(p,input,id,edits=[],ctx=contextFor(p),label=id){
+function loadProgram(p,input,id,edits=[],ctx=contextFor(p),label=id,ledgerSession){
   texts={program:format(p),input:format(input),patch:format(edits),context:format(ctx)};positions={};name=id;saved={...texts};dirty=false;
   resetDocument(label);
+  if(ledgerSession)ledgerAttach(currentDoc,ledgerSession);
   selectTab('program',true);view='graph';execute();
 }
 function choose(id,input,patch){
@@ -1456,17 +1463,21 @@ $('saveBtn').onclick=()=>{
     controls.append(button(tr('Programm · JSON'),()=>{
       try{
         Kern.check(Kern.parse(texts.program));
-        save(name+'.kern.json',texts.program+'\n');saved.program=texts.program;remember();$('modal').close();
+        if(!save(name+'.kern.json',texts.program+'\n'))return;
+        saved.program=texts.program;remember();$('modal').close();
       }catch(e){show(tr('Programm nicht gespeichert')).append(el('pre','error',err(e)))}
     },'primary'),button(tr('Sitzung · JSON'),()=>{
       try{
         const p=Kern.parse(texts.program);Kern.check(p);
         const session=json({kernSession:1,program:p,input:Kern.parse(texts.input),context:readContext()});
-        Kern.parse(session);save(name+'.session.json',session);saved={...texts,patch:saved.patch};remember();$('modal').close();
+        Kern.parse(session);
+        if(!save(name+'.session.json',session))return;
+        saved={...texts,patch:saved.patch};remember();$('modal').close();
       }catch(e){show(tr('Sitzung nicht gespeichert')).append(el('pre','error',err(e)))}
     }));
     controls.append(button('Patch · Text',()=>{
-      save(name+'.patch.txt',texts.patch,'text/plain');saved.patch=texts.patch;remember();$('modal').close();
+      if(!save(name+'.patch.txt',texts.patch,'text/plain'))return;
+      saved.patch=texts.patch;remember();$('modal').close();
     }));
     area.append(controls,el('p','workspaceHelp',tr('Der Arbeitsbereich enthält alle offenen Programme, Eingaben, Laufzeitdaten und Patchentwürfe, auch unvollständige Texte. Prüfe den Inhalt vor der Weitergabe.')),button(tr('Arbeitsbereich · JSON'),exportWorkspace,'outline'));
   }catch(e){notify(err(e))}
@@ -1897,7 +1908,11 @@ document.addEventListener('keydown',e=>{
 });
 function statusStorage(){
   $('autosave').setAttribute('aria-pressed',String(autosave));
-  $('saveState').textContent=autosave?tr('Autosave an'):tr('Autosave aus');
+  const excluded=ledgerPrivate.has(currentDoc);
+  $('saveState').textContent=excluded?ledgerText('Tab privat','Private tab'):autosave?tr('Autosave an'):tr('Autosave aus');
+  const label=excluded?ledgerText('Autosave für andere Tabs. Dieser Tab bleibt privat.','Autosave for other tabs. This tab stays private.'):tr('Automatisch lokal speichern');
+  $('autosave').setAttribute('aria-label',label);
+  $('autosave').title=label;
 }
 function storageFailure(){
   autosave=false;lastWriteOK=false;statusStorage();
@@ -1906,7 +1921,8 @@ function storageFailure(){
 const archiveLimit=32*1024*1024;
 function workspaceSnapshot(local){
   snapshot();
-  return {index:documents.indexOf(currentDoc),docs:documents.map(doc=>({
+  const included=local?documents.filter(doc=>!ledgerPrivate.has(doc)):documents;
+  return {index:Math.max(0,included.indexOf(currentDoc)),docs:included.map(doc=>({
     name:doc.name,label:doc.label,tab:doc.tab,view:doc.view,texts:revision(doc),
     ...(local?{dirty:keys.filter(k=>doc.saved[k]!==revision(doc)[k])}:{})
   }))};
@@ -1946,7 +1962,7 @@ function exportWorkspace(){
   try{
     const archive=json({kernWorkspace:1,...workspaceSnapshot(false)});
     if(bytes(archive)>archiveLimit)throw Error();
-    save('Kern.workspace.json',archive);
+    if(!save('Kern.workspace.json',archive,undefined,documents))return;
     for(const doc of documents)doc.saved={...revision(doc)};
     saved=currentDoc.saved;
     refreshBar();remember();$('modal').close();
@@ -1959,7 +1975,13 @@ function persist(){
   try{
     const storage=window.localStorage;
     if(storage.getItem(storageKey)!==stored)throw Error('CONFLICT');
-    const payload=json({v:1,...workspaceSnapshot(true)});
+    const snapshotData=workspaceSnapshot(true);
+    if(!snapshotData.docs.length){
+      if(stored!==null)storage.removeItem(storageKey);
+      stored=null;lastWriteOK=true;
+      return;
+    }
+    const payload=json({v:1,...snapshotData});
     if(payload.length>4000000)throw Error('LIMIT');
     if(payload!==stored)storage.setItem(storageKey,payload);
     stored=payload;lastWriteOK=true;
@@ -1985,7 +2007,8 @@ $('autosave').onclick=()=>{
       if(storage.getItem(storageKey)!==stored)throw Error('CONFLICT');
       storage.removeItem(storageKey);stored=null;autosave=false;lastWriteOK=false;
     }else{
-      if(!confirm(tr('Alle offenen Programme mit Tests, Eingaben, Zustand, simulierten Antworten und Patches dauerhaft in diesem Browser sichern? Auf geteilten Geräten können andere darauf zugreifen.')))return;
+      if(documents.some(doc=>ledgerPrivate.has(doc))&&!confirm(ledgerText('Autosave nur für Tabs ohne Ledger aktivieren?','Enable Autosave only for tabs without Ledger?')))return;
+      if(!documents.some(doc=>ledgerPrivate.has(doc))&&!confirm(tr('Alle offenen Programme mit Tests, Eingaben, Zustand, simulierten Antworten und Patches dauerhaft in diesem Browser sichern? Auf geteilten Geräten können andere darauf zugreifen.')))return;
       if(storage.getItem(storageKey)&&!confirm(tr('Vorhandene lokale Sicherung überschreiben?')))return;
       stored=storage.getItem(storageKey);
       autosave=true;persist();
@@ -1998,7 +2021,7 @@ window.addEventListener('pagehide',persist);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
 window.addEventListener('beforeunload',e=>{
   if(autosave)persist();
-  if(documents.some(ledgerDirty)||(!(autosave&&lastWriteOK)&&documents.some(unsaved))){e.preventDefault();e.returnValue=''}
+  if(documents.some(doc=>ledgerDirty(doc)||ledgerPrivate.has(doc)&&unsaved(doc))||(!(autosave&&lastWriteOK)&&documents.some(unsaved))){e.preventDefault();e.returnValue=''}
 });
 function fullscreenStatus(){
   $('expand').setAttribute('aria-pressed',String(!!document.fullscreenElement));
@@ -2526,7 +2549,31 @@ function ledgerEngine(Kern) {
 
 // Encrypted, document-local history. No browser storage permission or server required.
 const ledgerEngineUI = ledgerEngine(Kern),
-  ledgers = new WeakMap()
+  ledgers = new WeakMap(),
+  ledgerPrivate = new WeakSet()
+let ledgerGeneration = 0
+$('modal').addEventListener('close', () => {
+  if (!$('modal').open && $('modalTitle').textContent === 'Kern Ledger') {
+    ledgerGeneration++
+    $('dialogBody').replaceChildren()
+  }
+})
+function ledgerAttach(doc, session) {
+  ledgerPrivate.add(doc)
+  ledgers.set(doc, session)
+  ledgerIndicator()
+}
+function confirmPlaintext(docs) {
+  return (
+    !docs.some((doc) => ledgerPrivate.has(doc)) ||
+    confirm(
+      ledgerText(
+        'Diese Datei enthält unverschlüsselte Inhalte aus einem Ledger-Tab. Trotzdem speichern?',
+        'This file contains unencrypted data from a Ledger tab. Save it anyway?',
+      ),
+    )
+  )
+}
 const ledgerBudget = 8 * 1024 * 1024
 const ledgerDirty = (doc) => !!ledgers.get(doc)?.dirty
 const ledgerText = (de, en) => (english ? en : de)
@@ -2538,6 +2585,7 @@ function ledgerDiscard(doc) {
 }
 function ledgerIndicator() {
   const session = ledgers.get(currentDoc)
+  statusStorage()
   $('ledger').classList.toggle('active', !!session)
   $('ledger').classList.toggle('paused', !!session?.error)
   $('ledger')
@@ -2557,7 +2605,7 @@ function ledgerSession(key) {
     actor: 'human',
   }
 }
-async function ledgerAppend(s, request) {
+async function ledgerAppend(s, request, commitIf = () => true) {
   const engine = ledgerEngineUI,
     prev = s.tail
   const rotate = !prev || prev.part.rows.length >= engine.width || json(prev.part).length >= 256 * 1024
@@ -2567,6 +2615,7 @@ async function ledgerAppend(s, request) {
     ledgerBundle(parts).length <= ledgerBudget && next.size <= s.left && s.events.length < 5000,
     'BUDGET',
   )
+  if (!commitIf()) return
   s.parts = parts
   s.left -= next.size
   s.events.push(next.event)
@@ -2609,7 +2658,9 @@ function trackLedger(program, request) {
 async function ledgerOpen(archive, keyfile) {
   const engine = ledgerEngineUI
   engine.require(archive && archive.size <= ledgerBudget && keyfile && keyfile.size <= 256)
-  const text = await archive.text(),
+  const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+      await archive.arrayBuffer(),
+    ),
     bundle = JSON.parse(text)
   engine.require(
     json(bundle) === text &&
@@ -2626,7 +2677,7 @@ async function ledgerOpen(archive, keyfile) {
         part.id === s.tail.part.id && part.first === s.tail.last + 1 && part.parent === s.tail.part.tip,
       )
     const tail = await engine.read(s.key, part, undefined, s)
-    engine.extend(s.events,tail)
+    engine.extend(s.events, tail)
     s.parts.push(part)
     engine.require(s.events.length <= 5000)
     s.tail = tail
@@ -2640,11 +2691,15 @@ async function ledgerSource(s, seq) {
 }
 function ledgerAction(body, fn) {
   return async (e) => {
-    e.currentTarget.disabled = true
+    const generation = ledgerGeneration
+    if (body.getAttribute('aria-busy') === 'true') return
+    body.setAttribute('aria-busy', 'true')
     const b = e.currentTarget
+    b.disabled = true
     try {
       await fn()
     } catch {
+      if (generation !== ledgerGeneration || !$('modal').open) return
       const error = el(
         'p',
         'error',
@@ -2656,17 +2711,23 @@ function ledgerAction(body, fn) {
       error.setAttribute('role', 'alert')
       body.prepend(error)
     } finally {
+      if (generation === ledgerGeneration) body.removeAttribute('aria-busy')
       b.disabled = false
     }
   }
 }
 async function ledgerPanel() {
+  const generation = ++ledgerGeneration
   const t = ledgerText,
     doc = currentDoc,
     s = ledgers.get(doc),
     body = show('Kern Ledger')
+  body.removeAttribute('aria-busy')
   const current = () =>
-    doc === currentDoc && $('modal').open && $('modalTitle').textContent === 'Kern Ledger'
+    generation === ledgerGeneration &&
+    doc === currentDoc &&
+    $('modal').open &&
+    $('modalTitle').textContent === 'Kern Ledger'
   const action = (id, text, fn, style) => {
     const b = button(text, ledgerAction(body, fn), style)
     b.id = id
@@ -2686,8 +2747,8 @@ async function ledgerPanel() {
         'p',
         'muted',
         t(
-          'Schlüssel separat sichern. Vor dem Schließen exportieren. Autosave sichert das Programm separat im Klartext.',
-          'Keep the key separately. Export before closing. Autosave stores the program separately in plain text.',
+          'Schlüssel separat sichern. Vor dem Schließen exportieren. Ledger-Tabs bleiben bis zum Schließen von Autosave ausgenommen.',
+          'Keep the key separately. Export before closing. Ledger tabs stay out of Autosave until closed.',
         ),
       ),
     )
@@ -2696,13 +2757,25 @@ async function ledgerPanel() {
         'ledgerStart',
         t('Starten und Schlüssel sichern', 'Start and save key'),
         async () => {
+          if (
+            autosave &&
+            !ledgerPrivate.has(doc) &&
+            !confirm(
+              t(
+                'Diesen Tab aus der Autosave-Sicherung entfernen und nur im Speicher weiterarbeiten? Vorhandene Dateien bleiben erhalten.',
+                'Remove this tab from the Autosave backup and keep working in memory? Existing files will remain.',
+              ),
+            )
+          )
+            return
+          const source = texts.program
           const secret = ledgerEngineUI.generateKey()
           const session = ledgerSession(await ledgerEngineUI.key(secret))
-          await ledgerAppend(session, { kind: 'init', program: Kern.parse(texts.program) })
-          if (!current() || ledgers.has(doc)) return
-          save(session.tail.part.id + '.ledger-key', secret + '\n', 'text/plain')
-          ledgers.set(doc, session)
-          ledgerIndicator()
+          await ledgerAppend(session, { kind: 'init', program: Kern.parse(source) })
+          if (!current() || ledgers.has(doc) || source !== texts.program) return
+          downloadFile(session.tail.part.id + '.ledger-key', secret + '\n', 'text/plain')
+          ledgerAttach(doc, session)
+          if (autosave) persist()
           await ledgerPanel()
         },
         'primary',
@@ -2722,14 +2795,16 @@ async function ledgerPanel() {
     const key = field('ledgerKey', t('Schlüssel (.ledger-key)', 'Key (.ledger-key)'))
     body.append(
       action('ledgerOpen', t('Prüfen und öffnen', 'Verify and open'), async () => {
-        const session = await ledgerOpen(archive.files[0], key.files[0])
+        const bundle = archive.files[0],
+          secret = key.files[0]
+        archive.value = ''
+        key.value = ''
+        const session = await ledgerOpen(bundle, secret)
         const p = Kern.parse(session.tail.source)
         if (!current() || ledgers.has(doc) || !newDocument()) return
         const label = 'Ledger ' + session.tail.part.id.slice(0, 6)
         $('example').add(new Option(label, 'file', true, true))
-        loadProgram(p, p.tests?.[0]?.in ?? {}, 'file', [], contextFor(p, p.tests?.[0]), label)
-        ledgers.set(currentDoc, session)
-        ledgerIndicator()
+        loadProgram(p, p.tests?.[0]?.in ?? {}, 'file', [], contextFor(p, p.tests?.[0]), label, session)
         await ledgerPanel()
       }),
     )
@@ -2801,9 +2876,16 @@ async function ledgerPanel() {
       'ledgerExport',
       t('Exportieren', 'Export'),
       () => {
-        save(tail.part.id + '-' + tail.last + '.kledger', ledgerBundle(s.parts))
-        s.dirty = false
-        info.textContent += ' · ' + t('Download gestartet', 'Download started')
+        downloadFile(tail.part.id + '-' + tail.last + '.kledger', ledgerBundle(s.parts))
+        if (!s.dirty) return
+        if (tools.querySelector('#ledgerSaved')) return
+        const saved = action('ledgerSaved', t('Datei ist gesichert', 'File saved'), async () => {
+          if (!current() || s.tail !== tail) return
+          s.dirty = false
+          await ledgerPanel()
+        })
+        tools.append(saved)
+        info.textContent += ' · ' + t('Download prüfen und bestätigen', 'Check and confirm the download')
       },
       'primary',
     ),
@@ -2852,7 +2934,7 @@ async function ledgerPanel() {
     for (const row of feed.children) row.setAttribute('aria-current', String(row === b))
     const previous = await ledgerSource(s, event.seq)
     const changes = ledgerEngineUI.diff(previous, Kern.parse(tail.source))
-    if (selected !== event) return
+    if (selected !== event || !current()) return
     detail.replaceChildren(
       el('h3', '', '#' + event.seq + ' → #' + tail.last),
       el(
@@ -2891,13 +2973,18 @@ async function ledgerPanel() {
               )
             )
               return
-            const result = await ledgerAppend(s, {
-              kind: 'restore',
-              actor: s.actor,
-              target: event.seq,
-              program: previous,
-            })
-            if (result.kind === 'restore' && doc === currentDoc) {
+            const source = texts.program
+            const result = await ledgerAppend(
+              s,
+              {
+                kind: 'restore',
+                actor: s.actor,
+                target: event.seq,
+                program: previous,
+              },
+              () => current() && ledgers.get(doc) === s && tail === s.tail && source === texts.program,
+            )
+            if (result?.kind === 'restore' && current()) {
               texts.program = format(previous)
               positions.program = [0, 0, 0]
               selectTab('program', true)
