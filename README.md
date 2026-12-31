@@ -13,6 +13,8 @@
 - [Upload](https://kern-artificial.dev/en/?example=upload#playground) · Change the file size from 50 to 50.25 MB. The trace shows why the planner now produces six chunks. Propose a threshold of 50.5 MB. Test four of six prevents the patch from being applied.
 - [File batch](https://kern-artificial.dev/en/?example=batch#playground) and [API monitor](https://kern-artificial.dev/en/?example=monitor#playground) · Try an empty list or a latency threshold equal to the sample mean.
 
+The [Ledger example](https://kern-artificial.dev/en/#ledger) reflects the proposed upload comparison and the six real tests. The public example stores no events. For a real local history open the editor, choose **Ledger**, save the generated key separately, then review and apply the patch. Export before closing. The [manual](https://github.com/fabus961/kern/blob/main/docs/users/ledger.md) explains the CLI, signatures, retention and trust boundary. Never commit an archive or a key to this repository.
+
 The two practical lessons come from `web/lessons.json` in the pinned Kern revision. The other three programs come from `examples/`. The editor receives the selected example and current typed inputs locally. Only the example name goes into the page URL.
 
 Explore [all 30 operations](https://kern-artificial.dev/en/operations/). Compare `gt` with `ge` at exactly 50. Copy a program with its tests or open it in the editor. The tutorial opens with four tests. Use the language switch to try both versions.

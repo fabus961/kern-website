@@ -11,3 +11,10 @@ dist/impressum/
 
 .venv/
 __pycache__/
+
+# Local Ledger material
+.kern-ledger/
+*.kledger
+*.kledger.*
+*.ledger-key
+*.ledger-sign
