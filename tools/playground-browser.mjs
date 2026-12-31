@@ -82,6 +82,16 @@ for (const engine of [chromium, firefox]) {
         }
         assert.equal((await flow()).length, 3)
       }
+      for (const [op, rule] of [['ge', 'sizeMB > 50'], ['shift', 'sizeMB > 50'], ['lt', '50 < sizeMB']]) {
+        await page.click('[data-patch=' + op + ']')
+        assert.equal(await page.textContent('#ledger-current'), rule)
+        assert.match(await page.textContent('#ledger-status'), op === 'lt' ? /6\/6/ : /5\/6/)
+        assert.ok((await page.getAttribute('#ledger-editor', 'href')).includes('patch=' + op))
+      }
+      await page.click('#ledger-editor')
+      await frame.locator('#ledger').click()
+      await frame.locator('#ledgerStart').waitFor()
+      assert.equal(await frame.locator('#ledgerFeed').count(), 0)
       assert.deepEqual(errors, [])
       await page.close()
       console.log(
