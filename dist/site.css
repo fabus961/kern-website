@@ -1415,6 +1415,7 @@ footer .brand svg {
   font-size: 1.25rem;
 }
 .subpage main a:not(.btn),
+.closing p a,
 #faq details a {
   color: var(--mint);
   text-decoration: underline;

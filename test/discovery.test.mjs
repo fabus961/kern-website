@@ -28,6 +28,14 @@ test('Sitemap, crawler rules and project references agree with the site', () => 
   assert.ok(readFileSync(file('/assets/share.jpg')).length > 1000)
 })
 
+test('Both home pages and the model guide link to the same research, study plan and roles', () => {
+  for (const path of ['/', '/en/', '/llms.txt']) {
+    const source = read(path)
+    for (const doc of ['decisions/research-review', 'decisions/research-plan', 'roles/README'])
+      assert.ok(source.includes('/blob/' + commit + '/docs/' + doc + '.md'), path + ' · ' + doc)
+  }
+})
+
 for (const page of pages)
   test('Static metadata, language targets and links – ' + page.path, () => {
     const text = read(page.path)

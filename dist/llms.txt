@@ -20,13 +20,15 @@
 
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/e33cd29d09b5cd25c726960cb63e4e17e4f10d56)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/b961574a74f0015ddd6064f8d107ba87a86987cb)
 - [Program generation rules](https://kern-graph.fabus961.chatgpt.site/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/e33cd29d09b5cd25c726960cb63e4e17e4f10d56/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/e33cd29d09b5cd25c726960cb63e4e17e4f10d56/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/e33cd29d09b5cd25c726960cb63e4e17e4f10d56/docs/ai/context.json)
-- [Release notes](https://github.com/fabus961/kern/blob/e33cd29d09b5cd25c726960cb63e4e17e4f10d56/CHANGELOG.md)
-- [Offline editor guide](https://github.com/fabus961/kern/blob/e33cd29d09b5cd25c726960cb63e4e17e4f10d56/docs/users/editor.md)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/e33cd29d09b5cd25c726960cb63e4e17e4f10d56/BYTECODE.md)
-- [Pilot results, counterexample and assessment of practical use (German)](https://github.com/fabus961/kern/blob/e33cd29d09b5cd25c726960cb63e4e17e4f10d56/docs/decisions/research-review.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/docs/ai/context.json)
+- [Release notes](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/CHANGELOG.md)
+- [Offline editor guide](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/docs/users/editor.md)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/BYTECODE.md)
+- [Pilot results, counterexample and assessment of practical use (German)](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/docs/decisions/research-review.md)
+- [Proposed evaluation and decision criteria (German)](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/docs/decisions/research-plan.md)
+- [Research tasks for each project role (German)](https://github.com/fabus961/kern/blob/b961574a74f0015ddd6064f8d107ba87a86987cb/docs/roles/README.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)
