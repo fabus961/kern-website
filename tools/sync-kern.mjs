@@ -51,4 +51,6 @@ put(
 const offline = read('Kern.html')
 put('kern/editor.txt', offline)
 put('kern/AI.md', read('AI.md'))
+const { renderReview } = await import(pathToFileURL(join(dir, 'tools/study/review-page.mjs')))
+put('review.html', renderReview())
 console.log('Kern ' + pkg.version + ' · ' + commit)

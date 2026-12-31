@@ -33,6 +33,7 @@ function localize(source, en) {
       (_, german, english) => 'aria-label="' + (en ? english : german) + '"',
     )
     .replaceAll('{{imprint}}', imprint)
+    .replaceAll('{{review}}', en ? '/review.html?lang=en' : '/review.html')
     .replaceAll('{{editor}}', en ? '/editor.html?lang=en' : '/editor.html')
     .replaceAll('{{operations}}', en ? '/en/operations/' : '/operationen/')
     .replaceAll('{{brand}}', en ? '/en/brand/' : '/marke/')
@@ -182,7 +183,7 @@ output(
 - [Interview guide and synthetic controls, no interview results (German)](${repo}/blob/${commit}/docs/decisions/needs.md)
 - [S2 scoring, isolated mock reads and complete attempt checks on synthetic cases (German)](${repo}/blob/${commit}/docs/decisions/study-s2.md)
 - [Synthetic exercises with JavaScript, settings and Kern (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md)
-- [Simulated review assignments and scoring without participants (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren)
+- [Local review exercise, simulated assignments and scoring without participants (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren)
 - [Six comparison arms with fixed synthetic responses and no model calls (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen)
 - [Capacity and payback scenarios based on assumptions (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-10-und-r-11--kapazität-und-betrieb)
 - [Proposed evaluation and decision criteria (German)](${repo}/blob/${commit}/docs/decisions/research-plan.md)

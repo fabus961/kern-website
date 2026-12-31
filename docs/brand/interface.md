@@ -20,7 +20,11 @@ Auf großen Bildschirmen hält `.wrap` den Inhalt zentriert auf `min(85%, 1192px
 
 Auf der Startseite hat die Hauptüberschrift Manrope 700 in `clamp(66px, 7vw, 98px)` mit 1,015-facher Zeilenhöhe. Das letzte Wort steht in einem Mintverlauf auf der zweiten Zeile. Abschnittsüberschriften nutzen `clamp(38px, 3.8vw, 57px)`, Ressourcentitel 21 px, Fließtext 18 px. Die kleine Abschnittsbezeichnung in JetBrains Mono 500 mit 14 px hilft bei der Orientierung. Ein einzelnes `h1`, die `h2` der Abschnitte und die `h3` der Ressourcen bilden die Dokumentstruktur.
 
-Die Navigation zeigt **Editor** zwischen Playground und Operationen. Von 841 bis 925 px bleibt der GitHub-Link als beschriftetes Symbol sichtbar. Auf der Lernseite führen Programm und Patch in denselben Editor-Dialog. Für die Beispiele gelten dieselben drei Tests wie im angezeigten Quelltext. Beim ersten Aufruf ist die Dateigröße 51 MB.
+Die Navigation zeigt **Editor** zwischen Playground und Operationen. Von 841 bis 925 px bleibt der GitHub-Link als beschriftetes Symbol sichtbar. Auf der Lernseite führen Programm und Patch in denselben Editor-Dialog. Für die Beispiele gelten dieselben vier Tests wie im angezeigten Quelltext. Beim ersten Aufruf ist die Dateigröße 51 MB.
+
+## Prüfübung
+
+Die Roadmap führt zur [Prüfübung](../../dist/review.html) und zum Download derselben Datei. Die eigenständige Ansicht nutzt Systemschriften, lokale Beispieldaten und eine feste Tab-Reihenfolge. Prüfe vor dem Start den Wechsel der Sprache. Nach dem Start muss jeder Auftrag den Fokus erhalten. Vergleiche bei 375 und 1240 Pixeln die Bedienelemente für Gleichstand, Rücksetzen, Folgezustand, Testergebnis und Begründung. Es gibt keine Übertragung der Entscheidungen. Änderungen am Ablauf erfolgen [in Kern](https://github.com/fabus961/kern/tree/main/tools/study).
 
 ## Aktionen und Zustände
 

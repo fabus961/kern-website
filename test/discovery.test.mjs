@@ -127,3 +127,15 @@ test('Both local usage guides pin the editor and release notes to the bundled re
     }
   }
 })
+
+test('The review exercise is available offline in both languages and excluded from indexing', () => {
+  const page = read('/review.html')
+  assert.match(page, /noindex,follow/)
+  assert.match(page, /connect-src 'none'/)
+  assert.doesNotMatch(page, /localStorage|fetch\(|sendBeacon|<script src/)
+  assert.ok(!read('/sitemap.xml').includes('/review'))
+  for (const [home, suffix] of [['/', ''], ['/en/', '?lang=en']]) {
+    assert.ok(read(home).includes('href="/review.html' + suffix + '"'))
+    assert.ok(read(home).includes('href="/review.html" download="Kern-Review.html"'))
+  }
+})

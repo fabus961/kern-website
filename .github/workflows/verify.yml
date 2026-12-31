@@ -66,3 +66,4 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused --fail --silent --show-error --output /dev/null http://127.0.0.1:8080/
           node core/tools/browser/site.mjs
+          node core/tools/browser/review.mjs http://127.0.0.1:8080
