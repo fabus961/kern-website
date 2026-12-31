@@ -1,0 +1,181 @@
+.boundary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 2.5rem 0 3rem;
+  background: linear-gradient(90deg, transparent 0%, #132320 48%, #133d30 52%, transparent);
+  position: relative;
+  font: 500 clamp(13px, 2vw, 17px) var(--mono);
+  text-align: center;
+  color: #c1cdca;
+}
+.boundary:before {
+  content: '';
+  position: absolute;
+  inset: 30px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #78968d 25% 50%, var(--mint) 50% 75%, transparent);
+}
+.boundary > * {
+  padding: 24px 0 18px;
+  position: relative;
+}
+.boundary > *:before {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: var(--bg);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  margin: 0 auto 13px;
+}
+.boundary strong,
+.boundary span:last-child {
+  color: var(--mint);
+}
+.boundary span:last-child:before {
+  background: var(--mint);
+}
+.subpage .mode {
+  font: 500 14px/1.65 var(--mono);
+  color: var(--mint);
+  margin: 12px 0 22px;
+}
+.routes {
+  border-top: 1px solid var(--rim);
+}
+.subpage main a.route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 3vw, 32px);
+  border-bottom: 1px solid var(--rim);
+  padding: 24px 6px;
+  text-decoration: none;
+}
+.route strong {
+  font:
+    700 clamp(20px, 3vw, 26px)/1.35 Manrope,
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.route small {
+  display: block;
+  color: #b8c5c1;
+  font-size: 16px;
+  margin-top: 4px;
+}
+.route span {
+  font: 500 14px var(--mono);
+}
+.route b {
+  font-size: 23px;
+}
+.route:hover strong {
+  color: var(--mint);
+}
+.lab {
+  margin-top: 2rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--rim);
+}
+.lab h2,
+.lab .mode {
+  margin-top: 0;
+}
+.lab form {
+  display: grid;
+  gap: 1.35rem;
+}
+.lab label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+.lab label:has([type='checkbox']) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.lab input,
+.lab select,
+.lab output {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  font: inherit;
+  background: #0d1414;
+  color: var(--ink);
+  accent-color: var(--mint);
+  overflow-wrap: anywhere;
+}
+.lab input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin: 0;
+}
+.lab .btn {
+  width: fit-content;
+  white-space: normal;
+  height: auto;
+  min-height: 50px;
+  justify-content: center;
+  text-align: center;
+  padding-block: 0.65rem;
+}
+.lab [hidden] {
+  display: none;
+}
+.lab button:disabled {
+  opacity: 0.55;
+}
+.lab form,
+.lab form > * {
+  min-width: 0;
+}
+.lab form p {
+  margin: 0;
+}
+.lab pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lab dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.lab dd {
+  margin: 0;
+  color: var(--mint);
+}
+.lab [role='alert'] {
+  color: #ffb6ab;
+}
+.lab :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+.lab .timer {
+  font: 500 18px var(--mono);
+  color: var(--mint);
+}
+@media (max-width: 520px) {
+  .lab dl {
+    display: block;
+  }
+  .lab dd {
+    margin-bottom: 12px;
+  }
+  .lab .btn {
+    width: 100%;
+  }
+  .route small {
+    font-size: 14px;
+  }
+}

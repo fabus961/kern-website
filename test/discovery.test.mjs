@@ -32,7 +32,7 @@ test('Sitemap, crawler rules and project references agree with the site', () => 
 test('Search Console · keep all nine URLs on the submitted host and require its editor route', () => {
   const xml = read('/sitemap.xml'), robots = read('/robots.txt')
   const other = origin === primary ? mirror : primary
-  assert.equal(checkMap(origin, xml, robots).length, 9)
+  assert.equal(checkMap(origin, xml, robots).length, 11)
   assert.throws(() => checkMap(other, xml, robots))
   assert.throws(() => checkMap(origin, xml.replace(origin, other), robots))
   assert.throws(() => checkMap(origin, xml, robots.replace(origin, other)))

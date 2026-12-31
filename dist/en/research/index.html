@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kern research – Reviewing rule changes</title>
+  <meta name="description" content="Explore the review exercise, interview questions and current findings about Kern. The public preview sends no answers.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kern-artificial.dev/en/research/">
+  <link rel="alternate" hreflang="de" href="https://kern-artificial.dev/forschung/">
+  <link rel="alternate" hreflang="en" href="https://kern-artificial.dev/en/research/">
+  <link rel="alternate" hreflang="x-default" href="https://kern-artificial.dev/forschung/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kern">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Kern research – Reviewing rule changes">
+  <meta property="og:description" content="Explore the review exercise, interview questions and current findings about Kern. The public preview sends no answers.">
+  <meta property="og:url" content="https://kern-artificial.dev/en/research/">
+  <meta property="og:image" content="https://kern-artificial.dev/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kern – A programming language for AI agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kern research – Reviewing rule changes">
+  <meta name="twitter:description" content="Explore the review exercise, interview questions and current findings about Kern. The public preview sends no answers.">
+  <meta name="twitter:image" content="https://kern-artificial.dev/assets/share.jpg">
+  <meta name="twitter:image:alt" content="Kern – A programming language for AI agents">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kern-artificial.dev/#site","name":"Kern","url":"https://kern-artificial.dev/","inLanguage":["de","en"]},{"@type":"ComputerLanguage","@id":"https://kern-artificial.dev/#language","name":"Kern","url":"https://kern-artificial.dev/","sameAs":"https://github.com/fabus961/kern","description":"Kern represents programs as typed dataflow graphs in JSON."},{"@type":"SoftwareSourceCode","@id":"https://kern-artificial.dev/#source","name":"Kern","codeRepository":"https://github.com/fabus961/kern","version":"1.2.0","license":"https://github.com/fabus961/kern/blob/main/LICENSE","programmingLanguage":"JavaScript","about":{"@id":"https://kern-artificial.dev/#language"}},{"@type":"WebPage","@id":"https://kern-artificial.dev/en/research/#page","name":"Kern research – Reviewing rule changes","headline":"Kern research – Reviewing rule changes","url":"https://kern-artificial.dev/en/research/","inLanguage":"en","isPartOf":{"@id":"https://kern-artificial.dev/#site"},"about":{"@id":"https://kern-artificial.dev/#language"},"description":"Explore the review exercise, interview questions and current findings about Kern. The public preview sends no answers.","image":"https://kern-artificial.dev/assets/share.jpg"}]}</script>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/research.css">
+
+
+</head><body class="subpage">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 40"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.71 1.27 3.38.98.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.79.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.54-.84l11.34 7.2a1 1 0 0 1 0 1.68l-11.34 7.2A1 1 0 0 1 6 19.2Z" fill="currentColor"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3.5-2-6.5-2-10-1v14c3.5-1 6.5-1 10 1 3.5-2 6.5-2 10-1V5c-3.5-1-6.5-1-10 1v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5.2A2.2 2.2 0 0 0 13.3 3H5.2A2.2 2.2 0 0 0 3 5.2v8.1a2.2 2.2 0 0 0 2.2 2.2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.6 5-5.6 14 0 19 5.6-5 5.6-14 0-19Z"/></symbol>
+    <symbol id="console" viewBox="0 0 24 24"><path d="m3 6 6 6-6 6m9 0h9"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+    <symbol id="nodes" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 12c5 0 2-7 7-7m-7 7c5 0 2 7 7 7"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-16a3.5 3.5 0 0 1 0 7m1 2.5a7 7 0 0 1 5 6.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/en/"><svg><use href="#mark"/></svg>Kern</a>
+<div class="tools"><a id="language" href="/forschung/" hreflang="de" aria-label="Auf Deutsch umschalten" title="Auf Deutsch umschalten"><svg><use href="#globe"/></svg><span>EN</span></a>
+<a class="btn small" href="/en/#playground"><svg><use href="#play"/></svg>Playground</a></div>
+</div></header>
+<main id="main">
+
+<div class="eyebrow">Research</div>
+  <h1>When does Kern help?</h1><p>A rule should apply only above 50 MB. What happens at exactly 50 MB? We want to find out whether Kern helps people catch mistakes like this.</p>
+    <div class="boundary" aria-hidden="true"><span>49 MB</span><strong>50 MB</strong><span>51 MB</span></div>
+    <h2>Try the process</h2><p class="mode">Public preview · No answers sent</p>
+    <div class="routes">
+    <a class="route" href="/en/research/needs/"><span>01</span><div><strong>Your last rule change</strong><small>Describe an example from the past four weeks</small></div><b aria-hidden="true">↗</b></a>
+    <a class="route" href="/en/research/study/"><span>02</span><div><strong>Review changes</strong><small>Compare a boundary in code and in Kern</small></div><b aria-hidden="true">↗</b></a>
+    <a class="route" href="/en/research/feedback/"><span>03</span><div><strong>Feedback on Kern</strong><small>Identify a difficulty when trying Kern</small></div><b aria-hidden="true">↗</b></a>
+    </div>
+    <p><a href="/en/research/privacy/">Privacy and withdrawal</a> · <a href="https://github.com/fabus961/kern/blob/d68cf379600edd02a05f2b57617fea678aa9cc87/docs/decisions/research-service.md">Data collection plan (German)</a></p>
+    <h2 id="results">What do we know so far?</h2>
+    <p>In the pilot, the same model solved three of four changes in each language, but it solved different tasks. We still do not know whether people review changes more accurately.</p>
+    <p><a href="https://github.com/fabus961/kern/blob/d68cf379600edd02a05f2b57617fea678aa9cc87/docs/decisions/research-status.md">Findings and limitations (German)</a> · <a href="https://github.com/fabus961/kern/blob/d68cf379600edd02a05f2b57617fea678aa9cc87/docs/decisions/research-plan.md">Study plan (German)</a></p>
+<a class="btn" href="/en/">Back to Kern</a>
+</main>
+<footer><div class="wrap">
+    <a class="brand" href="/en/"><svg><use href="#mark"/></svg>Kern</a>
+    <a href="/en/brand/">Brand</a>
+    <a href="https://kern-graph.fabus961.chatgpt.site/impressum/">Legal notice</a>
+    <a href="https://github.com/fabus961/kern/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/fabus961/kern/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/fabus961/kern-website">Website source</a>
+    <a href="https://github.com/fabus961/kern" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+  </div></footer></body></html>

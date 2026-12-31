@@ -7,6 +7,7 @@ import { operations } from './operations.mjs'
 import { guide } from './guide.mjs'
 import { brand } from './brand.mjs'
 import { generateIdentity } from './identity.mjs'
+import { research, trials } from './research.mjs'
 import { faq } from './faq.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -36,10 +37,13 @@ function localize(source, en) {
     .replaceAll('{{review}}', en ? '/review.html?lang=en' : '/review.html')
     .replaceAll('{{editor}}', en ? '/editor.html?lang=en' : '/editor.html')
     .replaceAll('{{operations}}', en ? '/en/operations/' : '/operationen/')
+    .replaceAll('{{research}}', en ? '/en/research/' : '/forschung/')
     .replaceAll('{{brand}}', en ? '/en/brand/' : '/marke/')
 }
 function language(page) {
-  const next = pages.find((candidate) => candidate.kind === page.kind && candidate.lang !== page.lang)
+  const next = [...pages, ...trials].find(
+    (candidate) => candidate.kind === page.kind && candidate.lang !== page.lang,
+  )
   const title = page.lang === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten'
   return (
     '<a id="language" href="' +
@@ -57,15 +61,20 @@ function language(page) {
 }
 function subpage(page, heading, content) {
   const en = page.lang === 'en'
+  const lab = page.trial || page.kind === 'research'
   const legal = page.kind === 'imprint'
   const reference = page.kind === 'operations'
   const book = page.kind === 'brand'
   const home = en ? '/en/' : '/'
-  const head = legal
-    ? '<title>Impressum – Kern</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="' +
-      imprint +
-      '">'
-    : metadata(page)
+  const head = page.trial
+    ? `<title>${page.title}</title><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<script src="/research.js" type="module"></script>`
+    : legal
+      ? '<title>Impressum – Kern</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="' +
+        imprint +
+        '">'
+      : metadata(page)
   const symbols = template.slice(
     template.indexOf('<svg class="symbols"'),
     template.indexOf('  <a class="skip"'),
@@ -79,7 +88,7 @@ function subpage(page, heading, content) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${head}
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css">${lab ? '\n<link rel="stylesheet" href="/research.css">' : ''}
 ${book ? '<link rel="stylesheet" href="/brand.css"><script type="module" src="/brand.js"></script>' : ''}
 ${page.kind === 'guide' ? '<script type="module" src="/guide.js"></script>' : ''}
 ${reference ? '<link rel="stylesheet" href="/operations.css"><script type="module" src="/operations.js"></script>' : ''}</head><body class="subpage${book ? ' brandbook' : reference ? ' reference' : ''}">
@@ -92,7 +101,7 @@ ${symbols}
 </div></header>
 <main id="main">
 ${
-  book || reference
+  lab || book || reference
     ? ''
     : `<div class="eyebrow">${legal ? 'Kern' : en ? 'Tutorial' : 'Anleitung'}</div>
 <h1>${heading}</h1>`
@@ -112,7 +121,7 @@ if (process.argv.includes('--sample-notice')) {
 }
 
 generateIdentity(output)
-for (const page of pages) {
+for (const page of [...pages, ...trials]) {
   const en = page.lang === 'en'
   if (page.kind === 'editor') {
     const offline = readFileSync(join(root, 'dist/kern/editor.txt'), 'utf8').replaceAll('\r\n', '\n')
@@ -129,13 +138,17 @@ for (const page of pages) {
           .replaceAll('{{commit}}', commit)
           .replace('{{faq}}', faq(en))
           .replaceAll('{{learn}}', en ? '/en/learn/' : '/lernen/')
-      : page.kind === 'brand' || page.kind === 'operations'
-        ? subpage(page, null, page.kind === 'brand' ? brand(en) : operations(en))
-        : subpage(
-            page,
-            en ? 'Learn Kern by building an upload planner' : 'Kern lernen am Beispiel eines Upload-Planers',
-            guide(en).replaceAll('<pre>', '<pre tabindex="0">'),
-          )
+      : page.trial || page.kind === 'research'
+        ? subpage(page, null, research(page).replace(/^ +$/gm, ''))
+        : page.kind === 'brand' || page.kind === 'operations'
+          ? subpage(page, null, page.kind === 'brand' ? brand(en) : operations(en))
+          : subpage(
+              page,
+              en
+                ? 'Learn Kern by building an upload planner'
+                : 'Kern lernen am Beispiel eines Upload-Planers',
+              guide(en).replaceAll('<pre>', '<pre tabindex="0">'),
+            )
   if (/\{\{\w+\}\}|data-en=|data-label=/.test(body)) throw Error('Incomplete page ' + page.path)
   output(page.path + 'index.html', body)
 }
@@ -162,6 +175,9 @@ output(
 - [Anleitung auf Deutsch](${origin}/lernen/)
 - [Operation reference with runnable examples](${origin}/en/operations/)
 - [Alle Operationen mit Beispielen](${origin}/operationen/)
+
+- [Research and local previews](${origin}/en/research/)
+- [Forschung und lokale Vorschauen](${origin}/forschung/)
 
 ## Brand and media
 
@@ -203,7 +219,9 @@ function notice(operator) {
   return subpage(
     { kind: 'imprint', lang: 'de' },
     'Impressum',
-    '<h2>Anbieter gemäß § 18 Abs. 1 MStV</h2><address data-nosnippet>' + address.join('<br>') + '</address>',
+    '<h2>Anbieter gemäß § 18 Abs. 1 MStV</h2><address data-nosnippet>' +
+      address.join('<br>') +
+      '</address>',
   )
 }
 if (process.argv.includes('--operator')) {
@@ -212,4 +230,6 @@ if (process.argv.includes('--operator')) {
     notice(JSON.parse(readFileSync(join(root, 'operator.private.json'), 'utf8'))),
   )
 }
-console.log((check ? 'Checked' : 'Built') + ' Kern ' + version + ' · ' + pages.length + ' indexable pages')
+console.log(
+  (check ? 'Checked' : 'Built') + ' Kern ' + version + ' · ' + pages.length + ' indexable pages',
+)

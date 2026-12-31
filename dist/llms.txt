@@ -13,6 +13,9 @@
 - [Operation reference with runnable examples](https://kern-artificial.dev/en/operations/)
 - [Alle Operationen mit Beispielen](https://kern-artificial.dev/operationen/)
 
+- [Research and local previews](https://kern-artificial.dev/en/research/)
+- [Forschung und lokale Vorschauen](https://kern-artificial.dev/forschung/)
+
 ## Brand and media
 
 - [Logo files, press description and visual guidelines](https://kern-artificial.dev/en/brand/)

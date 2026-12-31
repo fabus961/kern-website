@@ -157,11 +157,11 @@ footer .wrap {
   color: var(--mint);
 }
 nav {
-  gap: clamp(24px, 3vw, 48px);
+  gap: clamp(18px, 2.15vw, 34px);
   font-size: 15px;
   color: #aab1b2;
   font-weight: 600;
-  margin-left: 6%;
+  margin-left: 1%;
 }
 nav a {
   padding: 10px 0;
@@ -820,9 +820,9 @@ footer .brand svg {
   }
 }
 @media (min-width: 991px) and (max-width: 1220px) {
-  nav { gap: 2vw; margin-left: 0 }
+  nav { gap: 1.5vw; margin-left: 0 }
 }
-@media (min-width: 841px) and (max-width: 925px) {
+@media (min-width: 841px) and (max-width: 1060px) {
   .github span { display: none }
 }
 @media (max-width: 990px) {
@@ -830,7 +830,7 @@ footer .brand svg {
     --head: 70px;
   }
   nav {
-    gap: clamp(14px, 2vw, 20px);
+    gap: clamp(10px, 1.4vw, 16px);
     margin: 0;
     font-size: 14px;
   }
@@ -1505,3 +1505,9 @@ body:has(.editor-dialog[open]) { overflow: hidden }
   .editor-dialog > div { padding: 0 14px }
 }
 @media (max-width: 540px) { .editor-dialog span:not(:has(a)) { display: none } .editor-dialog span { font-size: 11px } }
+
+@media (min-width: 841px) and (max-width: 925px) {
+  .bar:has(#navigation) { width: 96%; }
+  #navigation { font-size: 13px; gap: 10px; }
+  .bar:has(#navigation) .tools { gap: 10px; }
+}

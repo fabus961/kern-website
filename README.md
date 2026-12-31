@@ -106,3 +106,7 @@ Der [Website-Code](LICENSE) und die [mitgelieferte Kern-Laufzeit](dist/kern/LICE
 | --- | --- | --- |
 | Manrope | [@fontsource-variable/manrope 6.0.0](https://www.npmjs.com/package/@fontsource-variable/manrope/v/6.0.0) | [OFL](dist/assets/fonts/manrope-OFL.txt) |
 | JetBrains Mono | [@fontsource-variable/jetbrains-mono 6.0.1](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/6.0.1) | [OFL](dist/assets/fonts/mono-OFL.txt) |
+
+## Forschungsbereich
+
+[Deutsch](https://kern-artificial.dev/forschung/) · [English](https://kern-artificial.dev/en/research/). Nur die beiden Übersichten ergänzen die Sitemap. Acht Übungs- und Informationsseiten bleiben außerhalb des Index. Pflege Texte in `tools/research.mjs` und Auswahlfelder in `dist/research.js`. Das Vorschauformular hat keine Datenschnittstelle. Die Browserrichtlinie sperrt Verbindungen und Formularversand. Die lokale Testinstallation nutzt einen separaten Einstieg und synthetische Sitzungen. Der bestehende Offline-Review bleibt eigenständig.

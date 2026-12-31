@@ -1,0 +1,97 @@
+import { commit } from '../dist/kern/data.js'
+
+const paths = {
+  research: ['/forschung/', '/en/research/', 'Forschung', 'Research'],
+  needs: [
+    '/forschung/bedarf/',
+    '/en/research/needs/',
+    'Die letzte Regeländerung',
+    'Your last rule change',
+  ],
+  review: ['/forschung/studie/', '/en/research/study/', 'Änderungen prüfen', 'Review changes'],
+  feedback: ['/forschung/feedback/', '/en/research/feedback/', 'Feedback zu Kern', 'Feedback on Kern'],
+  privacy: [
+    '/forschung/datenschutz/',
+    '/en/research/privacy/',
+    'Datenschutz und Widerruf',
+    'Privacy and withdrawal',
+  ],
+}
+export const trials = Object.keys(paths)
+  .slice(1)
+  .flatMap((kind) =>
+    ['de', 'en'].map((lang, i) => ({
+      kind,
+      lang,
+      path: paths[kind][i],
+      title: paths[kind][2 + i] + ' – Kern',
+      trial: true,
+    })),
+  )
+
+export function research(page) {
+  const en = page.lang === 'en',
+    t = (de, english) => (en ? english : de)
+  const path = (kind) => paths[kind][Number(en)]
+  const title = (kind) => paths[kind][Number(en) + 2]
+  const link = (kind) => `<a href="${path(kind)}">${title(kind)}</a>`
+  const doc = (name, caption) =>
+    `<a href="https://github.com/fabus961/kern/blob/${commit}/docs/decisions/${name}.md">${caption}</a>`
+  const note = t(
+    'Öffentliche Vorschau · Keine Übermittlung von Antworten',
+    'Public preview · No answers sent',
+  )
+  const intro = {
+    needs: t(
+      'Wie hast du die letzte Änderung geprüft? Probiere den Ablauf mit einer erfundenen Situation aus. Für die Bedarfsprüfung fehlen fünf moderierte Gespräche aus mindestens zwei Teams.',
+      'How did you check the last change? Try a fictional situation. We still need five moderated interviews across at least two teams.',
+    ),
+    review: t(
+      'Würdest du die vorgeschlagene Regel freigeben? Vergleiche zwei Darstellungen. Die Studie mit acht Personen hat noch nicht begonnen.',
+      'Would you accept the proposed rule? Compare two ways of displaying it. The eight-person study has yet to start.',
+    ),
+    feedback: t(
+      'Was hat beim Ausprobieren geholfen und wo bist du hängen geblieben? Solche Rückmeldungen werten wir getrennt von der Prüfübung aus.',
+      'What helped and where did you get stuck? We examine feedback separately from the review exercise.',
+    ),
+    privacy: t(
+      'In der öffentlichen Vorschau bleiben deine Antworten im geöffneten Tab. Die Website legt dafür weder Cookies noch einen lokalen Antwortverlauf an. Beim Aufruf erhält der Webserver die üblichen Verbindungsdaten.',
+      'In the public preview your answers stay in this tab. The site sets no cookies and keeps no local history of answers. The web server receives ordinary connection data when you open a page.',
+    ),
+  }
+  const header = `<div class="eyebrow">${page.trial ? link('research') : title('research')}</div>
+  <h1>${page.trial ? title(page.kind) : t('Wann hilft Kern?', 'When does Kern help?')}</h1>`
+  if (!page.trial) {
+    const row = (n, kind, text) =>
+      `<a class="route" href="${path(kind)}"><span>${n}</span><div><strong>${title(kind)}</strong><small>${text}</small></div><b aria-hidden="true">↗</b></a>`
+    return (
+      header +
+      `<p>${t('Eine Regel soll erst oberhalb von 50 MB greifen. Was passiert bei genau 50 MB? Wir untersuchen, ob Menschen solche Fehler mit Kern leichter entdecken.', 'A rule should apply only above 50 MB. What happens at exactly 50 MB? We want to find out whether Kern helps people catch mistakes like this.')}</p>
+    <div class="boundary" aria-hidden="true"><span>49 MB</span><strong>50 MB</strong><span>51 MB</span></div>
+    <h2>${t('Ablauf ausprobieren', 'Try the process')}</h2><p class="mode">${note}</p>
+    <div class="routes">
+    ${row('01', 'needs', t('Ein Beispiel aus den letzten vier Wochen beschreiben', 'Describe an example from the past four weeks'))}
+    ${row('02', 'review', t('Eine Grenze im Code und in Kern vergleichen', 'Compare a boundary in code and in Kern'))}
+    ${row('03', 'feedback', t('Ein Hindernis beim Ausprobieren benennen', 'Identify a difficulty when trying Kern'))}
+    </div>
+    <p>${link('privacy')} · ${doc('research-service', t('Plan für die Erhebung', 'Data collection plan (German)'))}</p>
+    <h2 id="results">${t('Was wissen wir schon?', 'What do we know so far?')}</h2>
+    <p>${t('Im Pilotversuch löste dasselbe Modell mit JavaScript und mit Kern jeweils drei von vier Änderungen. Es löste unterschiedliche Aufgaben. Ob Menschen besser prüfen, ist weiterhin offen.', 'In the pilot, the same model solved three of four changes in each language, but it solved different tasks. We still do not know whether people review changes more accurately.')}</p>
+    <p>${doc('research-status', t('Befunde und Grenzen', 'Findings and limitations (German)'))} · ${doc('research-plan', t('Prüfplan', 'Study plan (German)'))}</p>`
+    )
+  }
+  const privacy = `<h2>${t('Wie funktioniert die lokale Probe?', 'How does the local rehearsal work?')}</h2>
+  <p>${t('Nur eine getrennte Testinstallation kann synthetische Antworten in PostgreSQL speichern. Sie erfasst nach Bestätigung Auswahlfelder, Zahlen, Sprache und Zeitpunkt. Bei der Prüfübung kommen Reihenfolge, Dauer, Hilfen und Entscheidungen hinzu. Bitte verwende ausschließlich erfundene Beispiele.', 'Only a separate test installation can store synthetic answers in PostgreSQL. After confirmation it records choices, numbers, language and time. The review also records order, duration, help and decisions. Use fictional examples only.')}</p>
+  <p>${t('Der Löschcode der Testinstallation gilt auch nach Ende der Sitzung. Er wird einmal angezeigt. Ohne ihn können wir die Antworten keiner Person zuordnen. Abgebrochene Sitzungen werden nach 24 Stunden, abgeschlossene spätestens 90 Tage nach Studienende zur Löschung fällig.', 'The test installation displays a deletion code once. It also works after the session ends. Without it we cannot match answers to a person. Abandoned sessions are due for deletion after 24 hours, completed ones no later than 90 days after the study ends.')}</p>
+  <p>${t('Hier in der Vorschau genügt es, die Seite neu zu laden. Es gibt keinen Datensatz zum Widerrufen.', 'Here in the preview, just reload the page. There is no stored record to withdraw.')}</p>`
+  return (
+    header +
+    `<p>${intro[page.kind]}</p>
+    <div class="lab" data-study="${page.kind}" data-mode="preview">
+    <p class="mode">${note}</p>
+    <div id="exercise">${page.kind === 'privacy' ? privacy : `<noscript>${t('Für diese Übung brauchst du JavaScript.', 'This exercise requires JavaScript.')}</noscript>`}</div>
+    </div>
+    ${page.kind === 'review' ? `<p><a href="/review.html${en ? '?lang=en' : ''}">${t('Vollständige Offline-Übung öffnen', 'Open full offline exercise')}</a></p>` : ''}
+    <p>${link('research')}${page.kind === 'privacy' ? ' · ' + doc('research-service', t('Erhebungsplan', 'Plan (German)')) : ' · ' + link('privacy')}</p>`
+  )
+}

@@ -76,6 +76,22 @@ export const pages = [
       'Download the Kern logo in SVG and PNG, design tokens and media assets. Explore the visual identity, typefaces, press description and usage guidelines.',
   },
   {
+    path: '/forschung/',
+    lang: 'de',
+    kind: 'research',
+    title: 'Kern Forschung – Regeländerungen prüfen',
+    description:
+      'Erkunde die Prüfübung, den Gesprächsleitfaden und die bisherigen Befunde zu Kern. Die öffentliche Vorschau übermittelt keine Antworten.',
+  },
+  {
+    path: '/en/research/',
+    lang: 'en',
+    kind: 'research',
+    title: 'Kern research – Reviewing rule changes',
+    description:
+      'Explore the review exercise, interview questions and current findings about Kern. The public preview sends no answers.',
+  },
+  {
     path: editorPath,
     lang: 'de',
     kind: 'editor',
@@ -165,9 +181,13 @@ export function metadata(page, revision = version) {
       'og:image:height': '630',
       'og:image:alt': preview,
     }).map(([key, value]) => '<meta property="' + key + '" content="' + value + '">'),
-    ...Object.entries({ card: 'summary_large_image', title, description, image, 'image:alt': preview }).map(
-      ([key, value]) => '<meta name="twitter:' + key + '" content="' + value + '">',
-    ),
+    ...Object.entries({
+      card: 'summary_large_image',
+      title,
+      description,
+      image,
+      'image:alt': preview,
+    }).map(([key, value]) => '<meta name="twitter:' + key + '" content="' + value + '">'),
     '<script type="application/ld+json">' +
       JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c') +
       '</script>',
@@ -195,7 +215,9 @@ const homeLink = '<a class="brand" href="/" data-de="/" data-en="/en/" aria-labe
 const editorLinks =
   '<i></i><a href="/lernen/" data-de="/lernen/" data-en="/en/learn/">Anleitung</a>' +
   '<a href="/operationen/" data-de="/operationen/" data-en="/en/operations/">Operationen</a>' +
-  '<a href="' + imprint + '">Impressum</a>'
+  '<a href="' +
+  imprint +
+  '">Impressum</a>'
 export function editorPage(source, revision) {
   const meta = metadata(
     pages.find((p) => p.kind === 'editor'),
@@ -203,7 +225,7 @@ export function editorPage(source, revision) {
   )
   const html = source
     .replace(/<title>[^<]+<\/title>/, meta)
-    .replace("img-src data:;", "img-src data:; font-src 'self';")
+    .replace('img-src data:;', "img-src data:; font-src 'self';")
     .replace('<div class="brand">', homeLink)
     .replace('</svg>Kern</div>', '</svg>Kern</a>')
     .replace('</style>', editorSkin + '</style>')
