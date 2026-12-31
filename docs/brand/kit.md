@@ -2,7 +2,7 @@
 
 **Code, den KI versteht.** · **Code that AI understands.**
 
-[Brandbook](https://kern-graph.fabus961.chatgpt.site/marke/) · [English guidelines](https://kern-graph.fabus961.chatgpt.site/en/brand/) · [Projekt](https://github.com/fabus961/kern)
+[Brandbook](https://kern-artificial.dev/marke/) · [English guidelines](https://kern-artificial.dev/en/brand/) · [Projekt](https://github.com/fabus961/kern)
 
 ## Eine Datei auswählen
 

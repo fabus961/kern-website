@@ -88,6 +88,6 @@ Eine Farbe oder ein Symbol darf die Meldung unterstützen. „Angenommen“ und 
 
 ## Sprachprüfung vor der Freigabe
 
-Lies beide Sprachfassungen mit demselben Testfall. **„Über 50 MB“ bedeutet „Over 50 MB“. „Ab 50 MB“ bedeutet „50 MB or more“.** Wenn eine Übersetzung bei exakt 50 MB zu einem anderen Ergebnis führt, hat sie die Regel geändert. Prüfe anschließend Linkziel, Eingabeformat und Bezeichnung des nächsten Buttons in der jeweiligen [deutschen](https://kern-graph.fabus961.chatgpt.site/) oder [englischen](https://kern-graph.fabus961.chatgpt.site/en/) Ansicht.
+Lies beide Sprachfassungen mit demselben Testfall. **„Über 50 MB“ bedeutet „Over 50 MB“. „Ab 50 MB“ bedeutet „50 MB or more“.** Wenn eine Übersetzung bei exakt 50 MB zu einem anderen Ergebnis führt, hat sie die Regel geändert. Prüfe anschließend Linkziel, Eingabeformat und Bezeichnung des nächsten Buttons in der jeweiligen [deutschen](https://kern-artificial.dev/) oder [englischen](https://kern-artificial.dev/en/) Ansicht.
 
 [Positionierung](strategy.md) · [Vorlagen für die Kommunikation](communications.md)

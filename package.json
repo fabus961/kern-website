@@ -15,5 +15,5 @@
     "build": "node tools/build.mjs",
     "postsync:kern": "npm run build"
   },
-  "homepage": "https://kern-graph.fabus961.chatgpt.site/"
+  "homepage": "https://kern-artificial.dev/"
 }

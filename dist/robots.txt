@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kern-graph.fabus961.chatgpt.site/sitemap.xml
+Sitemap: https://kern-artificial.dev/sitemap.xml

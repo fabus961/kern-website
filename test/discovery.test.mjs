@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { pages, origin, imprint } from '../tools/metadata.mjs'
+import { checkMap } from '../tools/check-live.mjs'
+import { pages, origin, imprint, primary, mirror } from '../tools/metadata.mjs'
 import { commit, version } from '../dist/kern/data.js'
 import { test as check, run, patch } from '../dist/kern/kern.js'
 const file = (path) =>
@@ -26,6 +27,16 @@ test('Sitemap, crawler rules and project references agree with the site', () => 
   assert.ok(read('/llms.txt').includes(version))
   assert.ok(!read('/llms.txt').includes(imprint))
   assert.ok(readFileSync(file('/assets/share.jpg')).length > 1000)
+})
+
+test('Search Console · keep all nine URLs on the submitted host and require its editor route', () => {
+  const xml = read('/sitemap.xml'), robots = read('/robots.txt')
+  const other = origin === primary ? mirror : primary
+  assert.equal(checkMap(origin, xml, robots).length, 9)
+  assert.throws(() => checkMap(other, xml, robots))
+  assert.throws(() => checkMap(origin, xml.replace(origin, other), robots))
+  assert.throws(() => checkMap(origin, xml, robots.replace(origin, other)))
+  assert.throws(() => checkMap(origin, xml.replace(/\/editor(\.html)?</, '/editor/<'), robots))
 })
 
 test('Both home pages and the model guide link to the same research, study plan and roles', () => {

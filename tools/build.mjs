@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join, dirname } from 'node:path'
 import { version, commit } from '../dist/kern/data.js'
-import { origin, pages, metadata, imprint, repo } from './metadata.mjs'
+import { origin, pages, metadata, imprint, repo, editorPage, editorPath } from './metadata.mjs'
 import { operations } from './operations.mjs'
 import { guide } from './guide.mjs'
 import { brand } from './brand.mjs'
@@ -114,9 +114,8 @@ generateIdentity(output)
 for (const page of pages) {
   const en = page.lang === 'en'
   if (page.kind === 'editor') {
-    const editor = readFileSync(join(root, 'dist/editor.html'), 'utf8')
-    if (!editor.includes(metadata(page)) || !editor.includes(imprint))
-      throw Error('Run npm run sync:kern to refresh editor metadata')
+    const offline = readFileSync(join(root, 'dist/kern/editor.txt'), 'utf8').replaceAll('\r\n', '\n')
+    output('editor.html', editorPage(offline, version))
     continue
   }
   const body =
@@ -156,8 +155,8 @@ output(
 
 - [English overview and browser playground](${origin}/en/)
 - [Deutsch und interaktiver Playground](${origin}/)
-- [English editor](${origin}/editor?lang=en)
-- [Deutschsprachiger Editor](${origin}/editor)
+- [English editor](${origin}${editorPath}?lang=en)
+- [Deutschsprachiger Editor](${origin}${editorPath})
 - [Build an upload planner](${origin}/en/learn/)
 - [Anleitung auf Deutsch](${origin}/lernen/)
 - [Operation reference with runnable examples](${origin}/en/operations/)

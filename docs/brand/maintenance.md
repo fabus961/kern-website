@@ -25,9 +25,9 @@ npm run build
 npm run verify
 ```
 
-Der Build erzeugt die deutsche und englische Markenseite, alle Logo-SVGs, das Favicon und die beiden Token-Dateien. Die Prüfung vergleicht die erzeugten Ausgaben mit dem eingecheckten Stand. Änderungen der öffentlichen URL oder der eingebetteten Kern-Version erfordern zusätzlich [die Synchronisierung des Editors](../../README.md).
+Der Build erzeugt die deutsche und englische Markenseite, alle Logo-SVGs, das Favicon und die beiden Token-Dateien. Die Prüfung vergleicht die erzeugten Ausgaben mit dem eingecheckten Stand. Bei einer neuen Domain auch die [Sitemap beider Hosts](../../README.md#website-und-auffindbarkeit) prüfen und die PDF-Links erneuern. Änderungen der eingebetteten Kern-Version erfordern zusätzlich [die Synchronisierung des Editors](../../README.md).
 
-Bei Änderungen am Editor beide CI-Läufe prüfen. Kern testet die Offline-Datei, die Website prüft den eingebetteten Editor mit demselben Commit. Kontrolliere nach dem Hochladen die [veröffentlichte Seite](https://kern-graph.fabus961.chatgpt.site/) in beiden Sprachen. Im Lernbeispiel müssen drei Tests bestehen. Die vorgeschlagene Änderung an der 50-MB-Grenze muss bei der Vorschau scheitern.
+Bei Änderungen am Editor beide CI-Läufe prüfen. Kern testet die Offline-Datei, die Website prüft den eingebetteten Editor mit demselben Commit. Kontrolliere nach dem Hochladen die [veröffentlichte Seite](https://kern-artificial.dev/) in beiden Sprachen. Im Lernbeispiel müssen vier Tests bestehen. Die vorgeschlagene Änderung an der 50-MB-Grenze muss bei der Vorschau scheitern.
 
 ## Bild-, PDF- und ZIP-Exporte
 
@@ -55,7 +55,7 @@ Unter Windows liegt der Python-Interpreter der Umgebung in `.venv/Scripts/python
 - Prüfe Navigationslinks, Farbtasten und Downloads bei schmaler und breiter Ansicht mit Tastatur und Maus. Vergleiche die Begriffe mit dem [Wörterbuch](voice.md).
 - Prüfe das öffentlich vorgesehene ZIP und das PDF. Nimm keine Betreiberdatei, internen Kontaktdaten oder lokalen Konfigurationsdateien auf.
 - Hat sich der Banner geändert, übernimm `dist/assets/brand/repository.jpg` unverändert in das Sprach-Repository unter `docs/assets/kern-banner.jpg`. Prüfe dort `npm run docs:sync` und `npm run verify`. Gleiche die eingebettete Wortmarke im Datenflussdiagramm ab.
-- Prüfe nach Veröffentlichung [die deutsche Seite](https://kern-graph.fabus961.chatgpt.site/marke/) und [die englische Seite](https://kern-graph.fabus961.chatgpt.site/en/brand/) ohne Anmeldung. Lade PDF und ZIP zum Vergleich mit den freigegebenen Dateien herunter.
+- Prüfe nach Veröffentlichung [die deutsche Seite](https://kern-artificial.dev/marke/) und [die englische Seite](https://kern-artificial.dev/en/brand/) ohne Anmeldung. Lade PDF und ZIP zum Vergleich mit den freigegebenen Dateien herunter.
 
 ## Ausgaben
 

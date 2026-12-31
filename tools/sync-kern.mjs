@@ -1,5 +1,4 @@
 // Bundle a pinned, clean Kern checkout. No network request or package installation.
-import { editorPage } from './metadata.mjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -51,6 +50,5 @@ put(
 )
 const offline = read('Kern.html')
 put('kern/editor.txt', offline)
-put('editor.html', editorPage(offline, pkg.version))
 put('kern/AI.md', read('AI.md'))
 console.log('Kern ' + pkg.version + ' · ' + commit)

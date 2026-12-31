@@ -1,12 +1,12 @@
 # Kern Brandbook
 
-**Ausgabe 1.0** · [Website](https://kern-graph.fabus961.chatgpt.site/) · [Brandbook als PDF](../../dist/assets/brand/Kern-Brandbook.pdf) · [Brand Kit als ZIP](../../dist/assets/brand/kern-brand-kit.zip) · [English guidelines](https://kern-graph.fabus961.chatgpt.site/en/brand/)
+**Ausgabe 1.0** · [Website](https://kern-artificial.dev/) · [Brandbook als PDF](../../dist/assets/brand/Kern-Brandbook.pdf) · [Brand Kit als ZIP](../../dist/assets/brand/kern-brand-kit.zip) · [English guidelines](https://kern-artificial.dev/en/brand/)
 
 ![Das Kern-Logo auf dunklem und hellem Grund](../../dist/assets/brand/lockups.svg)
 
 **Code, den KI versteht.** Wer Kern zum ersten Mal sieht, soll eine konkrete Änderung nachvollziehen können. Zeige die Regel, ändere eine Eingabe und prüfe das Ergebnis. Beim Upload-Planer genügt ein Megabyte, um die Entscheidung sichtbar zu machen.
 
-Das PDF führt auf acht Seiten durch die Gestaltung. Dieses Handbuch enthält zusätzlich technische Werte, Arbeitsabläufe und wiederverwendbare Textvorlagen. Die [öffentliche Markenseite](https://kern-graph.fabus961.chatgpt.site/marke/) bietet Einzeldateien und kopierbare Farbwerte.
+Das PDF führt auf acht Seiten durch die Gestaltung. Dieses Handbuch enthält zusätzlich technische Werte, Arbeitsabläufe und wiederverwendbare Textvorlagen. Die [öffentliche Markenseite](https://kern-artificial.dev/marke/) bietet Einzeldateien und kopierbare Farbwerte.
 
 ## Kapitel
 

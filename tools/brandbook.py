@@ -24,7 +24,7 @@ INK, CHALK, MINT = "#060909", "#F6FAF9", "#86F5C5"
 PINE, SLATE, SURFACE = "#0A674E", "#A9B3B4", "#0B0F10"
 LEAF, RULE, PALE = "#405955", "#293736", "#CCDCD7"
 TEXT, BOLD, HEAVY, MONO = "Body", "Title", "Brand", "Code"
-PUBLIC = re.search(r"export const origin\s*=\s*['\"]([^'\"]+)", (ROOT / "tools/metadata.mjs").read_text(encoding="utf-8"))[1]
+PUBLIC = re.search(r"export const primary\s*=\s*['\"]([^'\"]+)", (ROOT / "tools/metadata.mjs").read_text(encoding="utf-8"))[1]
 SITE = PUBLIC.rstrip("/") + "/"
 MANUAL = SITE + "marke/"
 

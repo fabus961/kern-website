@@ -2,7 +2,7 @@
 
 # Styleguide für Farbe und Typografie
 
-[Farben interaktiv kopieren](https://kern-graph.fabus961.chatgpt.site/marke/#palette) · [CSS-Variablen](../../dist/assets/brand/tokens.css) · [JSON-Werte](../../dist/assets/brand/tokens.json)
+[Farben interaktiv kopieren](https://kern-artificial.dev/marke/#palette) · [CSS-Variablen](../../dist/assets/brand/tokens.css) · [JSON-Werte](../../dist/assets/brand/tokens.json)
 
 ## Farbrollen
 

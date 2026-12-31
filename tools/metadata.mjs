@@ -1,8 +1,13 @@
+import { existsSync } from 'node:fs'
 import { version } from '../dist/kern/data.js'
 
-export const origin = 'https://kern-graph.fabus961.chatgpt.site'
+export const primary = 'https://kern-artificial.dev'
+export const mirror = 'https://kern-graph.fabus961.chatgpt.site'
+const sites = existsSync(new URL('../.openai/hosting.json', import.meta.url))
+export const origin = sites ? mirror : primary
+export const editorPath = sites ? '/editor' : '/editor.html'
 export const repo = 'https://github.com/fabus961/kern'
-export const imprint = origin + '/impressum/'
+export const imprint = mirror + '/impressum/'
 const image = origin + '/assets/share.jpg'
 
 export const pages = [
@@ -71,7 +76,7 @@ export const pages = [
       'Download the Kern logo in SVG and PNG, design tokens and media assets. Explore the visual identity, typefaces, press description and usage guidelines.',
   },
   {
-    path: '/editor',
+    path: editorPath,
     lang: 'de',
     kind: 'editor',
     title: 'Kern-Editor – JSON-Graphen ausführen und testen',

@@ -22,9 +22,9 @@ Beginne mit der Entscheidung, die jemand treffen muss. Die passende Demonstratio
 
 | Publikum | Typische Frage | Bester Einstieg |
 | --- | --- | --- |
-| Entwicklerinnen und Entwickler | Welche Berechnung führt zu diesem Ergebnis? | Im [Playground](https://kern-graph.fabus961.chatgpt.site/#playground) zwischen 50 und 51 MB wechseln und den Trace lesen. |
+| Entwicklerinnen und Entwickler | Welche Berechnung führt zu diesem Ergebnis? | Im [Playground](https://kern-artificial.dev/#playground) zwischen 50 und 51 MB wechseln und den Trace lesen. |
 | Teams, die KI-Agenten einbinden | Wie kann ich einem Agenten eine eng begrenzte Änderung übertragen? | Im [Arbeitsablauf für Agenten](https://github.com/fabus961/kern/blob/main/docs/ai/workflows.md) ein Teilprogramm auswählen und den Patch am vollständigen Programm prüfen. |
-| Qualitätssicherung und Produktverantwortliche | Wie halte ich fest, was an der Grenze gelten soll? | In der [Patch-Demo](https://kern-graph.fabus961.chatgpt.site/#patch) die beiden Formulierungen „über 50 MB“ und „ab 50 MB“ ausprobieren. |
+| Qualitätssicherung und Produktverantwortliche | Wie halte ich fest, was an der Grenze gelten soll? | In der [Patch-Demo](https://kern-artificial.dev/#patch) die beiden Formulierungen „über 50 MB“ und „ab 50 MB“ ausprobieren. |
 | Menschen, die zum Projekt beitragen möchten | Woran kann ich sinnvoll mitarbeiten? | Eine offene Frage aus der [Roadmap](https://github.com/fabus961/kern/blob/main/ROADMAP.md) mit einem neuen Testfall oder einem nachvollziehbaren Messvorschlag verbinden. |
 
 Für den Einstieg genügt jeweils ein Beispiel. Compiler, virtuelle Maschine und Dienstkonfiguration werden relevant, sobald jemand ein Programm verteilen, einbetten oder an Datenquellen anschließen will.
@@ -52,7 +52,7 @@ Zeige zuerst 51 MB und lass das Publikum vermuten, ob beide Regeln gleich wirken
 
 | Aussage | Nachweis | Grenze |
 | --- | --- | --- |
-| Die Wirkung eines Patches lässt sich prüfen. | Die [Website-Demo](https://kern-graph.fabus961.chatgpt.site/#patch) zeigt einen angenommenen und einen abgewiesenen Vorschlag. | Die Fälle decken nur die beschriebenen Erwartungen ab. |
+| Die Wirkung eines Patches lässt sich prüfen. | Die [Website-Demo](https://kern-artificial.dev/#patch) zeigt einen angenommenen und einen abgewiesenen Vorschlag. | Die Fälle decken nur die beschriebenen Erwartungen ab. |
 | Eine Ausgabe lässt sich gezielt untersuchen. | `slice` liefert die für diese Ausgabe benötigten Abhängigkeiten und reduziert die Tests. Die [CLI-Anleitung](https://github.com/fabus961/kern/blob/main/docs/users/cli.md) zeigt den Ablauf. | Der Ausschnitt kann andere Ausgaben auslassen. Entscheidend bleibt die Prüfung im Gesamtprogramm. |
 | Beispiele lassen sich lokal ausführen. | Der Playground rechnet im Browser. Der heruntergeladene Editor funktioniert offline mit simulierten Antworten. | Der separat konfigurierte Node-Host kann echte HTTP-Anfragen senden. |
 | Der Aufwand lässt sich untersuchen. | Der [Versuchsplan](https://github.com/fabus961/kern/blob/main/docs/decisions/ADR-004-evaluation.md) trennt Korrektheit, Nebenwirkungen und Aufwand. | Aussagen zu besseren Ergebnissen oder weniger Tokens erfordern Messdaten für die jeweilige Aufgabe und das verwendete Modell. |

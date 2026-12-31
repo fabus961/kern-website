@@ -14,7 +14,7 @@ Wähle die Vorlage nach dem nächsten Schritt der Leserin oder des Lesers. Wer K
 
 > Kern is an open-source programming language for AI agents. Programs describe named calculations in JSON. Built-in tests let you check whether a change produces the expected results.
 
-Für eine kompakte Profilzeile eignen sich „Ausführbare JSON-Graphen für KI-Agenten“ und „Executable JSON graphs for AI agents“. Verwende als Link die [deutsche](https://kern-graph.fabus961.chatgpt.site/) oder [englische](https://kern-graph.fabus961.chatgpt.site/en/) Startseite. Wenn das Profil bereits den Claim „Code, den KI versteht.“ oder „Code that AI understands.“ zeigt, ergänze im Text die technische Einordnung.
+Für eine kompakte Profilzeile eignen sich „Ausführbare JSON-Graphen für KI-Agenten“ und „Executable JSON graphs for AI agents“. Verwende als Link die [deutsche](https://kern-artificial.dev/) oder [englische](https://kern-artificial.dev/en/) Startseite. Wenn das Profil bereits den Claim „Code, den KI versteht.“ oder „Code that AI understands.“ zeigt, ergänze im Text die technische Einordnung.
 
 ## Presse und Projektvorstellung
 
@@ -30,7 +30,7 @@ Für eine kompakte Profilzeile eignen sich „Ausführbare JSON-Graphen für KI-
 >
 > Der Playground läuft im Browser und benötigt kein KI-Konto. Das Projekt stellt außerdem einen Offline-Editor, eine Kommandozeile und den Quelltext unter der MIT-Lizenz bereit.
 
-Verlinke die [Demo](https://kern-graph.fabus961.chatgpt.site/#patch) und den [Quelltext](https://github.com/fabus961/kern). Wer den technischen Stand zitiert, sollte die verwendete Fassung angeben. Die Versionsnummer auf der Website bezeichnet den eingebundenen Softwarestand. Prüfe für Nachrichten über ein Release zusätzlich das tatsächliche Veröffentlichungsdatum und den dazugehörigen Eintrag im Projekt.
+Verlinke die [Demo](https://kern-artificial.dev/#patch) und den [Quelltext](https://github.com/fabus961/kern). Wer den technischen Stand zitiert, sollte die verwendete Fassung angeben. Die Versionsnummer auf der Website bezeichnet den eingebundenen Softwarestand. Prüfe für Nachrichten über ein Release zusätzlich das tatsächliche Veröffentlichungsdatum und den dazugehörigen Eintrag im Projekt.
 
 ### Antwort auf eine typische Pressefrage
 
@@ -46,13 +46,13 @@ Der [Versuchsplan](https://github.com/fabus961/kern/blob/main/docs/decisions/ADR
 
 > Über 50 MB oder ab 50 MB? Bei 51 MB liefern beide Regeln sechs Teile. Erst bei 50 MB zeigt sich der Unterschied. Probiere beide Änderungen mit den Tests von Kern aus.
 >
-> https://kern-graph.fabus961.chatgpt.site/#patch
+> https://kern-artificial.dev/#patch
 
 ### Short post in English
 
 > Over 50 MB or 50 MB and up? Both rules give you six parts at 51 MB. At exactly 50 MB, one rule gives you one part and the other gives you five. See which patch passes the tests in Kern.
 >
-> https://kern-graph.fabus961.chatgpt.site/en/#patch
+> https://kern-artificial.dev/en/#patch
 
 ### Fachbeitrag mit Einladung zum Mitmachen
 
@@ -62,7 +62,7 @@ Der [Versuchsplan](https://github.com/fabus961/kern/blob/main/docs/decisions/ADR
 >
 > Wir suchen weitere Regeln, bei denen ein einzelner Testfall eine leicht zu übersehende Änderung sichtbar macht. Welchen Grenzfall würdest du ergänzen?
 >
-> https://kern-graph.fabus961.chatgpt.site/#playground
+> https://kern-artificial.dev/#playground
 
 Bei einer Bildschirmaufnahme sollten Eingabe, Name des Beispiels und Ergebnis lesbar sein. Ein passender Alternativtext für einen Vergleich der beiden Schwellen lautet „Der Mittelwert bleibt bei 240 ms. Bei 239 ms Warnschwelle ist die Warnung aktiv, bei 240 ms bleibt sie aus.“ Verwende diesen Text nur, wenn beide Zustände abgebildet sind.
 
@@ -78,7 +78,7 @@ Beschreibe zuerst, welche Erwartung gilt. Zeige dann den geänderten Knoten, ein
 >
 > Bei 50 MB plant das Programm weiterhin eine direkte Übertragung, bei 51 MB sechs Teile. Alle fünf eingebetteten Tests bestehen. Die Variante `ge` scheitert am Fall mit genau 50 MB.
 >
-> [Programm](https://github.com/fabus961/kern/blob/main/examples/upload.kern.json) · [Patch](https://github.com/fabus961/kern/blob/main/examples/upload.patch.json) · [Im Browser vergleichen](https://kern-graph.fabus961.chatgpt.site/#patch)
+> [Programm](https://github.com/fabus961/kern/blob/main/examples/upload.kern.json) · [Patch](https://github.com/fabus961/kern/blob/main/examples/upload.patch.json) · [Im Browser vergleichen](https://kern-artificial.dev/#patch)
 
 Bei einer fachlich geänderten Regel gehört zusätzlich der neue Sollwert in den Text. Erkläre, ob bestehende Programme, Eingabedateien oder gespeicherte Zustände angepasst werden müssen. Berichte offene Prüfungen ausdrücklich.
 
@@ -101,7 +101,7 @@ Bei einer fachlich geänderten Regel gehört zusätzlich der neue Sollwert in de
 
 1. Zeige zunächst nur die Zeile mit 51 MB. Lass das Publikum eine zweite Eingabe vorschlagen.
 2. Blende 50 MB ein. Erkläre die Blockgröße von 10 MB, damit die fünf Teile nachvollziehbar sind.
-3. Öffne [Graph Patches](https://kern-graph.fabus961.chatgpt.site/#patch). Wähle **Ab 50 MB**, dann **Über 50 MB**. Lies jeweils den konkreten Prüfgrund vor.
+3. Öffne [Graph Patches](https://kern-artificial.dev/#patch). Wähle **Ab 50 MB**, dann **Über 50 MB**. Lies jeweils den konkreten Prüfgrund vor.
 4. Schließe mit der Frage „Welche Eingabe unterscheidet zwei ähnlich klingende Regeln in eurem Projekt?“
 
 Die Tabelle genügt als Ersatz, falls die Live-Demo ausfällt. Für ein englischsprachiges Publikum eignen sich „What changes when you include the boundary?“ und die beiden Schaltflächen **50 MB or more** und **Over 50 MB**.

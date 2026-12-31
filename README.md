@@ -1,12 +1,12 @@
-[![Kern – Code, den KI versteht. Zur Projektwebsite](dist/assets/brand/repository.jpg)](https://kern-graph.fabus961.chatgpt.site/)
+[![Kern – Code, den KI versteht. Zur Projektwebsite](dist/assets/brand/repository.jpg)](https://kern-artificial.dev/)
 
 # Kern Website
 
-[Website](https://kern-graph.fabus961.chatgpt.site/) · [Marke und Presse](https://kern-graph.fabus961.chatgpt.site/marke/) · [Kern lernen](https://kern-graph.fabus961.chatgpt.site/lernen/) · [English](https://kern-graph.fabus961.chatgpt.site/en/)
+[Website](https://kern-artificial.dev/) · [Marke und Presse](https://kern-artificial.dev/marke/) · [Kern lernen](https://kern-artificial.dev/lernen/) · [English](https://kern-artificial.dev/en/)
 
 [![Website prüfen](https://github.com/fabus961/kern-website/actions/workflows/verify.yml/badge.svg)](https://github.com/fabus961/kern-website/actions/workflows/verify.yml)
 
-Die deutsch- und englischsprachige Website für [Kern](https://github.com/fabus961/kern) enthält einen interaktiven Playground. Ändere im Upload-Planer die Dateigröße von 50 auf 50,25 MB und verfolge im Trace, warum aus einem Teil sechs werden. Probiere unter **Graph Patches** die Grenze 50,5 MB. Der vierte von sechs Tests verhindert die Übernahme. Der Dateistapel und der API-Monitor laufen ebenfalls lokal im Browser. Der Monitor verwendet Beispieldaten. **Im Editor weiterarbeiten** öffnet den [Editor](https://kern-graph.fabus961.chatgpt.site/editor) auf derselben Seite. Eingaben bleiben beim Wechsel erhalten. Für die Integrationsprüfung gegen eine lokale Website gibt es [einen Browsertest im Kern-Projekt](https://github.com/fabus961/kern/blob/main/tools/browser/site.mjs).
+Die deutsch- und englischsprachige Website für [Kern](https://github.com/fabus961/kern) enthält einen interaktiven Playground. Ändere im Upload-Planer die Dateigröße von 50 auf 50,25 MB und verfolge im Trace, warum aus einem Teil sechs werden. Probiere unter **Graph Patches** die Grenze 50,5 MB. Der vierte von sechs Tests verhindert die Übernahme. Der Dateistapel und der API-Monitor laufen ebenfalls lokal im Browser. Der Monitor verwendet Beispieldaten. **Im Editor weiterarbeiten** öffnet den [Editor](https://kern-artificial.dev/editor.html) auf derselben Seite. Eingaben bleiben beim Wechsel erhalten. Für die Integrationsprüfung gegen eine lokale Website gibt es [einen Browsertest im Kern-Projekt](https://github.com/fabus961/kern/blob/main/tools/browser/site.mjs).
 
 Unter [Operationen](dist/operationen/index.html) und [Operations](dist/en/operations/index.html) kannst du alle 30 Operationen einzeln ausprobieren. Öffne auf dem lokalen Webserver [den Vergleich gt](http://localhost:8080/operationen/#gt). Setze `$sizeMB` auf 50 und vergleiche das Ergebnis mit `ge`. **Programm kopieren** übernimmt das Beispiel samt Tests. Eigene Eingaben bleiben im Browser.
 
@@ -28,12 +28,12 @@ Die Hinweise zur lokalen Nutzung auf beiden Startseiten verlinken das Änderungs
 
 Die [Website-Dokumentation](docs/README.md) verbindet das [Markenhandbuch](docs/brand/README.md) mit dem [Styleguide](docs/brand/style.md), den [Komponenten](docs/brand/interface.md) und den [deutschen und englischen Textvorlagen](docs/brand/communications.md).
 
-[![Kern auf dunklem und hellem Grund](dist/assets/brand/lockups.svg)](https://kern-graph.fabus961.chatgpt.site/marke/#logos)
+[![Kern auf dunklem und hellem Grund](dist/assets/brand/lockups.svg)](https://kern-artificial.dev/marke/#logos)
 
 | Du möchtest … | Hier findest du das Material |
 | --- | --- |
-| Kern vorstellen | [Brandbook · PDF](https://kern-graph.fabus961.chatgpt.site/assets/brand/Kern-Brandbook.pdf) · [Presse und Präsentation](docs/brand/communications.md) |
-| Logo und Bilddateien verwenden | [Brand Kit · ZIP](https://kern-graph.fabus961.chatgpt.site/assets/brand/kern-brand-kit.zip) · [Dateiübersicht](docs/brand/kit.md) |
+| Kern vorstellen | [Brandbook · PDF](https://kern-artificial.dev/assets/brand/Kern-Brandbook.pdf) · [Presse und Präsentation](docs/brand/communications.md) |
+| Logo und Bilddateien verwenden | [Brand Kit · ZIP](https://kern-artificial.dev/assets/brand/kern-brand-kit.zip) · [Dateiübersicht](docs/brand/kit.md) |
 | Die Gestaltung übernehmen | [CSS](dist/assets/brand/tokens.css) · [JSON](dist/assets/brand/tokens.json) · [Kontraste und Tastatur](docs/brand/accessibility.md) |
 | Eine Änderung einreichen | [Exporte und Prüfungen](docs/brand/maintenance.md) |
 
@@ -47,7 +47,7 @@ python3 -m http.server 8080 --directory dist
 
 Öffne [localhost:8080](http://localhost:8080/). Die statische Website liegt vollständig in `dist/` und benötigt keinen Build. Der Browser lädt die JavaScript-Module über HTTP.
 
-Wähle **Offline-Editor herunterladen** auf der [Startseite](https://kern-graph.fabus961.chatgpt.site/). Öffne die gespeicherte Datei `Kern.html` direkt im Browser. Der Editor enthält die Laufzeit, Beispiele und Tests. Mit **EN** und **DE** wechselst du zwischen Englisch und Deutsch. Die [Lernseite](https://kern-graph.fabus961.chatgpt.site/lernen/) öffnet ihr Programm mit drei Tests direkt im Editor. Offline findest du es unter **Sprache & KI** und **Beispiele aus den Anleitungen**.
+Wähle **Offline-Editor herunterladen** auf der [Startseite](https://kern-artificial.dev/). Öffne die gespeicherte Datei `Kern.html` direkt im Browser. Der Editor enthält die Laufzeit, Beispiele und Tests. Mit **EN** und **DE** wechselst du zwischen Englisch und Deutsch. Die [Lernseite](https://kern-artificial.dev/lernen/) öffnet ihr Programm mit vier Tests direkt im Editor. Offline findest du es unter **Sprache & KI** und **Beispiele aus den Anleitungen**.
 
 Der Download liefert [die unveränderte Kern-Datei](dist/kern/editor.txt) mit der Transportendung `.txt` und dem vorgeschlagenen Dateinamen `Kern.html`. So bleibt der Download unabhängig von Metadaten und Skripten der gehosteten [Online-Ansicht](dist/editor.html). Vergleiche nach einer Veröffentlichung den tatsächlichen Download mit dem Quellstand über `cmp Kern.html ../kern/Kern.html`.
 
@@ -68,15 +68,17 @@ Nach Änderungen an Vorlagen zuerst `npm run build` ausführen. `npm run verify`
 
 Die [Browserprüfung](.github/workflows/verify.yml) lädt den in der Website genannten Kern-Commit und vergleicht die Offline-Datei byteweise. Danach startet sie einen lokalen Webserver und testet die Einbettung in Chromium und Firefox. Bei laufendem Webserver auf Port 8080 kannst du den Test mit `node ../kern/tools/browser/site.mjs` wiederholen. Die [Anleitung](https://github.com/fabus961/kern/blob/main/docs/users/editor.md#bedienprüfung) nennt die Browserpakete.
 
-Führe nach dem Deployment im zugehörigen Kern-Klon `npm run verify:site -- https://kern-graph.fabus961.chatgpt.site` aus. Die Prüfung kontrolliert Commit, Version, Laufzeit, Codec und KI-Anleitung. In beiden Sprachen lädt sie den Editor herunter und prüft nach dem Dateivergleich die Offline-Bedienung sowie den Import unvollständiger Entwürfe. Die lokale CI verwendet denselben Ablauf auf Loopback.
+Führe nach dem Deployment im zugehörigen Kern-Klon `npm run verify:site -- https://kern-artificial.dev` aus. Die Prüfung kontrolliert Commit, Version, Laufzeit, Codec und KI-Anleitung. In beiden Sprachen lädt sie den Editor herunter und prüft nach dem Dateivergleich die Offline-Bedienung sowie den Import unvollständiger Entwürfe. Die lokale CI verwendet denselben Ablauf auf Loopback.
 
 ## Website und Auffindbarkeit
 
 Die deutsche und englische Startseite entstehen aus [der gemeinsamen Vorlage](src/home.html). Die [Anleitung](tools/guide.mjs) und die [FAQ](tools/faq.mjs) liefern auch ohne JavaScript vollständiges HTML. Nach Änderungen erzeugt `npm run build` die Seiten, Sitemap, robots.txt und eine optionale Linkliste für Modellwerkzeuge in llms.txt. `npm run verify` erkennt veraltete Ausgaben und führt die Beispiele aus.
 
-[Die Metadaten](tools/metadata.mjs) definieren die öffentliche Basis-URL, kanonische Seiten, Sprachvarianten und die Linkvorschau. Das [Bildskript](tools/share.cjs) benötigt nur für eine neue Vorschau die dort angegebenen Grafikpakete. Beim Domainwechsel auch den Editor mit `npm run sync:kern` aktualisieren. Veröffentliche den Inhalt von `dist/` im Stammverzeichnis der Domain. Prüfe dabei die ausgelieferten HTTP-Header und Statuscodes.
+[Die Metadaten](tools/metadata.mjs) definieren die öffentliche Basis-URL, kanonische Seiten, Sprachvarianten und die Linkvorschau. Das [Bildskript](tools/share.cjs) benötigt nur für eine neue Vorschau die dort angegebenen Grafikpakete. Der Build erzeugt die Online-Ansicht des Editors aus der unveränderten Offline-Datei. Veröffentliche den Inhalt von `dist/` im Stammverzeichnis der Domain. Prüfe dabei die ausgelieferten HTTP-Header und Statuscodes.
 
-Auf dem aktuellen Hosting leitet `/editor.html` auf `/editor` weiter. Darum verwendet die Sitemap die kürzere URL. Die Links auf die HTML-Datei funktionieren weiterhin mit dem lokalen Python-Server. Falls dein Hosting keine Endungen entfernt, passe die kanonische Editor-URL in `tools/metadata.mjs` an.
+Die primäre Domain [kern-artificial.dev](https://kern-artificial.dev/) liefert den Editor unter `/editor.html` aus. Reiche [die Sitemap im Stammverzeichnis](https://kern-artificial.dev/sitemap.xml) für diese Domain ein. In der privaten Hosting-Kopie mit `.openai/hosting.json` erzeugt derselbe Build die [Sites-Sitemap](https://kern-graph.fabus961.chatgpt.site/sitemap.xml) mit `/editor`. Das Impressum bleibt zentral auf Sites. Jede Fassung benötigt ihren eigenen Build.
+
+Prüfe nach dem Hochladen mit `node tools/check-live.mjs` oder `node tools/check-live.mjs sites` den veröffentlichten Stand. Das Werkzeug verlangt direkte Antworten, die erzeugte URL-Liste, dieselbe Domain in robots.txt und den kanonischen Seiten sowie den erwarteten Kern-Commit. Bei „URL nicht zulässig“ zuerst die tatsächlich eingereichte Adresse mit allen Einträgen vergleichen. [Google erklärt den Gültigkeitsbereich](https://support.google.com/webmasters/answer/7451001?hl=de). Die Übernahme in der Search Console lässt sich getrennt am letzten Lesezeitpunkt kontrollieren.
 
 ### Impressum für eine eigene Instanz
 
