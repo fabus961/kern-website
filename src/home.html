@@ -161,6 +161,54 @@
       </div>
     </div></section>
 
+    <section id="vault" class="band"><div class="wrap split">
+      <div>
+        <div class="eyebrow"><svg><use href="#download"/></svg>Kern Ledger Vault</div>
+        <h2 data-en="How much does a year of history cost?">Was kostet ein Jahr Verlauf?</h2>
+        <p data-en="Bundle changes into signed, encrypted archives. With S3 Object Lock, the CLI can protect each version from deletion until a date you approve. A receipt lets you retrieve that exact version.">Fasse Änderungen in signierten, verschlüsselten Archiven zusammen. Mit S3 Object Lock kann die CLI jede Version bis zu deinem Stichtag vor dem Löschen schützen. Mit dem Beleg holst du genau diese Version zurück.</p>
+        <p data-en="Try 30 days instead of 365. Glacier Instant Retrieval bills at least 90 days and 128 KiB per archive. Bundling small changes can save space and requests.">Teste 30 statt 365 Tage. Bei Glacier Instant Retrieval zahlst du pro Archiv für mindestens 90 Tage und 128 KiB. Wenn du kleine Änderungen bündelst, kannst du Speicher und Anfragen sparen.</p>
+        <div class="actions"><a class="btn" href="https://github.com/fabus961/kern/blob/{{commit}}/docs/users/vault.md" data-en="Plan and recover an archive →">Archiv planen und wiederherstellen →</a></div>
+      </div>
+      <div class="patch-demo vault-demo">
+        <div class="patch-title"><svg><use href="#console"/></svg>kern ledger vault plan</div>
+        <div class="vault-fields">
+          <label><span data-en="Archives">Archive</span><input id="vault-count" type="number" value="1000" required min="1" max="1000000" step="1" inputmode="numeric"></label>
+          <label><span data-en="KiB each">KiB je Archiv</span><input id="vault-size" type="number" value="64" required min="1" max="131072" step="1" inputmode="numeric"></label>
+          <label><span data-en="Days">Tage</span><input id="vault-days" type="number" value="365" required min="1" max="36525" step="1" inputmode="numeric"></label>
+        </div>
+        <div class="vault-result" aria-live="polite" aria-atomic="true">
+          <div id="vault-error" hidden data-en="Check the highlighted sizes, duration or prices.">Prüfe die markierten Mengen, Fristen oder Preise.</div>
+          <div id="vault-standard" class="vault-row">
+            <div><b>S3 Standard</b><strong></strong></div>
+            <svg aria-hidden="true" height="6" width="100%"><rect height="6" rx="3"/></svg>
+            <small></small>
+          </div>
+          <div id="vault-instant" class="vault-row">
+            <div><b>Glacier Instant Retrieval</b><strong></strong></div>
+            <svg aria-hidden="true" height="6" width="100%"><rect height="6" rx="3"/></svg>
+            <small></small>
+          </div>
+        </div>
+        <details><summary data-en="Edit example prices in USD">Beispielpreise in USD ändern</summary>
+          <div class="vault-rates"><fieldset><legend>S3 Standard</legend>
+            <label><span data-en="GiB / month">GiB / Monat</span><input type="text" inputmode="decimal" maxlength="11" data-rate="gibMonth" value="0.03"></label>
+            <label><span data-en="1k writes">1.000 Schreibvorgänge</span><input type="text" inputmode="decimal" maxlength="11" data-rate="write1000" value="0.006"></label>
+            <label><span data-en="1k reads">1.000 Lesevorgänge</span><input type="text" inputmode="decimal" maxlength="11" data-rate="read1000" value="0.0005"></label>
+            <label><span data-en="Retrieval / GiB">Abruf / GiB</span><input type="text" inputmode="decimal" maxlength="11" data-rate="retrievalGib" value="0"></label>
+            <label><span data-en="Transfer / GiB">Transfer / GiB</span><input type="text" inputmode="decimal" maxlength="11" data-rate="transferGib" value="0.10"></label>
+          </fieldset>
+          <fieldset><legend>Glacier Instant Retrieval</legend>
+            <label><span data-en="GiB / month">GiB / Monat</span><input type="text" inputmode="decimal" maxlength="11" data-rate="gibMonth" value="0.004"></label>
+            <label><span data-en="1k writes">1.000 Schreibvorgänge</span><input type="text" inputmode="decimal" maxlength="11" data-rate="write1000" value="0.02"></label>
+            <label><span data-en="1k reads">1.000 Lesevorgänge</span><input type="text" inputmode="decimal" maxlength="11" data-rate="read1000" value="0.01"></label>
+            <label><span data-en="Retrieval / GiB">Abruf / GiB</span><input type="text" inputmode="decimal" maxlength="11" data-rate="retrievalGib" value="0.04"></label>
+            <label><span data-en="Transfer / GiB">Transfer / GiB</span><input type="text" inputmode="decimal" maxlength="11" data-rate="transferGib" value="0.10"></label>
+          </fieldset></div>
+        </details>
+        <p data-en="Illustrative rates for storage, requests and two downloads. Local estimate only. No upload. Storage charges can continue after the lock expires.">Beispieltarife für Speicher, Anfragen und zwei Downloads. Lokale Schätzung ohne Upload. Nach Ablauf der Sperre können weiter Speicherkosten anfallen.</p>
+      </div>
+    </div></section>
+
     <section id="docs" class="band"><div class="wrap split">
       <div><div class="eyebrow"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></div>
         <h2 data-en="Start with Kern">Einstieg in Kern</h2>

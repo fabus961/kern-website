@@ -116,3 +116,7 @@ The [website](LICENSE) and [embedded runtime](dist/kern/LICENSE.txt) use the MIT
 | --- | --- | --- |
 | Manrope | [Manrope 6.0.0](https://www.npmjs.com/package/@fontsource-variable/manrope/v/6.0.0) | [OFL](dist/assets/fonts/manrope-OFL.txt) |
 | JetBrains Mono | [JetBrains Mono 6.0.1](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/6.0.1) | [OFL](dist/assets/fonts/mono-OFL.txt) |
+
+## Ledger Vault
+
+The [homepage](https://kern-artificial.dev/en/#vault) compares two storage classes locally. Enter the number of equal-sized archives, size per archive in KiB and duration in days. Replace the illustrative prices with your own rates. Use the actual signed range in the CLI for an exact byte count. The comparison never takes a file, endpoint or credentials. `npm run sync:kern` copies the same arithmetic from the pinned core into `dist/kern/vault-cost.js`. Run the playground browser check in both languages after a change. Keep the example rates clearly labelled and use the minimums of the selected storage classes.

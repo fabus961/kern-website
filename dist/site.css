@@ -1726,3 +1726,42 @@ body:has(.editor-dialog[open]) { overflow: hidden }
 .ledger-demo .failed { color: #ffb5a2 }
 .ledger-demo p { padding: 22px 24px 10px; font-size: 15px }
 .ledger-demo > a { display: inline-block; margin: 0 24px 24px; color: var(--mint) }
+
+.vault-demo { --inset: clamp(16px, 2.2vw, 28px) }
+.vault-demo :is(label, small, p) { font-size: 14px; color: var(--muted); line-height: 1.5 }
+.vault-demo input {
+  display: block; width: 100%; min-width: 0; border: 1px solid var(--control);
+  background: #070a0c; color: var(--mint); font: 16px/1.5 var(--mono);
+  margin: 6px 0 0; padding: 9px; border-radius: 7px;
+}
+.vault-demo input[aria-invalid=true] { border-color: #ffb5a2 }
+.vault-fields, .vault-rates {
+  display: grid; align-items: end; gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 22px var(--inset);
+}
+.vault-result { padding: 0 var(--inset) 24px }
+.vault-row + .vault-row { margin-top: 20px }
+.vault-row > div { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap }
+.vault-row strong { font: 16px/1.5 var(--mono); color: var(--mint); overflow-wrap: anywhere }
+.vault-row svg { display: block; width: 100%; height: 6px; margin: 8px 0; background: #253031; border-radius: 3px }
+.vault-row rect { fill: var(--mint); stroke: none }
+#vault-instant strong { color: #b7cafb }
+#vault-instant rect { fill: #b7cafb }
+.vault-demo details { border-top: 1px solid var(--rim) }
+.vault-demo summary { cursor: pointer; color: var(--mint); font-size: 15px; padding: 16px var(--inset) }
+.vault-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; align-items: stretch }
+.vault-rates fieldset { border: none; padding: 0; margin: 0; min-width: 0 }
+.vault-rates legend { font-weight: 600; padding: 0; line-height: 1.4 }
+.vault-rates label { display: block; margin-top: 8px; overflow-wrap: anywhere }
+.vault-demo p { padding: 0 var(--inset) 22px; margin: 0 }
+#vault-error { color: #ffb5a2 }
+@media (max-width: 540px) {
+  .vault-rates { grid-template-columns: 1fr }
+  .vault-fields { gap: 8px }
+  .vault-fields label { font-size: 13px }
+  .vault-fields input { padding: 8px 4px }
+}
+
+#vault .split > div:first-child p + p { margin-top: 16px; max-width: 45ch }
+#vault .actions { margin-top: 24px }
+#vault .actions a { white-space: normal; text-align: center; height: auto; min-height: 48px; padding-block: 10px }

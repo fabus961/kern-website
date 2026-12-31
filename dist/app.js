@@ -1,3 +1,4 @@
+import { quote } from './kern/vault-cost.js'
 import { editHere } from './editor-bridge.js'
 import { programs, readInput, validField, flowValues, previewPatch } from './playground.js'
 
@@ -491,3 +492,58 @@ window.addEventListener('resize', updateNav)
 selectExample()
 renderPatch()
 updateNav()
+
+// The same microdollar calculation runs in the CLI. This example never
+// accepts a destination, archive, credential or approval.
+function priceArchives() {
+  const count = $('#vault-count').valueAsNumber
+  const days = $('#vault-days').valueAsNumber
+  const bytes = $('#vault-size').valueAsNumber * 1024
+  const rows = all('#vault .vault-row')
+  let invalid = false
+  function flag(input, bad) {
+    input.setAttribute('aria-invalid', String(bad))
+    invalid ||= bad
+  }
+  for (const input of all('#vault input[type="number"]')) flag(input, !input.validity.valid)
+  const tariffs = all('#vault fieldset').map((field, i) => {
+    const rates = {}
+    for (const input of field.querySelectorAll('input')) {
+      const rate = input.value.replace(',', '.')
+      const key = input.dataset.rate
+      const zero = key === 'transferGib' || (i === 0 && key === 'retrievalGib')
+      flag(input, !/^(0|[1-9]\d{0,3})(\.\d{1,6})?$/.test(rate) || (!zero && Number(rate) === 0))
+      rates[key] = rate
+    }
+    return rates
+  })
+  $('#vault-error').hidden = !invalid
+  for (const row of rows) row.hidden = invalid
+  if (invalid) return
+  const locale = english ? 'en-US' : 'de-DE'
+  const format = (n, digits) => n.toLocaleString(locale, { maximumFractionDigits: digits })
+  const created = '2026-01-01'
+  const retainUntil = new Date(Date.parse(created) + days * 86400000).toISOString().slice(0, 10)
+  const quotes = tariffs.map((rates, i) =>
+    quote({
+      region: 'us-east-1', bucket: 'example-archive', prefix: 'example', owner: '123456789012',
+      retainUntil, storageClass: i ? 'GLACIER_IR' : 'STANDARD',
+      rates, maxBytes: 134217728, maxUsd: '9999999',
+    }, bytes, created),
+  )
+  const highest = Math.max(...quotes.map(q => Number(q.estimatedUsd)))
+  for (const [i, row] of rows.entries()) {
+    const { estimatedUsd, billedBytes, billedDays } = quotes[i]
+    const total = Number(estimatedUsd) * count
+    row.querySelector('strong').textContent = format(total, 6) + ' USD'
+    row.querySelector('rect').setAttribute('width', Number(estimatedUsd) / highest * 100 + '%')
+    const kib = count * billedBytes / 1024
+    const unit = kib < 1024 ? ' KiB' : kib < 1048576 ? ' MiB' : ' GiB'
+    const size = kib < 1024 ? kib : kib < 1048576 ? kib / 1024 : kib / 1048576
+    const duration = english ? billedDays === 1 ? ' day' : ' days' : billedDays === 1 ? ' Tag' : ' Tage'
+    row.querySelector('small').textContent = format(size, 3) + unit + ' × ' + format(billedDays, 0) +
+      duration + (english ? ' + 1 day buffer' : ' + 1 Tag Puffer')
+  }
+}
+$('#vault').addEventListener('input', priceArchives)
+priceArchives()

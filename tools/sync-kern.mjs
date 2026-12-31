@@ -39,6 +39,7 @@ if (git('ls-files', '--', 'examples/operations.json')) {
 }
 mkdirSync(join(root, 'dist/kern'), { recursive: true })
 put('kern/kern.js', read('src/kern.mjs').replace("'./codec.mjs'", "'./codec.js'"))
+put('kern/vault-cost.js', read('src/vault-cost.mjs'))
 put('kern/codec.js', read('src/codec.mjs'))
 put('kern/LICENSE.txt', read('LICENSE'))
 put(
