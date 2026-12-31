@@ -36,6 +36,7 @@ test('The public report distinguishes model tokens, simulated decisions and byte
     assert.match(report, /50 von 100 Simulationen|50 of 100 simulations/)
     assert.match(report, /tatsächlich Tokens spart, bleibt offen|Actual token savings remain unknown/)
     assert.match(report, /#r-13--precision-simulation/)
+    assert.match(report, /stoppte den veralteten Download|blocked the outdated download/)
     assert.match(report, /Erhebung ist geschlossen|Data collection is closed/)
     assert.doesNotMatch(report, /\/api\/research\//)
   }
