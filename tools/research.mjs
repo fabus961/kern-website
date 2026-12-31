@@ -75,7 +75,7 @@ export function research(page) {
     ${row('02', 'review', t('Eine Grenze im Code und in Kern vergleichen', 'Compare a boundary in code and in Kern'))}
     ${row('03', 'feedback', t('Ein Hindernis beim Ausprobieren benennen', 'Identify a difficulty when trying Kern'))}
     </div>
-    <p>${link('privacy')} · ${doc('research-service', t('Plan für die Erhebung', 'Data collection plan (German)'))}</p>
+    <p><a href="https://research.kern-artificial.dev/${en?'en/':''}">${t('Zur Studienseite','Study site')}</a> · ${link('privacy')} · ${doc('research-service', t('Plan für die Erhebung', 'Data collection plan (German)'))}</p>
     <h2 id="results">${t('Was wissen wir schon?', 'What do we know so far?')}</h2>
     <p>${t('Im Pilotversuch löste dasselbe Modell mit JavaScript und mit Kern jeweils drei von vier Änderungen. Es löste unterschiedliche Aufgaben. Ob Menschen besser prüfen, ist weiterhin offen.', 'In the pilot, the same model solved three of four changes in each language, but it solved different tasks. We still do not know whether people review changes more accurately.')}</p>
     <figure class="evidence">

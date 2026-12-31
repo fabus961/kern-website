@@ -22,6 +22,10 @@ test('Both research previews are offline, unindexed and independent from the stu
 
 test('The public report distinguishes model tokens, simulated decisions and byte counts', () => {
   for (const path of ['forschung/', 'en/research/']) {
+    const destination = path.startsWith('en/')
+      ? 'https://research.kern-artificial.dev/en/'
+      : 'https://research.kern-artificial.dev/'
+    assert.ok(read(path + 'index.html').includes('href="' + destination + '"'))
     const report = read(path + 'index.html').split('id="results"')[1]
     for (const n of [409, 983, 870, 821, 64]) assert.ok(report.includes(String(n)))
     assert.match(report, /Erhebung ist geschlossen|Data collection is closed/)
