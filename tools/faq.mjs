@@ -32,7 +32,7 @@ export function faq(en) {
         ],
         [
           'How do you check a model’s changes?',
-          'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. The isolated runner checks which simulated services the program actually reads. Seven correct submissions and targeted errors tested the procedure without calling a model.',
+          'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. The isolated runner checks which simulated services the program actually reads. We also rehearsed <a href="' + revision + '/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen">six comparison methods</a> with prepared responses. No model was called during these checks.',
         ],
         [
           'When is a configuration file enough?',
@@ -74,7 +74,7 @@ export function faq(en) {
         ],
         [
           'Wie prüft ihr Änderungen eines Modells?',
-          'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Die isolierte Prüfung erkennt, welche simulierten Dienste ein Programm tatsächlich liest. Sieben korrekte Abgaben und gezielt eingebaute Fehler dienten als Probe ohne Modellaufruf.',
+          'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Die isolierte Prüfung erkennt, welche simulierten Dienste ein Programm tatsächlich liest. Für <a href="' + revision + '/docs/decisions/rehearsals.md#r-09--sechs-varianten-durchspielen">sechs Vergleichsverfahren</a> haben wir den Ablauf mit vorbereiteten Antworten getestet. Diese Prüfungen liefen ohne Modellaufruf.',
         ],
         [
           'Wann reicht eine Konfigurationsdatei?',
