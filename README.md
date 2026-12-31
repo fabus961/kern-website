@@ -14,6 +14,8 @@ Unter [Operationen](dist/operationen/index.html) und [Operations](dist/en/operat
 
 Der [Forschungsreview](https://github.com/fabus961/kern/blob/main/docs/decisions/research-review.md), die [Prüfblätter](https://github.com/fabus961/kern/blob/main/docs/decisions/research-plan.md) und die [Aufträge der Rollen](https://github.com/fabus961/kern/blob/main/docs/roles/README.md) werden im Kern-Projekt gepflegt. Bei neuen Befunden zuerst die dortigen Nachweise prüfen. Danach den Kern-Stand synchronisieren und die Aussagen in FAQ, Roadmap-Abschnitt und `llms.txt` gemeinsam abgleichen. Halte gemessene Pilotwerte und geplante Vergleiche auch in der englischen Fassung auseinander.
 
+Der [Erhebungsplan R-14 bis R-24](https://github.com/fabus961/kern/blob/main/docs/decisions/research-service.md) trennt Übung, Bedarf und Feedback. Eine echte Erhebung braucht eine eigene Freigabe.
+
 R-04 verlinkt den [Gesprächsleitfaden](https://github.com/fabus961/kern/blob/main/docs/decisions/needs.md) am eingebetteten Stand. Die Website erhebt keine Antworten. Den synthetischen Test getrennt von tatsächlichen Nutzungsdaten ausweisen.
 
 [S2](https://github.com/fabus961/kern/blob/main/docs/decisions/study-s2.md) prüft in R-06 auch die Folge der Zugriffe auf künstliche Antworten. Die FAQ trennt diese Proben von den 24 tatsächlichen Modellversuchen aus P1.
