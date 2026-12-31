@@ -18,6 +18,8 @@ R-04 verlinkt den [Gesprächsleitfaden](https://github.com/fabus961/kern/blob/ma
 
 [S2](https://github.com/fabus961/kern/blob/main/docs/decisions/study-s2.md) prüft in R-06 auch die Folge der Zugriffe auf künstliche Antworten. Die FAQ trennt diese Proben von den 24 tatsächlichen Modellversuchen aus P1.
 
+[R-08](https://github.com/fabus961/kern/blob/main/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren) prüft Zuteilung und Zeitwertung mit simulierten Entscheidungen. Die dort vorgegebenen Zeiten sind keine gemessenen Vorteile.
+
 Die Hinweise zur lokalen Nutzung auf beiden Startseiten verlinken das Änderungsprotokoll und das Editor-Handbuch des eingebetteten Kern-Commits. Schon im HTML stehen die Version und der Link zum zugehörigen Commit. Das Playground-Skript lässt die Versionsanzeige unverändert, auch wenn ein Cache kurzzeitig ältere Beispieldaten liefert.
 
 ## Markenhandbuch und Vorlagen

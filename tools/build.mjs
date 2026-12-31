@@ -182,6 +182,7 @@ output(
 - [Interview guide and synthetic controls, no interview results (German)](${repo}/blob/${commit}/docs/decisions/needs.md)
 - [S2 scoring, isolated mock reads and complete attempt checks on synthetic cases (German)](${repo}/blob/${commit}/docs/decisions/study-s2.md)
 - [Synthetic exercises with JavaScript, settings and Kern (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md)
+- [Simulated review assignments and scoring without participants (German)](${repo}/blob/${commit}/docs/decisions/rehearsals.md#r-08--prüfsitzungen-simulieren)
 - [Proposed evaluation and decision criteria (German)](${repo}/blob/${commit}/docs/decisions/research-plan.md)
 - [Research tasks for each project role (German)](${repo}/blob/${commit}/docs/roles/README.md)
 - [Limitations and research questions](${repo}/blob/main/ROADMAP.md)
