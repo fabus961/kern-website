@@ -14,6 +14,8 @@ Unter [Operationen](dist/operationen/index.html) und [Operations](dist/en/operat
 
 Der [Forschungsreview](https://github.com/fabus961/kern/blob/main/docs/decisions/research-review.md), die [Prüfblätter](https://github.com/fabus961/kern/blob/main/docs/decisions/research-plan.md) und die [Aufträge der Rollen](https://github.com/fabus961/kern/blob/main/docs/roles/README.md) werden im Kern-Projekt gepflegt. Bei neuen Befunden zuerst die dortigen Nachweise prüfen. Danach den Kern-Stand synchronisieren und die Aussagen in FAQ, Roadmap-Abschnitt und `llms.txt` gemeinsam abgleichen. Halte gemessene Pilotwerte und geplante Vergleiche auch in der englischen Fassung auseinander.
 
+R-04 verlinkt den [Gesprächsleitfaden](https://github.com/fabus961/kern/blob/main/docs/decisions/needs.md) am eingebetteten Stand. Die Website erhebt keine Antworten. Den synthetischen Test getrennt von tatsächlichen Nutzungsdaten ausweisen.
+
 Die Hinweise zur lokalen Nutzung auf beiden Startseiten verlinken das Änderungsprotokoll und das Editor-Handbuch des eingebetteten Kern-Commits. Schon im HTML stehen die Version und der Link zum zugehörigen Commit. Das Playground-Skript lässt die Versionsanzeige unverändert, auch wenn ein Cache kurzzeitig ältere Beispieldaten liefert.
 
 ## Markenhandbuch und Vorlagen
