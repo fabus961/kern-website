@@ -1,0 +1,32 @@
+name: Apply verified npm updates
+on:
+  workflow_run:
+    workflows: ["Kern website"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.repository == 'fabus961/kern-website' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Load policy from the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: node --test .github/dependabot-policy.test.mjs
+      - name: Inspect manifests as data and merge only the verified revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/dependabot-merge.mjs

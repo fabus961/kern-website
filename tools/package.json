@@ -1,0 +1,8 @@
+{
+  "name": "kern-brand-exports",
+  "private": true,
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "sharp": "0.35.6"
+  }
+}

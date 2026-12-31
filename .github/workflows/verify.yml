@@ -25,9 +25,33 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
+      - run: node --test .github/dependabot-policy.test.mjs
       - run: npm run verify
       - name: Check brand kit contents against the source files
         run: python3 tools/kit.py --check
+
+  exports:
+    name: Rebuild optional brand assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --prefix tools --ignore-scripts --no-audit --no-fund
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/brand"
+          "$RUNNER_TEMP/brand/bin/pip" install -r tools/requirements.txt
+          node tools/repository.cjs
+          node tools/share.cjs
+          "$RUNNER_TEMP/brand/bin/python" tools/brandbook.py
+          python3 tools/kit.py
+          python3 tools/kit.py --check
+          npm run verify
 
   editor:
     name: Embedded editor in Chromium and Firefox
