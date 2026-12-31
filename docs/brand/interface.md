@@ -45,7 +45,7 @@ Selecting **Save → Workspace · JSON** in the editor exports all open programs
 
 ## How the Playground Responds
 
-The source view is a focusable, scrollable read area. The filename shows JSON, **Trace** the actually calculated nodes, and **Bytecode** up to twelve bytes per line. The selected view remains active when switching examples. The copy action takes over the currently displayed version. **Continue in Editor** opens the full editor in a dialog. The [Handover](../../dist/editor-bridge.js) loads it on first open and keeps it ready until page switch. Both sides check origin and sending window. Only provided examples can be selected. Inputs go directly to the editor, not appearing in the link. Whoever opens the link in a new tab receives the example's output values.
+The source view is a focusable, scrollable read area. The filename shows JSON, **Trace** the actually calculated nodes, and **Bytecode** up to twelve bytes per line. The selected view remains active when switching examples. The copy action takes over the currently displayed version. **Continue in Editor** opens the full editor in a dialog. The [Handover](../../dist/editor-bridge.js) loads it on first open and keeps it ready until page switch. Both sides check origin and sending window. Closing the dialog returns focus to the initiating link synchronously. A queued close event must leave the next keyboard selection intact. Only provided examples can be selected. Inputs go directly to the editor, not appearing in the link. Whoever opens the link in a new tab receives the example's output values.
 
 | Example | Input | Test Result |
 | --- | --- | --- |

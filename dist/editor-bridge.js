@@ -6,6 +6,13 @@ function send() {
   frame.contentWindow.postMessage({ ...pending, type: 'kern:open:1' }, location.origin)
   pending = null
 }
+function dismissEditor() {
+  if (!dialog.open) return
+  const link = returnTo
+  dialog.close()
+  // Restore focus before the user can move on. The close event runs in a later task.
+  if (link?.isConnected && document.activeElement !== link) link.focus({ preventScroll: true })
+}
 function createEditor() {
   const en = document.documentElement.lang === 'en'
   dialog = document.createElement('dialog')
@@ -15,7 +22,11 @@ function createEditor() {
   const close = document.createElement('button')
   close.type = 'button'
   close.textContent = en ? '← Back to example' : '← Zum Beispiel'
-  close.onclick = () => dialog.close()
+  close.onclick = dismissEditor
+  dialog.oncancel = event => {
+    event.preventDefault()
+    dismissEditor()
+  }
   const status = document.createElement('span')
   bar.append(close, status)
   frame = document.createElement('iframe')
@@ -31,9 +42,8 @@ function createEditor() {
       status.hidden = false
       send()
     }
-    if (event.data?.type === 'kern:return:1' && dialog.open) dialog.close()
+    if (event.data?.type === 'kern:return:1') dismissEditor()
   })
-  dialog.onclose = () => returnTo?.focus({ preventScroll: true })
   dialog.append(bar, frame)
   document.body.append(dialog)
 }

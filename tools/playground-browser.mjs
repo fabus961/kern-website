@@ -40,8 +40,21 @@ for (const engine of [chromium, firefox]) {
       await page.locator('#presets button').last().click()
       assert.deepEqual(await flow(), ['59', '1', '1'])
       await openEditor('stock', { onHand: 56, reserved: 9, incoming: 12, target: 60 })
-      await page.locator('[data-example=support]').press('Enter')
-      // History.replaceState can reach the automation client after the key event completes.
+      // Simulate moving on immediately after closing, before the queued close event.
+      await page.locator('#continue').press('Enter')
+      await page.locator('.editor-dialog[open]').waitFor()
+      const focused = await page.evaluate(async () => {
+        const dialog = document.querySelector('.editor-dialog')
+        const closed = new Promise((resolve) => dialog.addEventListener('close', resolve, { once: true }))
+        dialog.querySelector('button').click()
+        const restored = document.activeElement === document.querySelector('#continue')
+        const next = document.querySelector('[data-example=support]')
+        next.focus()
+        await closed
+        return { restored, retained: document.activeElement === next }
+      })
+      assert.deepEqual(focused, { restored: true, retained: true })
+      await page.keyboard.press('Enter')
       await page.locator('[data-example=support][aria-pressed=true]').waitFor()
       assert.equal(await page.evaluate(() => location.href), origin + path + '?example=support#playground')
       assert.ok((await page.getAttribute('#language', 'href')).endsWith('?example=support#playground'))
