@@ -180,6 +180,7 @@ output(
 - [Bytecode specification](${repo}/blob/${commit}/BYTECODE.md)
 - [Pilot results, counterexample and assessment of practical use (German)](${repo}/blob/${commit}/docs/decisions/research-review.md)
 - [Interview guide and synthetic controls, no interview results (German)](${repo}/blob/${commit}/docs/decisions/needs.md)
+- [S2 scoring and complete attempt checks on synthetic cases (German)](${repo}/blob/${commit}/docs/decisions/study-s2.md)
 - [Proposed evaluation and decision criteria (German)](${repo}/blob/${commit}/docs/decisions/research-plan.md)
 - [Research tasks for each project role (German)](${repo}/blob/${commit}/docs/roles/README.md)
 - [Limitations and research questions](${repo}/blob/main/ROADMAP.md)

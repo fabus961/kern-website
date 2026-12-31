@@ -31,6 +31,10 @@ export function faq(en) {
           'We do not know yet. In our <a href="' + revision + '/docs/decisions/pilot-patches.md">pilot</a>, one model solved three of four edits in JavaScript and three with a preselected Kern slice. Across all four attempts per method it used 409 tokens for JavaScript and 983 for Kern. Finding the right slice was outside the test. The <a href="' + revision + '/docs/decisions/study.md">independent study</a> still needs fresh tasks and a second person to check the expected results.',
         ],
         [
+          'How do you check a model’s changes?',
+          'The <a href="' + revision + '/docs/decisions/study-s2.md">S2 checks</a> compare all outputs and subsequent states with expected values. A missing attempt blocks the report. So far we have tested the scoring with synthetic cases. Recording simulated service access is the next step.',
+        ],
+        [
           'Can I use Kern commercially?',
           'The <a href="' +
             repo +
@@ -63,6 +67,10 @@ export function faq(en) {
         [
           'Wird KI-generierter Code damit zuverlässiger?',
           'Das ist offen. Im <a href="' + revision + '/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen in JavaScript und drei mit einem vorab gewählten Kern-Ausschnitt. Über alle vier Versuche je Variante brauchte es 409 Tokens für JavaScript und 983 für Kern. Die Suche nach dem Ausschnitt war ausgeklammert. Für die <a href="' + revision + '/docs/decisions/study.md">unabhängige Studie</a> fehlen neue Aufgaben und eine zweite Person zur Prüfung der Sollwerte.',
+        ],
+        [
+          'Wie prüft ihr Änderungen eines Modells?',
+          'Die <a href="' + revision + '/docs/decisions/study-s2.md">S2-Prüfung</a> vergleicht alle Ausgaben und Folgezustände mit den Sollwerten. Fehlt ein geplanter Versuch, entsteht kein Bericht. Bisher haben wir die Wertung mit künstlichen Fällen getestet. Als Nächstes folgt die Aufzeichnung simulierter Dienstzugriffe.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',
