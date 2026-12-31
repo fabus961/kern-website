@@ -28,9 +28,7 @@ export function faq(en) {
         ],
         [
           'Does Kern make AI-generated code more reliable?',
-          'A small <a href="' +
-            repo +
-            '/blob/main/docs/decisions/pilot-patches.md">pilot study</a> found that one model solved three of four edits with a preselected slice and none with the full graph. Four tasks cannot establish a general advantage. The <a href="' + repo + '/blob/main/docs/decisions/study.md">independent study</a> still needs new, separately reviewed tasks. A local check counts groups before any model calls.',
+          'We do not know yet. In our <a href="' + revision + '/docs/decisions/pilot-patches.md">pilot</a>, one model solved three of four edits in JavaScript and three with a preselected Kern slice. Across all four attempts per method it used 409 tokens for JavaScript and 983 for Kern. Finding the right slice was outside the test. The <a href="' + revision + '/docs/decisions/study.md">independent study</a> still needs fresh tasks and a second person to check the expected results.',
         ],
         [
           'Can I use Kern commercially?',
@@ -64,9 +62,7 @@ export function faq(en) {
         ],
         [
           'Wird KI-generierter Code damit zuverlässiger?',
-          'In einem <a href="' +
-            repo +
-            '/blob/main/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen mit einem vorab gewählten Ausschnitt und keine mit dem ganzen Graphen. Vier Aufgaben belegen keinen allgemeinen Vorteil. Für die <a href="' + repo + '/blob/main/docs/decisions/study.md">unabhängige Studie</a> fehlen neue, separat geprüfte Aufgaben. Eine lokale Vorprüfung zählt die Gruppen vor dem ersten Modellaufruf.',
+          'Das ist offen. Im <a href="' + revision + '/docs/decisions/pilot-patches.md">Pilotversuch</a> löste ein Modell drei von vier Änderungen in JavaScript und drei mit einem vorab gewählten Kern-Ausschnitt. Über alle vier Versuche je Variante brauchte es 409 Tokens für JavaScript und 983 für Kern. Die Suche nach dem Ausschnitt war ausgeklammert. Für die <a href="' + revision + '/docs/decisions/study.md">unabhängige Studie</a> fehlen neue Aufgaben und eine zweite Person zur Prüfung der Sollwerte.',
         ],
         [
           'Darf ich Kern kommerziell nutzen?',

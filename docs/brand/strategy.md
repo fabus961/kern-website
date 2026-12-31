@@ -57,6 +57,8 @@ Zeige zuerst 51 MB und lass das Publikum vermuten, ob beide Regeln gleich wirken
 | Beispiele lassen sich lokal ausführen. | Der Playground rechnet im Browser. Der heruntergeladene Editor funktioniert offline mit simulierten Antworten. | Der separat konfigurierte Node-Host kann echte HTTP-Anfragen senden. |
 | Der Aufwand lässt sich untersuchen. | Der [Versuchsplan](https://github.com/fabus961/kern/blob/main/docs/decisions/ADR-004-evaluation.md) trennt Korrektheit, Nebenwirkungen und Aufwand. | Aussagen zu besseren Ergebnissen oder weniger Tokens erfordern Messdaten für die jeweilige Aufgabe und das verwendete Modell. |
 
+Verweise beim Vergleich mit anderen Werkzeugen auf den [Forschungsreview](https://github.com/fabus961/kern/blob/main/docs/decisions/research-review.md). Nenne die vier Änderungen, beide Verfahren, die vorgegebene Auswahl und die Kosten einschließlich Fehlversuchen zusammen. Zeige bei einer Demo auch einen Fall, den die eingebetteten Tests übersehen. Eine mögliche Zeitersparnis bei der menschlichen Prüfung bleibt eine eigene Frage.
+
 ## Kern und Core
 
 Der Eigenname lautet auf Deutsch und Englisch **Kern**. Er bleibt auch in englischen Überschriften, Linktexten, Bildunterschriften und Vortragsfolien erhalten. Gut funktionieren „Kern lernen“ und „Learn Kern“.

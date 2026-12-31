@@ -178,6 +178,7 @@ output(
 - [Release notes](${repo}/blob/${commit}/CHANGELOG.md)
 - [Offline editor guide](${repo}/blob/${commit}/docs/users/editor.md)
 - [Bytecode specification](${repo}/blob/${commit}/BYTECODE.md)
+- [Pilot results, counterexample and assessment of practical use (German)](${repo}/blob/${commit}/docs/decisions/research-review.md)
 - [Limitations and research questions](${repo}/blob/main/ROADMAP.md)
 `,
 )
