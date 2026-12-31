@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3jzOu3AWEg50LKqZvFLLxw1RZm5eHGZyaKIHlEgDlBI='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-73QV/gPaaExqJOcwhq6jUAKXtX67CjmOEvD9HnDbnPY='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kern · Regeländerungen prüfen</title>
 <style>
 *{box-sizing:border-box}
@@ -33,6 +33,7 @@ button.primary:hover,a.action:hover{background:#acfbd7}
 pre,#stage,#time{font:1rem/1.6 ui-monospace,monospace;color:var(--mint)}
 #time{margin-left:auto;color:#fff}
 pre{margin:.85rem 0;background:#0f1716;border-left:3px solid var(--mint);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#tests{color:var(--sub);margin:.65em 0 1.25em}
 #results{display:block;color:#f6faf9;margin:.75rem 0;min-height:1.6em}
 #helped{height:1.1rem;width:1.1rem;vertical-align:middle;accent-color:var(--mint)}
 [hidden]{display:none!important}
@@ -63,8 +64,8 @@ pre{margin:.85rem 0;background:#0f1716;border-left:3px solid var(--mint);padding
 <p id="legend"></p>
 <label for="probe" id="probeLabel"></label>
 <div class="row"><select id="probe"></select><button id="reset"></button></div>
-<p id="results" tabindex="0" aria-live="polite" aria-atomic="true"></p>
-<p id="tests" tabindex="0"></p>
+<div id="results" role="group" tabindex="0" aria-live="polite" aria-atomic="true" aria-labelledby="outcome"><span id="outcome" aria-hidden="true"></span></div>
+<div id="tests" role="group" tabindex="0" aria-labelledby="testCount"><span id="testCount" aria-hidden="true"></span></div>
 </div><div><label for="experience" id="experienceLabel"></label>
 <select id="experience"></select>
 <div id="decision" hidden>
@@ -133,7 +134,7 @@ function start(){
 function inspect(){
   const result=task.probes[Number($('probe').value)];
   const yes=ok=>ok?t('ja','yes'):t('nein','no');
-  $('results').textContent=task.upload?
+  $('outcome').textContent=task.upload?
     t('Aufteilen · ','Split · ')+yes(result.split)+t(' · Kein Folgezustand',' · No next state'):
     t('Warnung · ','Warning · ')+yes(result.show)+t(' · Zähler danach · ',' · Next count · ')+(2+Number(result.increment));
 }
@@ -159,7 +160,7 @@ function exercise(practice){
   $('reset').onclick=()=>{$('probe').selectedIndex=0;inspect()};
   text('reset','Wert zurücksetzen','Reset value');
   inspect();
-  text('tests',task.tests+' von 2 Tests bestanden · '+(n-1)+unit+' und '+(n+1)+unit,
+  text('testCount',task.tests+' von 2 Tests bestanden · '+(n-1)+unit+' und '+(n+1)+unit,
     task.tests+' of 2 tests passed · '+(n-1)+unit+' and '+(n+1)+unit);
   text('experienceLabel','Erfahrung mit dieser Darstellung','Experience with this format');
   options('experience',[['','Bitte wählen','Select'],['new','Neu','New'],['some','Gelegentlich','Occasional'],['regular','Regelmäßig','Regular']]);
@@ -223,7 +224,12 @@ function record(choice){
   $('next').onclick=()=>exercise(i===3);
 }
 for(const choice of ['accept','reject','abort'])$(choice).onclick=()=>record(choice);
-$('language').onclick=()=>{en=!en;start()};
+$('language').onclick=()=>{
+  const slot=$('slot').value;
+  en=!en;
+  start();
+  $('slot').value=slot;
+};
 $('restart').onclick=start;
 start();
 
