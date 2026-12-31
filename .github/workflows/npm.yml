@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/npm.yml', 'tools/npm-release.mjs']
+    paths: ['.github/workflows/npm.yml', 'tools/npm-release.mjs', 'tools/sync-kern.mjs', 'tools/playground-browser.mjs']
 
 permissions:
   contents: read

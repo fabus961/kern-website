@@ -41,7 +41,9 @@ for (const engine of [chromium, firefox]) {
       assert.deepEqual(await flow(), ['59', '1', '1'])
       await openEditor('stock', { onHand: 56, reserved: 9, incoming: 12, target: 60 })
       await page.locator('[data-example=support]').press('Enter')
-      assert.ok(page.url().endsWith('?example=support#playground'))
+      // History.replaceState can reach the automation client after the key event completes.
+      await page.locator('[data-example=support][aria-pressed=true]').waitFor()
+      assert.equal(await page.evaluate(() => location.href), origin + path + '?example=support#playground')
       assert.ok((await page.getAttribute('#language', 'href')).endsWith('?example=support#playground'))
       assert.deepEqual(await flow(), ['12', 'true', '"onCall"'])
       assert.deepEqual(await page.locator('#flow span').allTextContents(), ['num', 'bool', 'str'])
