@@ -33,7 +33,7 @@ button.primary:hover,a.action:hover{background:#acfbd7}
 pre,#stage,#time{font:1rem/1.6 ui-monospace,monospace;color:var(--mint)}
 #time{margin-left:auto;color:#fff}
 pre{margin:.85rem 0;background:#0f1716;border-left:3px solid var(--mint);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
-#results{display:block;margin:.75rem 0;min-height:1.6em}
+#results{display:block;color:#f6faf9;margin:.75rem 0;min-height:1.6em}
 #helped{height:1.1rem;width:1.1rem;vertical-align:middle;accent-color:var(--mint)}
 [hidden]{display:none!important}
 #message{color:#ffcb90;margin-top:.5rem}
@@ -63,7 +63,7 @@ pre{margin:.85rem 0;background:#0f1716;border-left:3px solid var(--mint);padding
 <p id="legend"></p>
 <label for="probe" id="probeLabel"></label>
 <div class="row"><select id="probe"></select><button id="reset"></button></div>
-<output id="results" tabindex="0" for="probe"></output>
+<p id="results" tabindex="0" aria-live="polite" aria-atomic="true"></p>
 <p id="tests" tabindex="0"></p>
 </div><div><label for="experience" id="experienceLabel"></label>
 <select id="experience"></select>

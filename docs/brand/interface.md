@@ -24,7 +24,7 @@ Die Navigation zeigt **Editor** zwischen Playground und Operationen. Von 841 bis
 
 ## Prüfübung
 
-Die Roadmap führt zur [Prüfübung](../../dist/review.html) und zum Download derselben Datei. Die eigenständige Ansicht nutzt Systemschriften, lokale Beispieldaten und eine feste Tab-Reihenfolge. Prüfe vor dem Start den Wechsel der Sprache. Nach dem Start muss jeder Auftrag den Fokus erhalten. Vergleiche bei 375 und 1240 Pixeln die Bedienelemente für Gleichstand, Rücksetzen, Folgezustand, Testergebnis und Begründung. Es gibt keine Übertragung der Entscheidungen. Änderungen am Ablauf erfolgen [in Kern](https://github.com/fabus961/kern/tree/main/tools/study).
+Die Roadmap führt zur [Prüfübung](../../dist/review.html) und zum Download derselben Datei. Die eigenständige Ansicht nutzt Systemschriften, lokale Beispieldaten und eine feste Tab-Reihenfolge. Prüfe vor dem Start den Wechsel der Sprache. Nach dem Start muss jeder Auftrag den Fokus erhalten. Vergleiche bei 375 und 1240 Pixeln die Bedienelemente für Gleichstand, Rücksetzen, Folgezustand, Testergebnis und Begründung. Nach **Wert zurücksetzen** muss die Tabulatortaste zuerst zur Ausgabe mit Folgezustand und weiter zum Testergebnis führen. Das Ergebnis wird als Text vorgelesen. Es gibt keine Übertragung der Entscheidungen. Änderungen am Ablauf erfolgen [in Kern](https://github.com/fabus961/kern/tree/main/tools/study).
 
 ## Aktionen und Zustände
 
