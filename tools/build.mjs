@@ -178,6 +178,7 @@ output(
 - [Release notes](${repo}/blob/${commit}/CHANGELOG.md)
 - [Offline editor guide](${repo}/blob/${commit}/docs/users/editor.md)
 - [Bytecode specification](${repo}/blob/${commit}/BYTECODE.md)
+- [Interim evidence and open decisions, no new model or participant results (German)](${repo}/blob/${commit}/docs/decisions/research-status.md)
 - [Pilot results, counterexample and assessment of practical use (German)](${repo}/blob/${commit}/docs/decisions/research-review.md)
 - [Interview guide and synthetic controls, no interview results (German)](${repo}/blob/${commit}/docs/decisions/needs.md)
 - [S2 scoring, isolated mock reads and complete attempt checks on synthetic cases (German)](${repo}/blob/${commit}/docs/decisions/study-s2.md)
