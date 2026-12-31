@@ -1,0 +1,112 @@
+name: Sync the stable Kern release
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/npm.yml', 'tools/npm-release.mjs']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kern-website-npm
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.repository == 'fabus961/kern-website' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      revision: ${{ steps.package.outputs.sha }}
+      changed: ${{ steps.package.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: package
+        name: Compare npm latest with the GitHub tag, release and archived package
+        run: |
+          npm run sync:npm
+          node -p '"sha="+require("./src/npm.json").commit' >> "$GITHUB_OUTPUT"
+          if git diff --quiet -- src/npm.json; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  update:
+    needs: inspect
+    if: needs.inspect.outputs.changed == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: fabus961/kern
+          ref: ${{ needs.inspect.outputs.revision }}
+          path: kern
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Rebuild both languages, offline editor, examples and reference at the release commit
+        run: |
+          npm run sync:npm
+          test "$(git -C ../kern rev-parse HEAD)" = "$(node -p "require('./src/npm.json').commit")"
+          test "$(node -p "require('../kern/package.json').version")" = "$(node -p "require('./src/npm.json').version")"
+          npm run sync:kern
+          cmp dist/kern/editor.txt ../kern/Kern.html
+          npm run verify
+          python3 tools/kit.py --check
+      - run: npm ci --prefix ../kern/tools/browser --ignore-scripts --no-audit --no-fund
+      - run: ../kern/tools/browser/node_modules/.bin/playwright install --with-deps --only-shell chromium firefox
+      - name: Test the actual bundle before any automatic push
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent --show-error --output /dev/null http://127.0.0.1:8080/
+          node tools/npm-browser.mjs
+          node ../kern/tools/browser/site.mjs
+          node ../kern/tools/browser/review.mjs http://127.0.0.1:8080
+          node tools/research-browser.mjs
+          npm run verify:npm
+      - name: Push only a new verified release without overwriting concurrent changes
+        if: needs.inspect.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- src/npm.json src/operations.json dist
+          git diff --cached --check
+          git commit -m "Sync kern-graph@$(node -p "require('./src/npm.json').version")"
+          git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:main
+      - name: Confirm the deployment on the primary domain
+        if: needs.inspect.outputs.changed == 'true'
+        run: |
+          for attempt in {1..12}; do
+            if node tools/check-live.mjs primary; then
+              node tools/npm-browser.mjs https://kern-artificial.dev
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

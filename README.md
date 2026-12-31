@@ -71,6 +71,10 @@ Erwartet werden drei bestandene Tests. `node tools/npm-browser.mjs` prüft die K
 
 Der [Paketstand](src/npm.json) enthält ausschließlich Name, Version, Commit und Integritätsangabe. Der Build benötigt keinen Netzzugriff. `npm run verify:npm` gleicht die Angaben mit der öffentlichen Registry und dem stabilen GitHub-Release ab. Das [Prüfskript](tools/npm-release.mjs) vergleicht den annotierten Tag und die Prüfsummen des npm-Archivs in beiden Diensten. `npm run sync:npm` übernimmt eine höhere, bestätigte Version. Aktualisiere anschließend die eingebettete Laufzeit mit dem zugehörigen Kern-Commit.
 
+Der [automatische Abgleich](.github/workflows/npm.yml) ist zweimal pro Stunde geplant und kann in GitHub Actions manuell gestartet werden. Ein neuer stabiler Release aktualisiert beide Sprachfassungen, Dokumentation, Playground, Beispiele und Editor. Vor dem Push prüft der Workflow die Dateien, die Browserbedienung und erneut die öffentliche Version. Danach prüft er das Deployment auf [kern-artificial.dev](https://kern-artificial.dev/). Bei unverändertem Paket erzeugt er keinen Commit. Ein manueller Lauf prüft in diesem Fall den kompletten Ablauf bis zum Push, ohne die Website auf einen älteren Quellstand zurückzusetzen.
+
+Bei abweichenden Versionsnummern oder Prüfsummen bleibt der letzte Stand online. Prüfe den fehlenden Release-Schritt im [Kern-Workflow](https://github.com/fabus961/kern/actions/workflows/verify.yml). Bei einem konkurrierenden Website-Push übernimmt der nächste Lauf den aktuellen Stand. Bei einer Störung nach dem Push prüfe das Hosting anhand des Website-Commits. Der separate Sites-Spiegel benötigt weiterhin seinen eigenen Build und die Veröffentlichung aus seiner Hosting-Kopie.
+
 ## Kern aktualisieren und prüfen
 
 Für die Werkzeuge genügt Node.js ab Version 20 mit npm. Zum Aktualisieren brauchst du zusätzlich eine saubere lokale Arbeitskopie von [Kern](https://github.com/fabus961/kern) unter `../kern`.
