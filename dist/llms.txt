@@ -1,11 +1,11 @@
 # Kern
 
-> Kern 1.3.0 is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
+> Kern 1.3.1 is an MIT-licensed programming language for typed dataflow graphs in JSON. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
 
 ## Start here
 
-- [npm · kern-graph 1.3.0](https://www.npmjs.com/package/kern-graph/v/1.3.0) · Node.js 20+ · `npm install kern-graph` · `npx kern --version`
-- [Release notes and packaged downloads](https://github.com/fabus961/kern/releases/tag/v1.3.0) · [Changelog](https://github.com/fabus961/kern/blob/451a57e71a7985ee7bcca49841461fc1bf79d3e7/CHANGELOG.md)
+- [npm · kern-graph 1.3.1](https://www.npmjs.com/package/kern-graph/v/1.3.1) · Node.js 20+ · `npm install kern-graph` · `npx kern --version`
+- [Release notes and packaged downloads](https://github.com/fabus961/kern/releases/tag/v1.3.1) · [Changelog](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/CHANGELOG.md)
 
 - [English overview and browser playground](https://kern-artificial.dev/en/)
 - [Deutsch und interaktiver Playground](https://kern-artificial.dev/)
@@ -27,23 +27,23 @@
 
 ## Reference for the version running here
 
-- [Repository at the exact revision](https://github.com/fabus961/kern/tree/119a19a3573d95161aa704b9c5c90f7261ac04d2)
+- [Repository at the exact revision](https://github.com/fabus961/kern/tree/f68c1a314a7012abe47332c44edda46d4d60f6c7)
 - [Program generation rules](https://kern-artificial.dev/kern/AI.md)
-- [JSON schema](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/kern.schema.json)
-- [Technical reference](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/ai/reference.md)
-- [Machine-readable model context](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/ai/context.json)
-- [Release notes](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/CHANGELOG.md)
-- [Offline editor guide](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/users/editor.md)
-- [Bytecode specification](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/BYTECODE.md)
-- [Interim evidence and open decisions, no new model or participant results](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/research-status.md)
-- [Pilot results, counterexample and assessment of practical use](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/research-review.md)
-- [Interview guide and synthetic controls, no interview results](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/needs.md)
-- [S2 scoring, isolated mock reads and complete attempt checks on synthetic cases](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/study-s2.md)
-- [Synthetic exercises with JavaScript, settings and Kern](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/rehearsals.md)
-- [Local review exercise, simulated assignments and scoring without participants](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/rehearsals.md#r-08--simulate-review-sessions)
-- [Six comparison arms, input bytes and fixed responses without model calls](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/rehearsals.md#r-09--rehearse-six-variants)
-- [Restart and interruption checks with synthetic attempts](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/rehearsals.md#resume-after-process-termination)
-- [Capacity and payback scenarios based on assumptions](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/rehearsals.md#r-10-and-r-11--capacity-and-operating-cost)
-- [Proposed evaluation and decision criteria](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/decisions/research-plan.md)
-- [Research tasks for each project role](https://github.com/fabus961/kern/blob/119a19a3573d95161aa704b9c5c90f7261ac04d2/docs/roles/README.md)
+- [JSON schema](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/kern.schema.json)
+- [Technical reference](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/ai/reference.md)
+- [Machine-readable model context](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/ai/context.json)
+- [Release notes](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/CHANGELOG.md)
+- [Offline editor guide](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/users/editor.md)
+- [Bytecode specification](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/BYTECODE.md)
+- [Interim evidence and open decisions, no new model or participant results](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/research-status.md)
+- [Pilot results, counterexample and assessment of practical use](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/research-review.md)
+- [Interview guide and synthetic controls, no interview results](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/needs.md)
+- [S2 scoring, isolated mock reads and complete attempt checks on synthetic cases](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/study-s2.md)
+- [Synthetic exercises with JavaScript, settings and Kern](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/rehearsals.md)
+- [Local review exercise, simulated assignments and scoring without participants](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/rehearsals.md#r-08--simulate-review-sessions)
+- [Six comparison arms, input bytes and fixed responses without model calls](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/rehearsals.md#r-09--rehearse-six-variants)
+- [Restart and interruption checks with synthetic attempts](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/rehearsals.md#resume-after-process-termination)
+- [Capacity and payback scenarios based on assumptions](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/rehearsals.md#r-10-and-r-11--capacity-and-operating-cost)
+- [Proposed evaluation and decision criteria](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/decisions/research-plan.md)
+- [Research tasks for each project role](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/docs/roles/README.md)
 - [Limitations and research questions](https://github.com/fabus961/kern/blob/main/ROADMAP.md)

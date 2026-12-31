@@ -4,7 +4,7 @@
 
 ![Kern on Ink and on Chalk](../../dist/assets/brand/lockups.svg)
 
-The mark combines a vertical line, an angle pointing left, and a single dot. Together they form the K. The dot provides a visible location for a single calculation in the graph. It remains even in the smallest character.
+The mark combines a vertical line, an angle pointing left, and a single dot. Together they form the K. The dot provides a visible location for a single calculation in the graph. Keep it visible even at the smallest size.
 
 ## Which file fits?
 
@@ -21,27 +21,27 @@ The mark combines a vertical line, an angle pointing left, and a single dot. Tog
 
 ## Geometry
 
-![The Kern character has four units of height and one unit of clearance per side.](../../dist/assets/brand/construction.svg)
+![The Kern mark has four units of height and one unit of clearance per side.](../../dist/assets/brand/construction.svg)
 
-The mark area measures 40 × 40 units. Define **x as one quarter of this height**. Keep at least x clear around the entire visible combination of text, cut edges, logos, and controls. This free space lies outside the exported logo.
+The mark area measures 40 × 40 units. Define **x as one quarter of this height**. Keep text, trim edges, other logos and controls at least x away from the entire visible logo. This free space lies outside the exported logo.
 
-| Use case | File size on the area | Clearance per side |
+| Use case | Rendered size | Clearance per side |
 | --- | --- | --- |
-| Single character | 20 × 20 px, regular minimum size | 5 px |
-| Single character in a strip | 32 × 32 px | 8 px |
+| Mark | 20 × 20 px, regular minimum size | 5 px |
+| Mark in a strip | 32 × 32 px | 8 px |
 | Full logo | 96 px wide, regular minimum size | Round up to 8 px |
 | Full logo | 248 × 80 px | 20 px |
 
 An exception is the Favicon in the browser bar, which must still be recognizable at 16 px. For the Avatar, the distance from the edge is already accounted for. Upload the square fully and check the round preview.
 
-The combination has a character area of 124 × 40. The text follows Manrope 800 with tight tracking. The vector files contain letters as paths and do not require an installed font. The mark in the responsive navigation stands next to real text. For print and external layouts, use the approved export.
+The full logo occupies a 124 × 40 unit area. The text follows Manrope 800 with tight tracking. The vector files contain letters as paths and do not require an installed font. The mark in the responsive navigation stands next to real text. For print and external layouts, use the approved export.
 
 ## Typical Errors and Their Correction
 
 | Finding | Correction |
 | --- | --- |
 | The dot merges with the angle. | Choose a larger output and export directly as SVG. |
-| The Mint disappears on white. | Switch to the light variant with Pine. |
+| Mint disappears on white. | Switch to the light variant with Pine. |
 | A wide logo was forced into a square profile field. | Use the Avatar with its own area. |
 | The mark appears distorted or has shadows or gradients. | Restore its proportions and remove the effects. |
 | Two logos stand directly side by side. | Plan a protected area for each and name their relationship in the text. |

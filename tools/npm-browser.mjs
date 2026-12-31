@@ -52,6 +52,10 @@ for (const engine of [chromium, firefox]) {
       )
       assert.equal(await page.locator('.package-links a').first().getAttribute('href'), links.release)
       assert.equal(await page.locator('.package-links a').nth(1).getAttribute('href'), links.changes)
+      assert.equal(
+        await page.locator('.package-links a').nth(2).getAttribute('href'),
+        'https://github.com/fabus961/kern/tree/v' + links.version + '#javascript-api',
+      )
       for (const width of [1440, 980, 840, 768, 416, 375, 320]) {
         await page.setViewportSize({ width, height: 800 })
         assert.ok(
@@ -91,7 +95,7 @@ for (const engine of [chromium, firefox]) {
         origin +
         ' · kern-graph@' +
         links.version +
-        ' · DE/EN · 320–1440 px · copy + fallback',
+        ' · DE/EN · 320–1920 px · tagline, links, copy + fallback',
     )
   } finally {
     await browser.close()

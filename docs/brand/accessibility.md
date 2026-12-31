@@ -39,28 +39,28 @@ Start with the [German homepage](../../dist/index.html) via a local web server. 
 | Reload, Tab, then press Enter | **To Content** becomes visible and leads past the header to the main content. |
 | Open menu with keyboard at 390 px width | The switch reports the expanded state. Focus jumps to the first navigation link. Tab moves to the next entries. Escape closes the menu and sets focus back to the switch. |
 | Move through the playground with Tab and Shift+Tab | Focus stays visible. Select the example and view with Space or Enter. The selected button is clearly marked. |
-| Select **Trace**, then switch to the source area | Arrow or image keys move content within the focused area. Tab moves focus out again. The focus frame remains visible at the edges. |
+| Select **Trace**, then switch to the source area | Arrow keys or Page Up and Page Down move content within the focused area. Tab moves focus out again. The focus frame remains visible at the edges. |
 | Set 50 MB, press right arrow on the slider | Field and slider show 51. The result displays six parts. Focus remains on the slider. |
-| Enter `9,,11` in **Batch**, then `9,10,11` | A correction notice and `aria-invalid="true"` appear first. Then the state reverts and the sum is four. |
+| Enter `9,,11` in **File batch**, then `9,10,11` | A correction notice and `aria-invalid="true"` appear first. Then the state reverts and the sum is four. |
 | Activate both patch variants | "Rejected" and "Accepted" explain the effect in words. Plus and minus distinguish the two code lines. |
 | Expand a question under FAQ and close it again | The heading and open state are accessible. Focus remains on the question. |
 | Open **Operations**, search for `gt`, and press Enter | Focus reaches the `gt` heading. At 390 px, searching via **Select Operation** opens. A language switch preserves `gt`. |
 | Set Divisor to 0 in `div`, then to 2 | The field reports the error. After correction, the result for 51 is `25.5`. **Reset** restores the first test case. |
-| Select the test case with `fold` in `[]` and open **Program** | The result is 50. The source area can be read via keyboard. The copy button names the program even in narrow views. |
+| Select the `[]` test case for `fold` and open **Program** | The result is 50. The source area can be read via keyboard. The copy button names the program even in narrow views. |
 
-| Visible keyboard focus has a 2 px strong mint outline with 4 px spacing. In the source area and code blocks of reading pages, the outline is inside with `outline-offset: -3px`. Check at transitions between 840 and 841 px width whether an open menu closes when switching layouts. |
+Visible keyboard focus has a 2 px mint outline with 4 px spacing. In the source area and code blocks of reading pages, the outline is inside with `outline-offset: -3px`. Check at transitions between 840 and 841 px width whether an open menu closes when switching layouts.
 
-| Check additionally with a screen reader. The number field needs visible name and hint from `aria-describedby`. Live areas for result and patch evaluation use `aria-live="polite"`. Watch for outdated announcements during fast typing. Copy confirmation appears via `role="status"`. If clipboard access is denied, selection should remain copyable after the message with Ctrl+C or ⌘C. |
+Repeat the checks with a screen reader. The number field needs a visible label and a hint from `aria-describedby`. Live areas for result and patch evaluation use `aria-live="polite"`. Watch for outdated announcements during fast typing. Copy confirmation appears via `role="status"`. If clipboard access is denied, selection should remain copyable after the message with Ctrl+C or ⌘C.
 
-| Select **Continue in editor** at 51 MB. Verify that six blocks appear. Change inputs, press Escape, and check focus on the triggering link. On reopening, changes must be preserved. In an open patch preview, the first Escape only closes the preview. English operation starts with **Continue in editor**. |
+Select **Continue in editor** at 51 MB. Verify that six blocks appear. Change inputs, press Escape, and check focus on the triggering link. On reopening, changes must be preserved. In an open patch preview, the first Escape only closes the preview.
 
-| Open Editor and replace program with a single opening brace. After **Run**, speech output should name error position once. Status line keeps text visible. Use Tab and Enter to reach error location. Then restore valid program and check if status line announces successful runs. |
+Open the editor and replace the program with a single opening brace. After **Run**, the screen reader should announce the error position once. The status line keeps the message visible. Use Tab and Enter to reach the error location. Restore a valid program and check that the status line announces successful runs.
 
 ## Zoom and reduced motion
 
-| 1. Start at 1280 px window width and 100 % browser zoom. Repeat sequence with 200 % and 400 %. Additionally check a view width of 320 CSS pixels. Verify actual available space in the browser. |
-| 2. Check long terms, menu, error messages, npm commands, and buttons at narrow widths. Page should remain operable without horizontal scrolling. Long code lines may scroll within their own area. Verify that sticky header frees target and keyboard focus. |
+1. Start at 1280 px window width and 100 % browser zoom. Repeat sequence with 200 % and 400 %. Additionally check a view width of 320 CSS pixels. Verify actual available space in the browser.
+2. Check long terms, menu, error messages, npm commands, and buttons at narrow widths. Page should remain operable without horizontal scrolling. Long code lines may scroll within their own area. Ensure the sticky header keeps the target and keyboard focus visible.
 3. Enable reduced motion in the system or browser emulation. At `prefers-reduced-motion: reduce`, scrolling is direct and transitions are disabled. The pulsing lights of the theme start only at `no-preference`. There, the loops last 5 seconds for the theme and 3.2 seconds for the markers.
 4. Check both language versions without JavaScript. Instructions and FAQ remain readable. A note explains why the interactive Playground is missing.
 
-Keep browser, operating system, language, zoom, window width, assistive technology used, and the first failing step fixed when deviations occur. The calculated color values and this test plan do not replace a full test with assistive technologies nor a conformance assessment.
+Record the browser, operating system, language, zoom, window width, assistive technology and first failing step. Contrast calculations and these checks alone cannot establish accessibility conformance.
