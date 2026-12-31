@@ -33,6 +33,9 @@ test('The public report distinguishes model tokens, simulated decisions and byte
     assert.match(report, /decisions\/rehearsals\.md/)
     assert.match(report, /36 Monaten.*7,2 Monaten.*zwölf Monaten|36 months.*7\.2 months.*12-month limit/)
     assert.match(report, /fiktives Rechenbeispiel|hypothetical example/)
+    assert.match(report, /50 von 100 Simulationen|50 of 100 simulations/)
+    assert.match(report, /tatsächlich Tokens spart, bleibt offen|Actual token savings remain unknown/)
+    assert.match(report, /#r-13--precision-simulation/)
     assert.match(report, /Erhebung ist geschlossen|Data collection is closed/)
     assert.doesNotMatch(report, /\/api\/research\//)
   }
