@@ -4,8 +4,8 @@
 
 ## Start here
 
-- [npm · kern-graph 1.3.1](https://www.npmjs.com/package/kern-graph/v/1.3.1) · Node.js 20+ · `npm install kern-graph` · `npx kern --version`
-- [Release notes and packaged downloads](https://github.com/fabus961/kern/releases/tag/v1.3.1) · [Changelog](https://github.com/fabus961/kern/blob/f68c1a314a7012abe47332c44edda46d4d60f6c7/CHANGELOG.md)
+- [npm · kern-graph 1.4.0](https://www.npmjs.com/package/kern-graph/v/1.4.0) · Node.js 20+ · `npm install kern-graph` · `npx kern --version`
+- [Release notes and packaged downloads](https://github.com/fabus961/kern/releases/tag/v1.4.0) · [Changelog](https://github.com/fabus961/kern/blob/886a3ebb8b5f9d838bdbdbaaf253e6676db24d86/CHANGELOG.md)
 
 - [English overview and browser playground](https://kern-artificial.dev/en/)
 - [Deutsch und interaktiver Playground](https://kern-artificial.dev/)
