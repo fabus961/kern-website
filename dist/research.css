@@ -179,3 +179,50 @@
     font-size: 14px;
   }
 }
+
+.subpage .evidence {
+  margin: 2rem 0;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--rim);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.evidence figcaption {
+  color: var(--mint);
+  font: 500 14px/1.6 var(--mono);
+}
+.evidence div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.3rem;
+}
+.evidence strong {
+  font-family: var(--mono);
+}
+.evidence meter {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 3px;
+  background: #24312d;
+}
+.evidence meter::-webkit-meter-bar {
+  background: #24312d;
+  border: none;
+  height: 12px;
+  border-radius: 3px;
+}
+.evidence meter::-webkit-meter-optimum-value {
+  background: var(--mint);
+}
+.evidence meter::-moz-meter-bar {
+  background: var(--mint);
+}
+.subpage main:has(.evidence) h3 {
+  margin-top: 2rem;
+  font-size: 1.35rem;
+}

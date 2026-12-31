@@ -176,6 +176,7 @@ output(
 - [Operation reference with runnable examples](${origin}/en/operations/)
 - [Alle Operationen mit Beispielen](${origin}/operationen/)
 
+- [Pilot findings and synthetic review checks](${origin}/en/research/#results)
 - [Research and local previews](${origin}/en/research/)
 - [Forschung und lokale Vorschauen](${origin}/forschung/)
 

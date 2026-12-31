@@ -77,6 +77,17 @@ export function research(page) {
     <p>${link('privacy')} · ${doc('research-service', t('Plan für die Erhebung', 'Data collection plan (German)'))}</p>
     <h2 id="results">${t('Was wissen wir schon?', 'What do we know so far?')}</h2>
     <p>${t('Im Pilotversuch löste dasselbe Modell mit JavaScript und mit Kern jeweils drei von vier Änderungen. Es löste unterschiedliche Aufgaben. Ob Menschen besser prüfen, ist weiterhin offen.', 'In the pilot, the same model solved three of four changes in each language, but it solved different tasks. We still do not know whether people review changes more accurately.')}</p>
+    <figure class="evidence">
+      <figcaption>${t('P1 · Tokens für vier Änderungen','P1 · Tokens for four changes')}</figcaption>
+      <div><span>JavaScript</span><strong>409</strong></div><meter value="409" min="0" max="1000" aria-label="JavaScript · 409 Tokens">409</meter>
+      <div><span>${t('Kern mit vorgegebenem Ausschnitt','Kern with a preselected slice')}</span><strong>983</strong></div><meter value="983" min="0" max="1000" aria-label="Kern · 983 Tokens">983</meter>
+    </figure>
+    <p>${t('Diese beiden Varianten gehören zu 24 Modellversuchen. Die Suche nach dem Ausschnitt ist hier noch nicht eingerechnet. Aus dieser kleinen Stichprobe lässt sich keine allgemeine Ersparnis ableiten.','These two variants were part of 24 model runs. Finding the slice is not included. This small sample does not establish a general saving.')} ${doc('research-review',t('Pilotversuch nachlesen','Read about the pilot (German)'))}</p>
+    <h3>${t('Was die technischen Proben zeigen','What the technical checks show')}</h3>
+    <p>${t('Für zwei erfundene Arbeitsabläufe genügten vorhandene Einstellungen. Bei der Suche brauchte Variante F 870 Eingabebytes gegenüber 821 bei B. Die Antworten waren vorbereitet. Bytes messen hier die Textmenge, keine Modellkosten.','Existing settings sufficed for two fictional workflows. In the search exercise, variant F needed 870 input bytes and B needed 821. The responses were prepared in advance. Bytes measure text size here, not model cost.')} ${doc('rehearsals',t('Übungen wiederholen','Repeat the exercises (German)'))}</p>
+    <p>${t('Im lokalen Browsertest gaben acht simulierte Plätze jede Änderung frei. Die Auswertung erkannte acht kritische Fehlfreigaben mit Kern. Nach einem Widerruf fehlten acht von 64 Entscheidungen. Der Bericht ließ das Ergebnis daraufhin offen.','In the local browser test, eight simulated participants accepted every change. Scoring caught eight critical false approvals with Kern. A withdrawal removed eight of 64 decisions and the report then withheld the result.')}</p>
+    <h3>${t('Welche Daten fehlen?','What evidence is missing?')}</h3>
+    <p>${t('Zuerst fehlen fünf freiwillige Gespräche aus mindestens zwei Teams. Erst bei einem wiederkehrenden Problem folgt die Prüfung mit acht Personen und neuen Aufgaben. Die Erhebung ist geschlossen.','We still need five voluntary interviews across at least two teams. A review with eight people and fresh tasks depends on identifying a recurring problem. Data collection is closed.')}</p>
     <p>${doc('research-status', t('Befunde und Grenzen', 'Findings and limitations (German)'))} · ${doc('research-plan', t('Prüfplan', 'Study plan (German)'))}</p>`
     )
   }

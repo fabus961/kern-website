@@ -13,7 +13,15 @@ for (const engine of [chromium, firefox]) {
     const errors = []
     page.on('pageerror', (err) => errors.push(err.message))
     page.on('request', (req) => {
-      if (req.method() !== 'GET' || req.url().includes('/api/research/')) errors.push(req.method())
+      const target = new URL(req.url())
+      const home = ['/', '/en/'].includes(new URL(page.url()).pathname)
+      // The Sites mirror challenges the home page. Never exempt requests inside an exercise.
+      const edge =
+        home &&
+        target.origin === 'https://kern-graph.fabus961.chatgpt.site' &&
+        target.pathname.startsWith('/cdn-cgi/challenge-platform/')
+      if (!edge && (req.method() !== 'GET' || target.pathname.includes('/api/research/')))
+        errors.push(req.method() + ' ' + target.pathname.split('/').slice(0, 3).join('/'))
     })
     const open = async (path) => {
       const r = await page.goto(url + path)
