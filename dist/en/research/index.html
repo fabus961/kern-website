@@ -65,7 +65,7 @@
     <a class="route" href="/en/research/study/"><span>02</span><div><strong>Review changes</strong><small>Compare a boundary in code and in Kern</small></div><b aria-hidden="true">↗</b></a>
     <a class="route" href="/en/research/feedback/"><span>03</span><div><strong>Feedback on Kern</strong><small>Identify a difficulty when trying Kern</small></div><b aria-hidden="true">↗</b></a>
     </div>
-    <p><a href="https://research.kern-artificial.dev/en/">Study site</a> · <a href="/en/research/privacy/">Privacy and withdrawal</a> · <a href="https://github.com/fabus961/kern/blob/5fec5be2ce75901add8bd7066f862fa22411d203/docs/decisions/research-service.md">Data collection plan</a></p>
+    <p><a href="https://research.kern-artificial.dev/en/">Study site</a> · <a href="/en/research/privacy/">Privacy and withdrawal</a> · <a href="https://github.com/fabus961/kern/blob/9b2f378154a0ffc1636da99e54246d5c5aac1506/docs/decisions/research-service.md">Data collection plan</a></p>
     <h2 id="results">What do we know so far?</h2>
     <p>In the pilot, the same model solved three of four changes in each language, but it solved different tasks. We still do not know whether people review changes more accurately.</p>
     <figure class="evidence">
@@ -73,13 +73,14 @@
       <div><span>JavaScript</span><strong>409</strong></div><meter value="409" min="0" max="1000" aria-label="JavaScript · 409 Tokens">409</meter>
       <div><span>Kern with a preselected slice</span><strong>983</strong></div><meter value="983" min="0" max="1000" aria-label="Kern · 983 Tokens">983</meter>
     </figure>
-    <p>These two variants were part of 24 model runs. Finding the slice is not included. This small sample does not establish a general saving. <a href="https://github.com/fabus961/kern/blob/5fec5be2ce75901add8bd7066f862fa22411d203/docs/decisions/research-review.md">Read about the pilot</a></p>
+    <p>These two variants were part of 24 model runs. Finding the slice is not included. This small sample does not establish a general saving. <a href="https://github.com/fabus961/kern/blob/9b2f378154a0ffc1636da99e54246d5c5aac1506/docs/decisions/research-review.md">Read about the pilot</a></p>
     <h3>What the technical checks show</h3>
-    <p>Existing settings sufficed for two fictional workflows. In the search exercise, variant F needed 870 input bytes and B needed 821. The responses were prepared in advance. Bytes measure text size here, not model cost. <a href="https://github.com/fabus961/kern/blob/5fec5be2ce75901add8bd7066f862fa22411d203/docs/decisions/rehearsals.md">Repeat the exercises</a></p>
+    <p>Existing settings sufficed for two fictional workflows. In the search exercise, variant F needed 870 input bytes and B needed 821. The responses were prepared in advance. Bytes measure text size here, not model cost. <a href="https://github.com/fabus961/kern/blob/9b2f378154a0ffc1636da99e54246d5c5aac1506/docs/decisions/rehearsals.md">Repeat the exercises</a></p>
     <p>In the local browser test, eight simulated participants accepted every change. Scoring caught eight critical false approvals with Kern. A withdrawal removed eight of 64 decisions and the report then withheld the result.</p>
+    <p>The local rehearsal used Node.js 26 and a fresh MySQL 26.10 database. Recovery excluded a withdrawn case and an expired case. Recovery at the hosting provider still needs a separate check. <a href="https://github.com/fabus961/kern/blob/9b2f378154a0ffc1636da99e54246d5c5aac1506/docs/decisions/research-service.md">Operations and launch checks</a></p>
     <h3>What evidence is missing?</h3>
     <p>We still need five voluntary interviews across at least two teams. A review with eight people and fresh tasks depends on identifying a recurring problem. Data collection is closed.</p>
-    <p><a href="https://github.com/fabus961/kern/blob/5fec5be2ce75901add8bd7066f862fa22411d203/docs/decisions/research-status.md">Findings and limitations</a> · <a href="https://github.com/fabus961/kern/blob/5fec5be2ce75901add8bd7066f862fa22411d203/docs/decisions/research-plan.md">Study plan</a></p>
+    <p><a href="https://github.com/fabus961/kern/blob/9b2f378154a0ffc1636da99e54246d5c5aac1506/docs/decisions/research-status.md">Findings and limitations</a> · <a href="https://github.com/fabus961/kern/blob/9b2f378154a0ffc1636da99e54246d5c5aac1506/docs/decisions/research-plan.md">Study plan</a></p>
 <a class="btn" href="/en/">Back to Kern</a>
 </main>
 <footer><div class="wrap">
