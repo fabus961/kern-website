@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { checkMap, checkLedgerPage } from '../tools/check-live.mjs'
 import { pages, origin, imprint, primary, mirror } from '../tools/metadata.mjs'
-import { commit, version } from '../dist/kern/data.js'
+import { commit, version, ledgerCommit } from '../dist/kern/data.js'
 import { test as check, run, patch } from '../dist/kern/kern.js'
 const file = (path) =>
   new URL(
@@ -146,6 +146,7 @@ test('The live Ledger check rejects stale guides, missing actions and incomplete
     const html = read(route)
     checkLedgerPage(html)
     assert.throws(() => checkLedgerPage(html.replaceAll(commit, 'stale')), /Ledger/)
+    assert.throws(() => checkLedgerPage(html.replaceAll(ledgerCommit, 'stale')), /Ledger/)
     assert.throws(() => checkLedgerPage(html.replace('id="ledger-editor"', '')), /Ledger/)
   }
   checkLedgerPage(read('/editor'), true)

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { npmRelease } from './npm-release.mjs'
 import { pathToFileURL } from 'node:url'
 import { primary, mirror, pages } from './metadata.mjs'
-import { commit } from '../dist/kern/data.js'
+import { commit, ledgerCommit } from '../dist/kern/data.js'
 
 // Only read the two configured hosts. Never follow a URL obtained from a remote sitemap.
 export function checkMap(host, xml, robots) {
@@ -18,7 +18,8 @@ export function checkMap(host, xml, robots) {
 export function checkLedgerPage(html, editor = false) {
   const markers = editor
     ? ['id="ledger"', 'ledgerStart', 'ledgerExport', 'ledgerRestore']
-    : ['id="ledger"', 'id="ledger-editor"', 'id="vault"', 'id="vault-standard"', '/blob/' + commit + '/docs/users/ledger.md']
+    : ['id="ledger"', 'id="ledger-editor"', 'id="vault"', 'id="vault-standard"', 'id="ledger-source"', 'src="/app.js?rev=' + commit + '"',
+      ...['ledger', 'vault'].map(name => '/kern-ledger/blob/' + ledgerCommit + '/docs/users/' + name + '.md')]
   for (const marker of markers) assert.ok(html.includes(marker), 'Missing Ledger marker ' + marker)
 }
 

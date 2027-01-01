@@ -157,7 +157,7 @@
           <li><b data-en="Active after review">Nach der Prüfung aktiv</b><code id="ledger-current"></code></li>
         </ol>
         <p data-en="This example saves nothing. To detect a replaced history, keep a signed checkpoint separately.">Dieses Beispiel speichert nichts. Um einen ausgetauschten Verlauf zu erkennen, bewahre einen signierten Prüfpunkt separat auf.</p>
-        <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/users/ledger.md" data-en="CLI, backups and signatures →">CLI, Sicherungen und Signaturen →</a>
+        <a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/ledger.md" data-en="CLI, backups and signatures →">CLI, Sicherungen und Signaturen →</a>
       </div>
     </div></section>
 
@@ -167,7 +167,7 @@
         <h2 data-en="How much does a year of history cost?">Was kostet ein Jahr Verlauf?</h2>
         <p data-en="Bundle changes into signed, encrypted archives. With S3 Object Lock, the CLI can protect each version from deletion until a date you approve. A receipt lets you retrieve that exact version.">Fasse Änderungen in signierten, verschlüsselten Archiven zusammen. Mit S3 Object Lock kann die CLI jede Version bis zu deinem Stichtag vor dem Löschen schützen. Mit dem Beleg holst du genau diese Version zurück.</p>
         <p data-en="Try 30 days instead of 365. Glacier Instant Retrieval bills at least 90 days and 128 KiB per archive. Bundling small changes can save space and requests.">Teste 30 statt 365 Tage. Bei Glacier Instant Retrieval zahlst du pro Archiv für mindestens 90 Tage und 128 KiB. Wenn du kleine Änderungen bündelst, kannst du Speicher und Anfragen sparen.</p>
-        <div class="actions"><a class="btn" href="https://github.com/fabus961/kern/blob/{{commit}}/docs/users/vault.md" data-en="Plan and recover an archive →">Archiv planen und wiederherstellen →</a></div>
+        <div class="actions"><a class="btn" href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/vault.md" data-en="Plan and recover an archive →">Archiv planen und wiederherstellen →</a></div>
       </div>
       <div class="patch-demo vault-demo">
         <div class="patch-title"><svg><use href="#console"/></svg>kern ledger vault plan</div>
@@ -238,9 +238,10 @@
       <div class="eyebrow">Roadmap</div>
       <h2 data-en="Where does Kern help?">Wann hilft Kern?</h2>
       <p><span data-en="Can you spot a faulty change more quickly with Kern? Our first 24 model runs leave that question open. So far, we have tested the scoring with 64 simulated decisions.">Entdeckst du eine falsche Änderung mit Kern schneller? Die ersten 24 Modellläufe lassen diese Frage offen. Die Auswertung haben wir bisher mit 64 simulierten Entscheidungen geprüft.</span> <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-status.md" data-en="Findings so far">Zum Zwischenstand</a></p>
-      <p><a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/users/vault.md" data-en="Ledger Vault · Cost, retention and recovery">Ledger Vault · Kosten, Aufbewahrung und Wiederherstellung</a></p>
-      <p><a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/ledger-assurance.md" data-en="Ledger · Security checks and scope">Ledger · Sicherheitsprüfungen und Grenzen</a></p>
-      <p><a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/ADR-008-ledger.md" data-en="Kern Ledger · Design and limits">Kern Ledger · Aufbau und Grenzen</a></p>
+      <p><a id="ledger-source" href="https://github.com/fabus961/kern-ledger" data-en="Kern Ledger · Source and tests on GitHub">Kern Ledger · Quellcode und Tests auf GitHub</a></p>
+      <p><a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/vault.md" data-en="Ledger Vault · Cost, retention and recovery">Ledger Vault · Kosten, Aufbewahrung und Wiederherstellung</a></p>
+      <p><a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/decisions/ledger-assurance.md" data-en="Ledger · Security checks and scope">Ledger · Sicherheitsprüfungen und Grenzen</a></p>
+      <p><a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/decisions/ADR-008-ledger.md" data-en="Kern Ledger · Design and limits">Kern Ledger · Aufbau und Grenzen</a></p>
       <p class="study-links"><a href="{{review}}" data-en="Try a review">Prüfübung starten</a> · <a href="/kern/review.txt?rev={{commit}}" download="Kern-Review.html" data-en="Save offline">Offline speichern</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/needs.md" data-en="Interview guide">Gesprächsleitfaden</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-plan.md" data-en="Study plan">Prüfplan</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-service.md" data-en="Data collection plan">Erhebungsplan</a></p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span data-en="View roadmap">Zur Roadmap</span></a>

@@ -1,4 +1,5 @@
 // Bundle a pinned, clean Kern checkout. No network request or package installation.
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -14,6 +15,11 @@ if (git('status', '--porcelain', '--untracked-files=no'))
 const commit = git('rev-parse', 'HEAD')
 const pkg = JSON.parse(read('package.json'))
 assert.equal(pkg.license, 'MIT')
+const ledger = JSON.parse(read('tools/ledger.lock.json'))
+assert.equal(ledger.repository, 'https://github.com/fabus961/kern-ledger')
+assert.match(ledger.commit, /^[a-f0-9]{40}$/)
+const costModule = read('src/vault-cost.mjs')
+assert.equal(createHash('sha256').update(costModule).digest('hex'), ledger.sha256['src/vault-cost.mjs'])
 const { test, run, parse, load, compile } = await import(pathToFileURL(join(dir, 'src/kern.mjs')))
 const samples = {}
 const lessons = parse(read('web/lessons.json'))
@@ -39,7 +45,7 @@ if (git('ls-files', '--', 'examples/operations.json')) {
 }
 mkdirSync(join(root, 'dist/kern'), { recursive: true })
 put('kern/kern.js', read('src/kern.mjs').replace("'./codec.mjs'", "'./codec.js'"))
-put('kern/vault-cost.js', read('src/vault-cost.mjs'))
+put('kern/vault-cost.js', costModule)
 put('kern/codec.js', read('src/codec.mjs'))
 put('kern/LICENSE.txt', read('LICENSE'))
 put(
@@ -48,6 +54,8 @@ put(
     JSON.stringify(pkg.version) +
     ';\nexport const commit=' +
     JSON.stringify(commit) +
+    ';\nexport const ledgerCommit=' +
+    JSON.stringify(ledger.commit) +
     ';\nexport const samples=' +
     JSON.stringify(samples, null, 2) +
     ';\n',

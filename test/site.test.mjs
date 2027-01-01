@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { samples, version, commit } from '../dist/kern/data.js'
+import { samples, version, commit, ledgerCommit } from '../dist/kern/data.js'
 import * as Kern from '../dist/kern/kern.js'
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url))
@@ -216,7 +216,11 @@ test('Ledger connects the patch demo to the pinned manual and opt-in editor',()=
     const html=read(file)
     assert.ok(html.includes('id="ledger"'))
     assert.ok(html.includes(title))
-    assert.ok(html.includes('/blob/'+commit+'/docs/users/ledger.md'))
+    assert.match(ledgerCommit, /^[0-9a-f]{40}$/)
+    assert.ok(html.includes('href="https://github.com/fabus961/kern-ledger"'))
+    for (const doc of ['users/ledger', 'users/vault', 'decisions/ledger-assurance', 'decisions/ADR-008-ledger'])
+      assert.ok(html.includes('/kern-ledger/blob/' + ledgerCommit + '/docs/' + doc + '.md'))
+    assert.ok(read('llms.txt').includes('/kern-ledger/tree/' + ledgerCommit))
     assert.ok(html.includes('id="ledger-editor"'))
   }
   assert.ok(read('editor.html').includes('ledgerStart'))

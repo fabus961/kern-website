@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join, dirname } from 'node:path'
-import { version, commit } from '../dist/kern/data.js'
+import { version, commit, ledgerCommit } from '../dist/kern/data.js'
 import { origin, pages, metadata, imprint, repo, editorPage, editorPath } from './metadata.mjs'
 import { operations } from './operations.mjs'
 import { guide } from './guide.mjs'
@@ -142,6 +142,7 @@ for (const page of [...pages, ...trials]) {
           .replaceAll('{{releaseUrl}}', npm.release)
           .replaceAll('{{changesUrl}}', npm.changes)
           .replaceAll('{{commit}}', commit)
+          .replaceAll('{{ledgerCommit}}', ledgerCommit)
           .replace('{{faq}}', faq(en))
           .replaceAll('{{learn}}', en ? '/en/learn/' : '/lernen/')
       : page.trial || page.kind === 'research'
@@ -204,8 +205,9 @@ output(
 - [Technical reference](${repo}/blob/${commit}/docs/ai/reference.md)
 - [Machine-readable model context](${repo}/blob/${commit}/docs/ai/context.json)
 - [Release notes](${repo}/blob/${commit}/CHANGELOG.md)
-- [Ledger Vault, costs and pinned recovery](${repo}/blob/${commit}/docs/users/vault.md)
-- [Kern Ledger and signed backups](${repo}/blob/${commit}/docs/users/ledger.md)
+- [Kern Ledger source and tests](https://github.com/fabus961/kern-ledger/tree/${ledgerCommit})
+- [Ledger Vault, costs and pinned recovery](https://github.com/fabus961/kern-ledger/blob/${ledgerCommit}/docs/users/vault.md)
+- [Kern Ledger and signed backups](https://github.com/fabus961/kern-ledger/blob/${ledgerCommit}/docs/users/ledger.md)
 - [Offline editor guide](${repo}/blob/${commit}/docs/users/editor.md)
 - [Bytecode specification](${repo}/blob/${commit}/BYTECODE.md)
 - [Interim evidence and open decisions, no new model or participant results](${repo}/blob/${commit}/docs/decisions/research-status.md)
