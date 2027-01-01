@@ -3,7 +3,7 @@ import { version } from '../dist/kern/data.js'
 
 export const primary = 'https://kern-artificial.dev'
 export const mirror = 'https://kern-graph.fabus961.chatgpt.site'
-const sites = existsSync(new URL('../.openai/hosting.json', import.meta.url))
+const sites = process.env.KERN_SITE_TARGET === 'sites' || existsSync(new URL('../.openai/hosting.json', import.meta.url))
 export const origin = sites ? mirror : primary
 export const editorPath = sites ? '/editor' : '/editor.html'
 export const repo = 'https://github.com/fabus961/kern'

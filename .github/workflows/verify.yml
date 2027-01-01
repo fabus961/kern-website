@@ -125,3 +125,33 @@ jobs:
             if test "$attempt" != 3; then sleep 30; fi
           done
           exit 1
+
+  mirror:
+    name: Publish the tested main revision to the Sites mirror
+    needs: [verify, editor, exports]
+    if: github.repository == 'fabus961/kern-website' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency:
+      group: kern-sites-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      KERN_SITE_TARGET: sites
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Rebuild the mirror metadata without operator data
+        run: |
+          npm run build
+          npm run verify
+          python3 tools/kit.py --check
+      - name: Publish one complete bundle and verify the live routes
+        run: node tools/mirror/publish.mjs

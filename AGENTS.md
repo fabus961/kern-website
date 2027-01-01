@@ -8,3 +8,5 @@
 - Follow the [export guide](docs/brand/maintenance.md). Copy a changed banner to the matching Kern or Kern Ledger README. Inspect generated graphics, the PDF and the result on desktop and mobile.
 - Run `npm run build`, `npm run verify` and `python3 tools/kit.py --check`. Review the generated diff. Test browser changes on both language routes. Check each published domain with its own build and sitemap.
 - Keep `operator.private.json` and the generated imprint out of public Git history, archives and downloads. Never connect the static preview to participant data.
+
+- Main pushes publish to the [Sites mirror](README.md#automatic-sites-mirror) after verification. Keep the primary build in Git. Do not copy the private hosting checkout, operator page or verification file to GitHub. Coordinate receiver changes with the private Worker deployment.
