@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { candidate, editorRevision, npmRelease, releaseHeaders } from '../tools/npm-release.mjs'
+import { candidate, editorRevision, npmRelease, releaseHeaders, releaseLabel, securityRelease } from '../tools/npm-release.mjs'
 
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 const current = JSON.parse(read('src/npm.json'))
@@ -142,5 +142,36 @@ test('Each product keeps its own demo, command, repository and release metadata 
         assert.ok(article.includes(text), file + ' · ' + text)
       assert.equal(page.split('<code>npm install ' + pin.name + '</code>').length - 1, 2)
     }
+  }
+})
+
+test('Security labels require matching notes and a shipped pin for the current package', () => {
+  for (const name of ['kern-graph', 'kern-ledger']) {
+    const target = repo + (name === 'kern-ledger' ? '-ledger' : '')
+    const manifest = { name, version: '1.9.4', dependencies: { '@scope/runtime': '2.0.4' } }
+    const advisory = 'GHSA-2345-6789-cfgh'
+    const note = '## 1.9.4 · Security update\n\n- Updated the runtime dependency `@scope/runtime` from 2.0.3 to 2.0.4 to address [' +
+      advisory + '](https://github.com/advisories/' + advisory + ') ([Dependabot #14](' + target + '/pull/14)).'
+    const footer = '\n\n[Full changelog](' + target + '/blob/v1.9.4/CHANGELOG.md)\n'
+    const remote = { ...release, html_url: target + '/releases/tag/v1.9.4', body: note + footer }
+    const archive = '# Changelog\n\n' + note + '\n\n## 1.9.3 · Fix\n\n- Earlier\n'
+    const security = securityRelease(manifest, archive, remote)
+    assert.ok(security)
+    assert.throws(() => securityRelease(manifest, archive, { ...remote, body: 'Different notes' }))
+    assert.throws(() => securityRelease({ ...manifest, dependencies: {} }, archive, remote))
+    for (const broken of [note.replace('/pull/14', '/pull/19'), note.replace(' ([Dependabot', ', [bad](https://example.org) ([Dependabot'), note.replace('github.com/advisories', 'example.org'), '## 1.9.4 · Security update\n\n- No evidence']) {
+      assert.throws(() => securityRelease(manifest, broken, { ...remote, body: broken + footer }))
+    }
+    const info = { ...pkg, name, repository: { url: 'git+' + target + '.git' } }
+    const pin = candidate(info, remote, sample.commit, undefined, name, security)
+    const links = npmRelease(pin, name)
+    assert.equal(releaseLabel(links, false), 'Sicherheitsupdate')
+    assert.equal(releaseLabel(links, true), 'Security update')
+    assert.throws(() => candidate(info, remote, sample.commit, pin, name, false))
+    assert.throws(() => npmRelease({ ...pin, security: 'html' }, name))
+    const ordinary = '## 1.9.4 · Fix\n\n- Correct an example.'
+    assert.equal(securityRelease(manifest, ordinary + '\n\n' + note.replace('1.9.4', '1.9.3'),
+      { ...remote, body: ordinary + footer }), false)
+    assert.equal(releaseLabel(npmRelease({ ...sample, name }, name), true), 'Release notes')
   }
 })

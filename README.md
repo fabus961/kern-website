@@ -121,6 +121,12 @@ The [website](LICENSE) and [embedded runtime](dist/kern/LICENSE.txt) use the MIT
 | Manrope | [Manrope 6.0.0](https://www.npmjs.com/package/@fontsource-variable/manrope/v/6.0.0) | [OFL](dist/assets/fonts/manrope-OFL.txt) |
 | JetBrains Mono | [JetBrains Mono 6.0.1](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/6.0.1) | [OFL](dist/assets/fonts/mono-OFL.txt) |
 
+## Runtime security updates
+
+The [Graph](https://github.com/fabus961/kern/blob/main/.github/DEPENDENCIES.md) and [Ledger](https://github.com/fabus961/kern-ledger/blob/main/.github/DEPENDENCIES.md) workflows can publish verified Dependabot runtime patches. The site checks the changelog inside the authenticated npm archive against the GitHub release notes. The dependency version in a security entry must match the shipped manifest. Advisory and PR links have fixed origins. Only the current section can set the optional `security: true` flag. The installation area then labels that package’s release link “Security update” or “Sicherheitsupdate”. The next ordinary release restores the usual label. No remote Markdown is rendered.
+
+Run `npm run verify:npm` before advancing a snapshot. A mismatch keeps both previous pins. After synchronization check both languages, the changelog links and `llms.txt`. A standalone Ledger fix leaves the editor pinned to Graph.
+
 ## Standalone npm package
 
 The [Ledger section](https://kern-artificial.dev/en/#ledger) has a copyable `npm install kern-ledger` command. `src/npm-ledger.json` tracks the standalone release. The editor embeds the Ledger revision from Kern's lockfile and can advance independently. `npm run sync:npm` checks both packages against their own repository, annotated tag, changelog link, published tarball, npm integrity and GitHub asset digest. Only write snapshots after both checks pass. The workflow sends its job credential only to the two GitHub release API URLs. The npm registry and tarball requests remain anonymous. The scheduled job preserves the editor revision for a Ledger-only release. Run `npm run verify:npm` and `node tools/npm-browser.mjs` with the local site running to confirm both languages and both copy buttons.

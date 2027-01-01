@@ -8,7 +8,7 @@ import { guide } from './guide.mjs'
 import { brand } from './brand.mjs'
 import { generateIdentity } from './identity.mjs'
 import { research, trials } from './research.mjs'
-import { npmRelease } from './npm-release.mjs'
+import { npmRelease, releaseLabel } from './npm-release.mjs'
 import { faq } from './faq.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -150,6 +150,8 @@ for (const page of [...pages, ...trials]) {
           .replaceAll('{{ledgerChangesUrl}}', ledgerNpm.changes)
           .replaceAll('{{npmVersion}}', npm.version)
           .replaceAll('{{npmUrl}}', npm.url)
+          .replace('{{releaseLabel}}', releaseLabel(npm, en))
+          .replace('{{ledgerReleaseLabel}}', releaseLabel(ledgerNpm, en))
           .replaceAll('{{releaseUrl}}', npm.release)
           .replaceAll('{{changesUrl}}', npm.changes)
           .replaceAll('{{commit}}', commit)
@@ -189,9 +191,9 @@ output(
 ## Start here
 
 - [npm · kern-graph ${npm.version}](${npm.url}) · Node.js 20+ · \`npm install kern-graph\` · \`npx kern --version\`
-- [Release notes and packaged downloads](${npm.release}) · [Changelog](${npm.changes})
+- [${releaseLabel(npm, true)} and packaged downloads](${npm.release}) · [Changelog](${npm.changes})
 - [npm · kern-ledger ${ledgerNpm.version}](${ledgerNpm.url}) · \`npm install kern-ledger\` · \`npx kern-ledger --help\`
-- [Ledger release](${ledgerNpm.release}) · [Ledger changelog](${ledgerNpm.changes})
+- [${ledgerNpm.security ? 'Ledger security update' : 'Ledger release'}](${ledgerNpm.release}) · [Ledger changelog](${ledgerNpm.changes})
 
 - [English overview and browser playground](${origin}/en/)
 - [Deutsch und interaktiver Playground](${origin}/)

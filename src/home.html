@@ -248,14 +248,14 @@
           <button data-copy="example" aria-label="Testbefehl kopieren" data-label="Copy test command"><span aria-hidden="true">$</span><code>npx kern ops round | npx kern test -</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
           <p data-en="Run these commands in your project. The second runs three rounding tests.">Installiere Kern in deinem Projekt. Der zweite Befehl prüft drei Beispiele zum Runden.</p>
         </div>
-        <div class="package-links"><a href="{{releaseUrl}}" data-en="Release notes">Versionshinweise</a><a href="{{changesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern/tree/v{{npmVersion}}#javascript-api" data-en="JavaScript API">JavaScript-API</a></div>
+        <div class="package-links"><a href="{{releaseUrl}}">{{releaseLabel}}</a><a href="{{changesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern/tree/v{{npmVersion}}#javascript-api" data-en="JavaScript API">JavaScript-API</a></div>
         <div class="terminal" id="ledger-install">
           <div class="terminal-heading"><span><svg aria-hidden="true"><use href="#console"/></svg>Node.js 20+</span><a href="{{ledgerNpmUrl}}">kern-ledger@{{ledgerNpmVersion}}</a></div>
           <button data-copy="ledger" aria-label="Ledger-Installation kopieren" data-label="Copy Ledger installation"><span aria-hidden="true">$</span><code>npm install kern-ledger</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
           <button data-copy="ledger-help" aria-label="Ledger-Hilfebefehl kopieren" data-label="Copy Ledger help command"><span aria-hidden="true">$</span><code>npx kern-ledger --help</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
           <p data-en="List the commands for recording changes, comparing revisions and verifying a history.">Der zweite Befehl zeigt, wie du Änderungen erfasst, Versionen vergleichst und den Verlauf prüfst.</p>
         </div>
-        <div class="package-links"><a href="{{ledgerReleaseUrl}}" data-en="Release notes">Versionshinweise</a><a href="{{ledgerChangesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern-ledger/tree/v{{ledgerNpmVersion}}#javascript" data-en="JavaScript API">JavaScript-API</a></div>
+        <div class="package-links"><a href="{{ledgerReleaseUrl}}">{{ledgerReleaseLabel}}</a><a href="{{ledgerChangesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern-ledger/tree/v{{ledgerNpmVersion}}#javascript" data-en="JavaScript API">JavaScript-API</a></div>
         <p class="offline-info"><span data-en="The offline editor includes Graph and Ledger. Runtime">Der Offline-Editor enthält Graph und Ledger. Laufzeit</span> <a href="https://github.com/fabus961/kern/blob/{{commit}}/CHANGELOG.md" id="version">v{{version}}</a></p>
         <a href="/kern/editor.txt?rev={{commit}}" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span data-en="Download offline editor">Offline-Editor herunterladen</span></a>
       </div>

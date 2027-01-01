@@ -2,7 +2,7 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { npmRelease } from './npm-release.mjs'
+import { npmRelease, releaseLabel } from './npm-release.mjs'
 
 const { chromium, firefox } = createRequire(
   resolve(process.env.KERN_CORE || '../kern', 'tools/browser/package.json'),
@@ -68,6 +68,7 @@ for (const engine of [chromium, firefox]) {
         assert.equal(await npm.textContent(), 'kern-' + title + '@' + release.version)
         const details = page.locator(id + ' + .package-links a')
         assert.equal(await details.nth(0).getAttribute('href'), release.release)
+        assert.equal(await details.nth(0).textContent(), releaseLabel(release, en))
         assert.equal(await details.nth(1).getAttribute('href'), release.changes)
         assert.equal(
           await details.nth(2).getAttribute('href'),
