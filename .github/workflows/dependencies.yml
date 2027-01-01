@@ -1,5 +1,14 @@
-name: Apply verified npm updates
+name: Dependency security
 on:
+  schedule:
+    - cron: '17 5,17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/dependabot*'
+      - '.github/workflows/dependencies.yml'
+      - '**/package-lock.json'
   workflow_run:
     workflows: ["Kern website"]
     types: [completed]
@@ -7,16 +16,43 @@ on:
 permissions: {}
 
 jobs:
-  merge:
-    if: >-
-      github.repository == 'fabus961/kern-website' &&
-      github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/')
+  audit:
+    if: github.event_name != 'workflow_run' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: ['tools']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node --test .github/dependabot-policy.test.mjs
+      - name: Audit production and development dependencies without installing packages
+        working-directory: ${{ matrix.directory }}
+        run: npm audit --package-lock-only --include=dev --ignore-scripts --audit-level=low
+
+  # A red audit on main must not block a verified repair.
+  merge:
+    if: >-
+      github.repository == 'fabus961/kern-website' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/') || startsWith(github.event.workflow_run.head_branch, 'dependabot/pip/'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
       contents: write
       pull-requests: write
     steps:
