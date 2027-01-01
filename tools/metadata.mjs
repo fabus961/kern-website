@@ -15,17 +15,17 @@ export const pages = [
     path: '/',
     lang: 'de',
     kind: 'home',
-    title: 'Kern – Typisierte Datenflusssprache für Regeln in JSON',
+    title: 'Kern Graph und Ledger – Regeln testen und Änderungen verfolgen',
     description:
-      'Kern ist eine typisierte Datenflusssprache. Probiere im Browser aus, wie ein Laden nachbestellt oder ein Supportteam Störungen zuweist. Verfolge jeden Schritt im JSON-Graphen.',
+      'Kern ist eine typisierte Datenflusssprache. Teste Regeln in Kern Graph und verfolge Änderungen mit Kern Ledger. Probiere beide im Browser aus.',
   },
   {
     path: '/en/',
     lang: 'en',
     kind: 'home',
-    title: 'Kern – A typed dataflow language for rules in JSON',
+    title: 'Kern Graph and Ledger – Test rules and trace changes',
     description:
-      'Kern is a typed dataflow language. Run restocking and support routing rules in your browser. Follow each step in the JSON graph and test changes.',
+      'Kern is a typed dataflow language. Test rules with Kern Graph and trace changes with Kern Ledger. Try both in your browser.',
   },
   {
     path: '/lernen/',
@@ -101,7 +101,7 @@ export const pages = [
   },
 ]
 
-export function metadata(page, revision = version) {
+export function metadata(page, revision = version, packages) {
   const { title, description, path, kind, lang } = page
   const url = origin + path
   const en = lang === 'en'
@@ -122,16 +122,18 @@ export function metadata(page, revision = version) {
         ? 'Kern is an open-source, typed dataflow language with a JSON graph syntax.'
         : 'Kern ist eine quelloffene, typisierte Datenflusssprache mit JSON-Graphen.',
     },
-    {
-      '@type': 'SoftwareSourceCode',
-      '@id': origin + '/#source',
-      name: 'Kern',
-      codeRepository: repo,
-      version: revision,
-      license: repo + '/blob/main/LICENSE',
-      programmingLanguage: 'JavaScript',
-      about: main,
-    },
+    ...(kind === 'home' ? [] : [
+      {
+        '@type': 'SoftwareSourceCode',
+        '@id': origin + '/#source',
+        name: 'Kern',
+        codeRepository: repo,
+        version: revision,
+        license: repo + '/blob/main/LICENSE',
+        programmingLanguage: 'JavaScript',
+        about: main,
+      },
+    ]),
     {
       '@type': kind === 'guide' ? 'TechArticle' : 'WebPage',
       '@id': url + '#page',
@@ -145,6 +147,25 @@ export function metadata(page, revision = version) {
       image,
     },
   ]
+  if (kind === 'home') {
+    for (const [name, pkg, repository] of [
+      ['Graph', packages.graph, repo],
+      ['Ledger', packages.ledger, repo + '-ledger'],
+    ]) {
+      graph.push({
+        '@type': 'SoftwareSourceCode',
+        '@id': origin + '/#kern-' + name.toLowerCase(),
+        name: 'Kern ' + name,
+        url: url + '#' + name.toLowerCase(),
+        codeRepository: repository,
+        sameAs: pkg.url,
+        version: pkg.version,
+        license: repository + '/blob/main/LICENSE',
+        programmingLanguage: 'JavaScript',
+        about: main,
+      })
+    }
+  }
   if (kind === 'editor')
     graph.push({
       '@type': 'WebApplication',

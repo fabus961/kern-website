@@ -102,7 +102,10 @@ for (const engine of [chromium, firefox]) {
         assert.equal((await flow()).length, 3)
       }
       for (const [op, rule] of [['ge', 'sizeMB > 50'], ['shift', 'sizeMB > 50'], ['lt', '50 < sizeMB']]) {
-        await page.click('[data-patch=' + op + ']')
+        const panel = op === 'shift' ? '#ledger' : '#patch'
+        await page.locator(panel + ' [data-patch=' + op + ']').press('Enter')
+        assert.equal(await page.locator('[data-patch=' + op + '][aria-pressed=true]').count(), 2)
+        assert.equal(await page.locator('[data-patch][aria-pressed=true]').count(), 2)
         assert.equal(await page.textContent('#ledger-current'), rule)
         assert.match(await page.textContent('#ledger-status'), op === 'lt' ? /6\/6/ : /5\/6/)
         assert.ok((await page.getAttribute('#ledger-editor', 'href')).includes('patch=' + op))

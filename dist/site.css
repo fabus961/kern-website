@@ -123,7 +123,6 @@ nav,
 .tools,
 .btn,
 .actions,
-.versionline,
 .eyebrow,
 .section-top,
 .segments,
@@ -220,9 +219,6 @@ nav a[aria-current] {
   padding: 10px 16px;
   border-radius: 9px;
 }
-.github {
-  background: #ffffff04;
-}
 .btn.primary {
   background: var(--mint);
   color: #08241b;
@@ -239,10 +235,12 @@ nav a[aria-current] {
   gap: 14px;
 }
 #overview {
+  --art-height: clamp(196px, 29vh, 302px);
+  background-color: var(--bg);
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse 42% 72% at 73% 52%, #0a1e18 0%, transparent 93%);
+  text-align: center;
 }
 #overview:before,
 #roadmap:before {
@@ -254,39 +252,194 @@ nav a[aria-current] {
     linear-gradient(to right, #a0fad209 1px, transparent 1px),
     linear-gradient(to bottom, #a0fad209 1px, transparent 1px);
   background-size: 58px 58px;
-  mask-image: radial-gradient(ellipse 46% 63% at 74% 48%, black 24%, transparent);
+  mask-image: radial-gradient(ellipse 66% 55% at 50% 49%, black 15%, transparent);
 }
 .hero {
+  padding: clamp(40px, 5.2vh, 72px) 0 clamp(42px, 6vh, 80px);
+}
+.intro h1 {
+  font-size: clamp(46px, min(5.25vw, 8vh), 76px);
+  margin: 0 0 16px;
+  line-height: 1.06;
+}
+.intro p {
+  color: #c4cfcc;
+  font-size: clamp(17px, 1.42vw, 20px);
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   position: relative;
-  min-height: clamp(602px, 48.5vw, 712px);
+  margin-top: 16px;
+}
+.products::before {
+  content: '';
+  position: absolute;
+  top: 4%;
+  bottom: 0;
+  width: 1px;
+  left: 50%;
+  background: linear-gradient(transparent, var(--rim) 48%, var(--line) 88%, transparent);
+}
+.products article {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  min-width: 0;
+  padding-inline: 5%;
+}
+.art {
+  position: relative;
+  height: var(--art-height);
+  width: 100%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #103228, transparent);
+  mix-blend-mode: screen;
+}
+.art img {
+  position: absolute;
+  max-width: 100%;
+  width: auto;
+  height: 110%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: hue-rotate(15deg) saturate(.89);
+  mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent),
+    linear-gradient(transparent, black 10% 90%, transparent);
+  mask-composite: intersect;
+}
+.products article + article img {
+  height: 122%;
+  max-width: 104%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art::after {
+    content: '';
+    position: absolute;
+    inset: 20% 28%;
+    background: radial-gradient(closest-side, #54ffbe33, transparent);
+    animation: light 5s ease-in-out infinite alternate;
+  }
+  .products article + article .art::after {
+    animation-delay: -3s;
+  }
+  @keyframes light {
+    from { opacity: .15 }
+    to { opacity: 1 }
+  }
+}
+.product-title, .repo, .ledger-guides {
   display: flex;
   align-items: center;
-  padding: 76px 0 84px;
+  gap: 12px;
 }
-.intro {
-  position: relative;
-  z-index: 1;
-  width: 53%;
+.product-title {
+  margin: 8px 0 12px;
 }
-.versionline {
-  gap: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: #aebcba;
-  font: 500 13px var(--mono);
-  letter-spacing: 0.115em;
+.product-title h2 {
+  font-size: clamp(32px, 3vw, 44px);
 }
-.versionline a {
+.product-title .npm-link {
+  min-height: 32px;
+  background: #0e211b;
   border: 1px solid #265442;
   border-radius: 6px;
-  color: var(--mint);
-  background: #0d211a;
-  padding: 4px 9px;
-  text-transform: lowercase;
-  letter-spacing: 0.01em;
+  padding: 3px 8px;
+  font: 500 14px/1.5 var(--mono);
 }
-.versionline a:hover {
-  background: #174533;
+.products p {
+  max-width: 46ch;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.products .actions {
+  margin: 22px 0 8px;
+  justify-content: center;
+  gap: 12px;
+}
+.products .btn {
+  min-height: 48px;
+  gap: 9px;
+  padding: 11px 18px;
+}
+.editor-link svg { color: var(--mint) }
+#ledger { background: #090d0e }
+#docs p code { color: var(--ink); font-size: .9em }
+.products .install-line { justify-content: center }
+.products .install-copy:hover svg { color: var(--mint) }
+.ledger-guides {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--mint);
+  font-size: 15px;
+  margin-top: 16px;
+}
+#version, #ledger .actions a:not(.btn) { color: var(--mint) }
+#version:hover, .ledger-guides a:hover,
+#ledger .actions a:not(.btn):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#install, #ledger-install { scroll-margin-top: 26px }
+@media (max-width: 990px) {
+  .products .btn {
+    padding-inline: 13px;
+    font-size: 15px;
+    gap: 7px;
+  }
+  .products .actions { gap: 8px }
+}
+@media (max-width: 840px) {
+  .intro h1 { font-size: min(8vw, 60px) }
+  .products article { padding-inline: 3% }
+  #overview { --art-height: 26vw }
+}
+@media (max-width: 740px) {
+  .hero { padding: 36px 0 24px }
+  .intro h1 { font-size: min(9.8vw, 52px); margin-bottom: 12px }
+  .intro p { font-size: 16px; text-wrap: balance }
+  .products {
+    display: block;
+    margin: 24px auto 0;
+    max-width: 500px;
+    text-align: left;
+  }
+  .products::before { display: none }
+  .products article {
+    padding: 14px 0 8px;
+    grid-template-columns: minmax(0, 1fr) 44%;
+    grid-template-rows: auto auto;
+    justify-items: start;
+    border-top: 1px solid var(--line);
+  }
+  .products article + article { padding-top: 18px }
+  .art {
+    grid-area: 1 / 2;
+    height: min(26vw, 140px);
+    width: 125%;
+    justify-self: center;
+  }
+  .product-title { flex-direction: column; align-items: start; gap: 8px; align-self: center; margin: 0 }
+  .product-title h2 { font-size: clamp(25px, 7.6vw, 36px) }
+  .product-title .npm-link { min-height: 28px; padding: 2px 6px }
+  .products p, .products .actions, .products .install-line {
+    grid-column: 1 / -1;
+    max-width: none;
+    text-wrap: pretty;
+  }
+  .products p { margin-top: 8px; width: 100% }
+  .products .actions { margin: 16px 0 2px }
+  .products .install-line { font-size: 14px }
+}
+@media (max-width: 365px) {
+  .editor-link.btn { padding-inline: 12px }
+  .editor-link svg { display: none }
+  .products .btn { padding-inline: 10px; font-size: 14px }
+  .products .btn svg { width: 16px; height: 16px }
 }
 h1,
 h2,
@@ -299,14 +452,6 @@ h1 {
   letter-spacing: -0.055em;
   line-height: 1.09;
   margin: 26px 0 24px -0.046em;
-}
-html[lang='en'] .intro h1 {
-  font-size: min(5.95vw, 85px);
-}
-@media (max-width: 840px) {
-  html[lang='en'] .intro h1 {
-    font-size: min(11.45vw, 80px);
-  }
 }
 h1 em {
   font-style: normal;
@@ -321,78 +466,9 @@ p {
   color: var(--muted);
   letter-spacing: -0.015em;
 }
-.intro p {
-  max-width: min(490px, 94%);
-  font-size: clamp(17px, 1.42vw, 20px);
-  line-height: 1.58;
-}
-.intro .actions {
-  margin: 34px 0 16px;
-}
 code,
 pre {
   font-family: var(--mono);
-}
-.art {
-  position: absolute;
-  width: 68%;
-  left: 44%;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-.art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 13% 89%, transparent 100%);
-  filter: hue-rotate(15deg) saturate(0.89);
-}
-.tag {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #bbcfc9;
-  font: 400 13px var(--mono);
-  text-shadow: 0 1px 5px #000;
-}
-.tag:before {
-  content: '';
-  width: clamp(44px, 5vw, 79px);
-  height: 1px;
-  background: linear-gradient(90deg, #9acbb9, #47695e);
-}
-.tag:after {
-  content: '';
-  position: absolute;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #c9f9e3;
-  box-shadow: 0 0 9px #81ebbe;
-}
-.graph {
-  top: 21%;
-  left: 70%;
-}
-.vm {
-  top: 58%;
-  left: 75%;
-}
-.byte {
-  top: 76%;
-  right: 74%;
-  flex-direction: row-reverse;
-}
-.byte:before {
-  transform: rotate(180deg);
-}
-.byte:after {
-  left: auto;
-  right: 0;
 }
 .band {
   border-top: 1px solid var(--line);
@@ -921,11 +997,6 @@ h2 {
     font-size: 13px;
   }
 }
-@media (max-width: 415px) {
-  .npm-number {
-    display: none;
-  }
-}
 .resource-list a {
   gap: 24px;
   padding: 21px 14px;
@@ -972,8 +1043,10 @@ h3 {
 footer {
   border-top: 1px solid var(--line);
 }
+footer .repo { gap: 7px }
 footer .wrap {
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: 18px 24px;
   padding: 36px 0;
   color: #a8b5b4;
   font-size: 15px;
@@ -1004,30 +1077,12 @@ footer .brand svg {
 #toast:empty {
   display: none;
 }
-@media (min-width: 1650px) {
-  .hero {
-    min-height: 750px;
-  }
-}
 @media (max-width: 1160px) {
   .wrap {
     width: 90%;
   }
   nav {
     margin-left: 2%;
-  }
-  .hero {
-    padding-block: 64px;
-  }
-  .intro p {
-    max-width: 430px;
-  }
-  .intro .btn {
-    padding-inline: 19px;
-  }
-  .art {
-    left: 45%;
-    width: 67%;
   }
   .controls {
     padding: 24px;
@@ -1038,9 +1093,6 @@ footer .brand svg {
 }
 @media (min-width: 991px) and (max-width: 1220px) {
   nav { gap: 1.5vw; margin-left: 0 }
-}
-@media (min-width: 841px) and (max-width: 1060px) {
-  .github span { display: none }
 }
 @media (max-width: 990px) {
   :root {
@@ -1057,35 +1109,8 @@ footer .brand svg {
   .wrap {
     width: 92%;
   }
-  .hero {
-    min-height: 550px;
-  }
-  .intro .btn {
-    padding-inline: 15px;
-    gap: 8px;
-    font-size: 15px;
-    min-height: 49px;
-  }
   h1 {
     font-size: 5.35vw;
-  }
-  .intro p {
-    font-size: 17px;
-    width: 95%;
-  }
-  .intro .actions {
-    gap: 10px;
-  }
-  .art {
-    width: 66%;
-    left: 46%;
-  }
-  .tag {
-    font-size: 12px;
-  }
-  .byte {
-    top: 79%;
-    right: 70%;
   }
   .pane-head {
     padding-inline: 16px;
@@ -1144,49 +1169,9 @@ footer .brand svg {
   .tools {
     gap: 20px;
   }
-  .hero {
-    display: block;
-    padding: 54px 0 0;
-  }
-  .intro {
-    width: 100%;
-    text-align: center;
-  }
-  .intro .actions,
-  .versionline {
-    justify-content: center;
-  }
   h1 {
     font-size: clamp(44px, 9.85vw, 72px);
     margin: 18px 0 20px;
-  }
-  .intro p {
-    margin: auto;
-    max-width: 480px;
-    width: 100%;
-    font-size: 18px;
-  }
-  .intro .actions {
-    margin: 26px 0 12px;
-    gap: 14px;
-  }
-  .intro .btn {
-    padding-inline: 22px;
-    font-size: 16px;
-    min-height: 52px;
-  }
-  .art {
-    position: relative;
-    width: min(118%, 650px);
-    margin: -8px auto 0;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  #overview {
-    background: radial-gradient(ellipse 75% 45% at 50% 77%, #0c231b, transparent);
-  }
-  #overview:before {
-    mask-image: radial-gradient(ellipse 65% 38% at 50% 73%, black, transparent);
   }
   .split {
     display: block;
@@ -1256,75 +1241,31 @@ footer .brand svg {
   .tools {
     gap: 14px;
   }
-  .github span {
-    display: none;
-  }
-  .github.btn.small {
-    border: 0;
-    background: none;
-    padding: 8px;
-  }
-  .github svg {
-    width: 23px;
-    height: 23px;
-  }
   #language {
     font-size: 13px;
     gap: 6px;
-  }
-  .hero {
-    padding-top: 46px;
-  }
-  .versionline {
-    font-size: 12px;
-    gap: 12px;
   }
   h1 {
     font-size: clamp(30px, 9.85vw, 55px);
     line-height: 1.13;
     margin: 20px 0;
   }
-  .intro p,
   p {
     font-size: 16px;
     line-height: 1.55;
   }
-  .intro p {
-    text-wrap: pretty;
-    max-width: 380px;
-  }
-  .intro .actions,
   .closing .actions {
     gap: 10px;
   }
-  .intro .btn,
   .closing .btn {
     font-size: 14px;
     padding-inline: 12px;
     gap: 7px;
     min-height: 48px;
   }
-  .intro .btn svg,
   .closing .btn svg {
     width: 17px;
     height: 17px;
-  }
-  .art {
-    width: 123%;
-    margin-top: 0;
-  }
-  .tag:before {
-    width: 30px;
-  }
-  .tag {
-    font-size: 11px;
-    gap: 5px;
-  }
-  .vm {
-    left: 74%;
-  }
-  .byte {
-    right: 69%;
   }
   .band,
   #playground {
@@ -1452,11 +1393,9 @@ footer .brand svg {
   }
 }
 @media (max-width: 380px) {
-  .intro .actions,
   .closing .actions {
     flex-direction: column;
   }
-  .intro .btn,
   .closing .btn {
     width: 100%;
   }
@@ -1479,62 +1418,6 @@ footer .brand svg {
     transition: none !important;
   }
 }
-/* Put the illustration on the same base colour as the page, including its outer fades. */
-#overview {
-  background-color: var(--bg);
-}
-.art {
-  mask-image: linear-gradient(transparent, black 10% 93%, transparent);
-}
-.art:after {
-  content: '';
-  position: absolute;
-  inset: 30% 31% 29%;
-  background: radial-gradient(closest-side, #54ffbe75, transparent);
-  opacity: 0.2;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .art:after {
-    animation: light 5s ease-in-out infinite alternate;
-  }
-  .tag:after {
-    animation: light 3.2s ease-in-out infinite alternate;
-  }
-  .tag.byte:after {
-    animation-delay: -1s;
-  }
-  .tag.vm:after {
-    animation-delay: -2s;
-  }
-  @keyframes light {
-    from {
-      opacity: 0.35;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-}
-@media (max-width: 489px) {
-  .intro .actions {
-    gap: 9px;
-  }
-  .intro .btn {
-    padding-inline: 10px;
-  }
-  .intro .btn:not(.primary) svg,
-  .tag {
-    display: none;
-  }
-  .intro .actions {
-    margin-bottom: 20px;
-  }
-  .art {
-    margin-top: -6px;
-  }
-}
-
 /* Reference pages and the readable, script-independent project overview. */
 #faq .split {
   align-items: start;
@@ -1709,11 +1592,11 @@ body:has(.editor-dialog[open]) { overflow: hidden }
 
 @media (min-width: 841px) and (max-width: 925px) {
   .bar:has(#navigation) { width: 96%; }
-  #navigation { font-size: 13px; gap: 10px; }
+  #navigation { gap: 10px; }
+  .editor-link svg { display: none }
   .bar:has(#navigation) .tools { gap: 10px; }
 }
 
-#ledger .actions { margin-top: 26px; flex-wrap: wrap }
 #ledger p + p { margin-top: 14px; max-width: 45ch }
 .ledger-demo ol { list-style: none; padding: 26px 26px 0; margin: 0 }
 .ledger-demo li { position: relative; margin: 0 0 0 7px; padding: 0 0 24px 24px; border-left: 1px solid var(--rim) }
@@ -1767,12 +1650,3 @@ body:has(.editor-dialog[open]) { overflow: hidden }
 #vault .actions a { white-space: normal; text-align: center; height: auto; min-height: 48px; padding-block: 10px }
 
 #ledger .actions { margin-top: 21px }
-#ledger-install { border-top: 1px solid var(--rim); margin-top: 24px; padding-top: 12px }
-#ledger-install .install-line { justify-content: flex-start }
-#ledger-install .ledger-links {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px;
-  color: var(--muted); font-size: 14px; line-height: 1.65;
-}
-#ledger-install .ledger-links code { font: 13px/1.65 var(--mono) }
-#ledger-install .ledger-links a { color: var(--mint); padding-block: 4px }
-#ledger-install .ledger-links a:hover { text-decoration: underline }

@@ -2,6 +2,9 @@
 
 > Kern 1.5.0 is an MIT-licensed, typed dataflow language. Programs are JSON graphs. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
 
+- [Kern Graph](https://kern-artificial.dev/en/#graph) checks types, runs programs and tests changes.
+- [Kern Ledger](https://kern-artificial.dev/en/#ledger) keeps an opt-in encrypted history of proposals, tests and revisions. The public example stores nothing.
+
 ## Start here
 
 - [npm · kern-graph 1.5.0](https://www.npmjs.com/package/kern-graph/v/1.5.0) · Node.js 20+ · `npm install kern-graph` · `npx kern --version`

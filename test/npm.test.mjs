@@ -117,3 +117,30 @@ test('The release credential stays on the two exact GitHub API requests', () => 
   ])
     assert.deepEqual(releaseHeaders(target, 'example'), {})
 })
+
+test('Each product keeps its own demo, command, repository and release metadata in both languages', () => {
+  const ledger = JSON.parse(read('src/npm-ledger.json'))
+  for (const file of ['dist/index.html', 'dist/en/index.html']) {
+    const page = read(file)
+    const metadata = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])
+    const sources = metadata['@graph'].filter((item) => item['@type'] === 'SoftwareSourceCode')
+    assert.equal(sources.length, 2)
+    for (const [title, pin, repository, demo] of [
+      ['Graph', current, repo, '#playground'],
+      ['Ledger', ledger, repo + '-ledger', '#ledger'],
+    ]) {
+      const slug = title.toLowerCase()
+      const article = page.split('<article aria-labelledby="' + slug + '-title">')[1].split('</article>')[0]
+      const entry = sources.find((item) => item.name === 'Kern ' + title)
+      assert.equal(entry['@id'].split('#')[1], pin.name)
+      assert.equal(entry.codeRepository, repository)
+      assert.equal(entry.version, pin.version)
+      assert.equal(entry.sameAs, npmRelease(pin, 'kern-' + slug).url)
+      assert.ok(entry.url.endsWith('/#' + slug))
+      assert.ok(page.includes('id="' + slug + '"'))
+      for (const text of ['href="' + repository + '"', 'href="' + demo + '"', entry.sameAs, 'npm install ' + pin.name])
+        assert.ok(article.includes(text), file + ' · ' + text)
+      assert.equal(page.split('<code>npm install ' + pin.name + '</code>').length - 1, 2)
+    }
+  }
+})

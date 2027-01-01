@@ -12,7 +12,13 @@ import { npmRelease } from './npm-release.mjs'
 import { faq } from './faq.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const template = readFileSync(join(root, 'src/home.html'), 'utf8')
+// Keep the Graph diff and Ledger history on the same three comparisons.
+const comparisons = `<div class="patch-actions" role="group" aria-label="Vergleich wählen" data-label="Choose a comparison">
+          <button class="btn small" data-patch="ge" aria-pressed="true" data-en="50 MB or more">Ab 50 MB</button>
+          <button class="btn small" data-patch="shift" aria-pressed="false" data-en="Over 50.5 MB">Über 50,5 MB</button>
+          <button class="btn small" data-patch="lt" aria-pressed="false" data-en="Over 50 MB">Über 50 MB</button>
+        </div>`
+const template = readFileSync(join(root, 'src/home.html'), 'utf8').replaceAll('{{comparisons}}', comparisons)
 const npm = npmRelease(JSON.parse(readFileSync(join(root, 'src/npm.json'), 'utf8')))
 const ledgerNpm = npmRelease(JSON.parse(readFileSync(join(root, 'src/npm-ledger.json'), 'utf8')), 'kern-ledger')
 const check = process.argv.includes('--check')
@@ -135,7 +141,7 @@ for (const page of [...pages, ...trials]) {
     page.kind === 'home'
       ? localize(template, en)
           .replace('<html lang="de">', '<html lang="' + page.lang + '">')
-          .replace('{{metadata}}', metadata(page))
+          .replace('{{metadata}}', metadata(page, version, { graph: npm, ledger: ledgerNpm }))
           .replace('{{switch}}', language(page))
           .replace('{{version}}', version)
           .replaceAll('{{ledgerNpmVersion}}', ledgerNpm.version)
@@ -176,6 +182,9 @@ output(
   `# Kern
 
 > Kern ${version} is an MIT-licensed, typed dataflow language. Programs are JSON graphs. It supports targeted changes by node ID, built-in tests and execution as bytecode. Running programs does not require an AI model.
+
+- [Kern Graph](${origin}/en/#graph) checks types, runs programs and tests changes.
+- [Kern Ledger](${origin}/en/#ledger) keeps an opt-in encrypted history of proposals, tests and revisions. The public example stores nothing.
 
 ## Start here
 

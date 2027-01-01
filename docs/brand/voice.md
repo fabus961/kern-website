@@ -16,7 +16,8 @@ Use each sentence of the tagline on its own line in the hero. Keep both full sto
 | --- | --- | --- |
 | Tagline | Trace the logic. Test the change. | Logik verfolgen. Änderungen testen. |
 | Introduction | Kern is a typed dataflow language. | Kern ist eine typisierte Datenflusssprache. |
-| Primary action | Try Kern | Jetzt ausprobieren |
+| Graph action | Try Graph | Graph ausprobieren |
+| Ledger action | View history | Verlauf ansehen |
 | Tutorial | Learn Kern | Kern lernen |
 | First example | Restocking | Nachbestellung |
 | Second example | IT support | IT-Support |

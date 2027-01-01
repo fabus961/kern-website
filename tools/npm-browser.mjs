@@ -15,7 +15,9 @@ const ledger = npmRelease(
 )
 const commands = [
   ['.install-copy[data-copy="install"]', 'npm install kern-graph'],
+  ['.products [data-copy="ledger"]', 'npm install kern-ledger'],
   ['#ledger-install [data-copy="ledger"]', 'npm install kern-ledger'],
+  ['#ledger-install [data-copy="ledger-help"]', 'npx kern-ledger --help'],
   ['#install [data-copy="install"]', 'npm install kern-graph'],
   ['#install [data-copy="example"]', 'npx kern ops round | npx kern test -'],
 ]
@@ -52,28 +54,40 @@ for (const engine of [chromium, firefox]) {
         () => typeof document.querySelector('.install-copy')?.onclick === 'function',
       )
       await page.evaluate(() => document.fonts.ready)
-      assert.equal(await page.locator('.npm-link').first().getAttribute('href'), links.url)
-      assert.equal(await page.locator('#ledger-install .npm-link').getAttribute('href'), ledger.url)
-      assert.equal(
-        await page.locator('#ledger-install .ledger-links a').first().getAttribute('href'),
-        ledger.release,
-      )
-      assert.equal(
-        await page.locator('.terminal-heading a').textContent(),
-        'kern-graph@' + links.version + ' ↗',
-      )
-      assert.equal(await page.locator('.package-links a').first().getAttribute('href'), links.release)
-      assert.equal(await page.locator('.package-links a').nth(1).getAttribute('href'), links.changes)
-      assert.equal(
-        await page.locator('.package-links a').nth(2).getAttribute('href'),
-        'https://github.com/fabus961/kern/tree/v' + links.version + '#javascript-api',
-      )
-      for (const width of [1440, 980, 840, 768, 416, 375, 320]) {
+      for (const [title, repo, release] of [
+        ['graph', 'kern', links],
+        ['ledger', 'kern-ledger', ledger],
+      ]) {
+        const product = page.locator('article[aria-labelledby="' + title + '-title"]')
+        assert.equal(await product.locator('.repo').getAttribute('href'), 'https://github.com/fabus961/' + repo)
+        assert.equal(await product.locator('.npm-link').getAttribute('href'), release.url)
+        assert.equal(await product.locator('.npm-link').textContent(), 'npm v' + release.version)
+        const id = title === 'graph' ? '#install' : '#ledger-install'
+        const npm = page.locator(id + ' .terminal-heading a')
+        assert.equal(await npm.getAttribute('href'), release.url)
+        assert.equal(await npm.textContent(), 'kern-' + title + '@' + release.version)
+        const details = page.locator(id + ' + .package-links a')
+        assert.equal(await details.nth(0).getAttribute('href'), release.release)
+        assert.equal(await details.nth(1).getAttribute('href'), release.changes)
+        assert.equal(
+          await details.nth(2).getAttribute('href'),
+          'https://github.com/fabus961/' + repo + '/tree/v' + release.version +
+            (title === 'graph' ? '#javascript-api' : '#javascript'),
+        )
+        assert.ok(await product.locator('img').evaluate((img) => img.complete && img.naturalWidth > 0))
+      }
+      for (const width of [1440, 1100, 991, 980, 926, 841, 840, 768, 741, 740, 416, 375, 320]) {
         await page.setViewportSize({ width, height: 800 })
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           'Overflow at ' + width,
         )
+        assert.ok(await page.evaluate(() => {
+          const box = (selector) => document.querySelector(selector).getBoundingClientRect()
+          const items = ['.bar .brand', '#navigation', '#language', '.editor-link', '#toggle']
+            .map(box).filter((rect) => rect.width)
+          return items.every((rect, i) => !i || rect.left >= items[i-1].right + 5)
+        }), 'Header spacing at ' + width)
         for (const [selector] of commands) {
           const button = page.locator(selector)
           assert.ok(await button.isVisible())
@@ -81,6 +95,19 @@ for (const engine of [chromium, firefox]) {
             await button.evaluate((el) => el.clientWidth + 1 >= el.scrollWidth && el.offsetHeight >= 44),
             selector + ' at ' + width,
           )
+        }
+      }
+      for (const width of [375, 1280]) {
+        await page.setViewportSize({ width, height: 800 })
+        for (const id of ['graph', 'ledger']) {
+          if (width === 375) await page.locator('#toggle').press('Enter')
+          const link = page.locator('#navigation a[href="#' + id + '"]')
+          await link.press('Enter')
+          await page.waitForFunction((id) => location.hash === '#' + id &&
+            document.getElementById(id).getBoundingClientRect().top >= document.querySelector('header').offsetHeight - 1 &&
+            document.getElementById(id).getBoundingClientRect().top < 100, id)
+          assert.equal(await page.locator('#toggle').getAttribute('aria-expanded'), 'false')
+          await page.locator('#language[href$="#' + id + '"]').waitFor()
         }
       }
       for (const [selector, command] of commands) {

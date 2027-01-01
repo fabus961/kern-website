@@ -2,7 +2,7 @@
 
 # Interface and Interaction
 
-The homepage guides from the question to a verifiable rule. **Try Kern** opens the playground with the restocking example by default. Change the stock to see the difference between a full shelf and a one-unit shortage. This sequence serves as the model for a new view: name the task, show the editable input, and place the result nearby.
+The homepage introduces Kern as a typed dataflow language. **Try Graph** opens the playground with the restocking example by default. **View history** opens the Ledger example with the proposed change to the upload limit. Each package has its own illustration, version, repository and copyable install command. Visitors can use both examples without installing either package.
 
 Primarily [Page Template](../../src/home.html), [Stylesheet](../../dist/site.css), [Interaction](../../dist/app.js), and [Example Logic](../../dist/playground.js) are decisive. The following metrics refer to the website. The [Editor](../../dist/editor.html) utilizes Kern's workspace with the site's typography and navigation. The logo leads to the homepage. The footer links to guides and operations in the active language. EN and DE switch the language within the live editor. The offline file contains the same operation logic and uses locally available fonts.
 
@@ -12,15 +12,15 @@ On large screens, `.wrap` keeps content centered at `min(85%, 1192px)`. At 1440 
 
 | Area | Layout on Large Screens | Purpose of Space |
 | --- | --- | --- |
-| Entry | Minimum height `clamp(602px, 48.5vw, 712px)`, text column 53 %, image from 44 % with 68 % width | Version link, tagline, brief context, two actions, and copyable npm command |
+| Entry | Centered tagline, two equal columns aligned by image, name, explanation, actions and install command | Compare the programs and see where to start. |
 | Section | Top and bottom `clamp(68px, 7vw, 116px)`, divider line 1 px | One task per section. The Playground begins with slightly less spacing. |
 | Playground | 56 % source view, rest controls, shared footer | Program, input, and result can be compared simultaneously. |
 | Patch, Documentation, and FAQ | 44 % text, 48 % demonstration or references | The question stands next to the example or answer. |
 | Readings | `min(88%, 780px)` for main content | Longer guides receive a continuous reading column. |
 
-On the homepage, the main title uses Manrope 700 in `clamp(46px, 4.95vw, 70px)` for German and `min(5.95vw, 85px)` for English, with a line height of 1.09. Set the second sentence in a mint gradient on its own line. Section titles use `clamp(38px, 3.8vw, 57px)`, resource titles 21 px, body text 18 px. The small section label in JetBrains Mono 500 at 14 px aids orientation. A single `h1`, the `h2` of sections, and the `h3` of resources form the document structure.
+Use Manrope 700 for the main heading. On desktop it scales from 46 to 76 px with a line height of 1.06. Keep the second sentence in mint on its own line. Both product names are level-two headings. Give each a visible npm version and the same visual weight. Keep the mobile product illustrations beside their headings.
 
-Navigation shows **Editor** between Playground and Operations. From 841 to 925 px, the GitHub link remains visible as a labeled icon. On the learning page, Program and Patch lead to the same editor dialog. The examples use the same four tests as in the displayed source code. On the first call, the file size is 51 MB.
+Navigation uses **Graph** and **Ledger** to reach the playground and example history. **Editor** remains visible next to the language switch even when navigation collapses. The language switch keeps the current section. Both GitHub repositories also appear in the footer.
 
 ## Testing
 
@@ -37,7 +37,7 @@ The roadmap leads to [Testing](../../dist/review.html) and the download of the s
 | Number Field `#field` | Minimum 46 px height, Radius 8 px, 17 px JetBrains Mono 500 font | The label names the size. The unit is positioned on the right side. |
 | Copy Notification `#toast` | 15 px font, 12 × 18 px padding, bottom centered | "Copied" or a hint for manually copying the selected selection. The message disappears after 2.6 seconds. |
 
-**Getting Started with Kern** displays the npm version and two commands. With the first line you install `kern-graph` in the project. The second checks three rounding cases. Each copy action takes over its own line without the dollar sign. Check for text selection when clipboard access is denied. The changelog link in this section refers to the package status. The version above the main heading belongs to the embedded runtime.
+**Which package do I need?** shows two independent command pairs. Graph runs the three rounding tests. Ledger displays its CLI help. Copy each line without the dollar sign and check the text selection fallback with clipboard access denied. The runtime beside the offline editor has its own version link. Independent package versions come from their verified npm snapshots.
 
 Use a link to change location and a button for state change at the same location. The direct link to the editor opens the full environment. **Download Offline Editor** saves the standalone HTML file without website navigation. The label makes the intent clear.
 
@@ -59,7 +59,7 @@ On a change the local VM recalculates immediately. The number field also process
 
 On invalid input, `aria-invalid` marks the field. A specific correction hint replaces the result and the step count disappears. The test number in the footer describes the embedded cases of the example program. Entering your own input does not add a test.
 
-The separate patch demo shows an old instruction and a proposed one with minus and plus. **50 MB or more** fails at the boundary. **Over 50.5 MB** misses 50.25 MB. The equivalent comparison passes all six tests. All variants start from the original program.
+The patch and history examples share one comparison. Selecting a rule in either section updates the diff, the six test results, the active rule and the editor links. **50 MB or more** fails at the boundary. **Over 50.5 MB** misses 50.25 MB. The equivalent comparison passes all six tests. Every choice starts from the original program. This sample creates no ledger.
 
 ## Try operations in the graph
 
@@ -75,14 +75,11 @@ All values refer to the browser window width in CSS pixels. With multiple matchi
 
 | Width | Key Adjustment |
 | --- | --- |
-| At 1650 px | The entry area receives a 750 px minimum height. |
-| Up to 1160 px | Content width 90 %, smaller inner margins, 24 px in the control panel. |
-| Up to 990 px | Content width 92 %, header 70 px, source column 53 %, German title 5.35vw. |
-| Up to 840 px | Content width 89 %, menu toggle, centered hero with artwork below, English title `min(11.45vw, 80px)`. Playground and two-column sections stand one below the other. Source view 312 px high. |
-| Up to 560 px | Header 64 px, German title `clamp(30px, 9.85vw, 55px)`, body text 16 px, section title 36 px. Source view 270 px, control panel with 18 px inner margin. |
-| Up to 540 px | On reading pages, header actions become more compact. |
-| Up to 489 px | Image captions are removed. |
-| Up to 415 px | Next to the install command stands the short npm link. The package version remains visible in the documentation section. |
-| Up to 380 px | Actions in entry and exit stand individually across full width. The three source views use 10 px font size. |
+| Up to 1160 px | The content width increases to 90%. |
+| Up to 990 px | The content width increases to 92%. The header is 70 px high. |
+| Up to 840 px | Show the menu toggle. Stack the playground and the text and demo sections. |
+| Up to 740 px | Stack Graph and Ledger. Place the illustration beside each name and keep versions visible. |
+| Up to 560 px | Use a 64 px header and 16 px body text. |
+| Up to 365 px | Hide the editor icon and keep the text link. |
 
 Switch between both language versions for acceptance review. Pay special attention to the longest button texts, the view `monitor.kern.json`, and the message about invalid lists. The [Control Review](accessibility.md) describes steps with keyboard, zoom, and reduced movement.

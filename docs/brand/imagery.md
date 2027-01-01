@@ -6,9 +6,9 @@
 
 ## The Title Motif
 
-The [original motif](../../dist/assets/core.webp) shows three separate glass panels, a glowing center point, and fine conduits. It is an illustration generated for Kern. It does not represent physical hardware. The terms Graph, Bytecode, and VM on the website graphic provide orientation. For the actual sequence, use a labeled diagram.
+The [original motif](../../dist/assets/core.webp) shows three separate glass panels, a glowing center point, and fine conduits. It is an illustration generated for Kern. It does not represent physical hardware. It identifies Kern Graph on the website. For the actual sequence, use a labeled diagram.
 
-Place the illustration on Ink and keep bright edges away from the text. On broad areas, the text stands on the left, and the glowing center point is on the right. For a narrow excerpt, one of the outer panels may be cropped as long as the center remains readable. On smartphones, the motif moves under the action options. A light print page prefers the light logo variant and a concrete example.
+Place the illustration on Ink and keep bright edges away from the text. On broad areas, the text stands on the left, and the glowing center point is on the right. For a narrow excerpt, one of the outer panels may be cropped as long as the center remains readable. On the homepage the Graph and Ledger motifs sit above their names on wide screens and beside them on smartphones. A light print page prefers the light logo variant and a concrete example.
 
 ## Ledger
 

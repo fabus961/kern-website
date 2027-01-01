@@ -38,6 +38,8 @@ Start with the [German homepage](../../dist/index.html) via a local web server. 
 | --- | --- |
 | Reload, Tab, then press Enter | **To Content** becomes visible and leads past the header to the main content. |
 | Open menu with keyboard at 390 px width | The switch reports the expanded state. Focus jumps to the first navigation link. Tab moves to the next entries. Escape closes the menu and sets focus back to the switch. |
+| Select Graph, then Ledger in the menu | Each section is visible below the sticky header. Switching language retains the section. |
+| Copy each install command | Both copies of each command give the correct package. Without clipboard permission, the exact command remains selected. |
 | Move through the playground with Tab and Shift+Tab | Focus stays visible. Select the example and view with Space or Enter. The selected button is clearly marked. |
 | Select **Trace**, then switch to the source area | Arrow keys or Page Up and Page Down move content within the focused area. Tab moves focus out again. The focus frame remains visible at the edges. |
 | Set 50 MB, press right arrow on the slider | Field and slider show 51. The result displays six parts. Focus remains on the slider. |
@@ -60,7 +62,7 @@ Open the editor and replace the program with a single opening brace. After **Run
 
 1. Start at 1280 px window width and 100 % browser zoom. Repeat sequence with 200 % and 400 %. Additionally check a view width of 320 CSS pixels. Verify actual available space in the browser.
 2. Check long terms, menu, error messages, npm commands, and buttons at narrow widths. Page should remain operable without horizontal scrolling. Long code lines may scroll within their own area. Ensure the sticky header keeps the target and keyboard focus visible.
-3. Enable reduced motion in the system or browser emulation. At `prefers-reduced-motion: reduce`, scrolling is direct and transitions are disabled. The pulsing lights of the theme start only at `no-preference`. There, the loops last 5 seconds for the theme and 3.2 seconds for the markers.
+3. Enable reduced motion in the system or browser emulation. At `prefers-reduced-motion: reduce`, scrolling is direct and transitions are disabled. The pulsing lights of the theme start only at `no-preference`. The subtle light on each product illustration takes five seconds per transition.
 4. Check both language versions without JavaScript. Instructions and FAQ remain readable. A note explains why the interactive Playground is missing.
 
 Record the browser, operating system, language, zoom, window width, assistive technology and first failing step. Contrast calculations and these checks alone cannot establish accessibility conformance.

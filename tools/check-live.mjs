@@ -18,7 +18,7 @@ export function checkMap(host, xml, robots) {
 export function checkLedgerPage(html, editor = false) {
   const markers = editor
     ? ['id="ledger"', 'ledgerStart', 'ledgerExport', 'ledgerRestore']
-    : ['id="ledger"', 'id="ledger-editor"', 'id="vault"', 'id="vault-standard"', 'id="ledger-source"', 'src="/app.js?rev=' + commit + '"',
+    : ['id="graph-title"', 'id="ledger-title"', 'src="/assets/ledger.webp"', 'id="ledger"', 'id="ledger-editor"', 'id="vault"', 'id="vault-standard"', 'id="ledger-source"', 'src="/app.js?rev=' + commit + '"',
       ...['ledger', 'vault'].map(name => '/kern-ledger/blob/' + ledgerCommit + '/docs/users/' + name + '.md')]
   for (const marker of markers) assert.ok(html.includes(marker), 'Missing Ledger marker ' + marker)
 }

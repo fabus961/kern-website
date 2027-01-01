@@ -15,6 +15,7 @@
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 40 40"><path d="M5 3v34M34 4 14 20l20 16" stroke-width="7" stroke-linecap="butt"/><circle cx="33" cy="20" r="3.5" stroke="none" fill="currentColor"/></symbol>
     <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.71 1.27 3.38.98.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.79.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v5h5m-5 0a9 9 0 1 1 1 7M12 7v5l3 2"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.54-.84l11.34 7.2a1 1 0 0 1 0 1.68l-11.34 7.2A1 1 0 0 1 6 19.2Z" fill="currentColor"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3.5-2-6.5-2-10-1v14c3.5-1 6.5-1 10 1 3.5-2 6.5-2 10-1V5c-3.5-1-6.5-1-10 1v14"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M15.5 5.2A2.2 2.2 0 0 0 13.3 3H5.2A2.2 2.2 0 0 0 3 5.2v8.1a2.2 2.2 0 0 0 2.2 2.2"/></symbol>
@@ -34,8 +35,8 @@
       <a class="brand" href="#overview" aria-label="Kern"><svg><use href="#mark"/></svg>Kern</a>
       <nav id="navigation" aria-label="Navigation">
         <a href="#overview" aria-current="location" data-en="Overview">Überblick</a>
-        <a href="#playground">Playground</a>
-        <a href="{{editor}}">Editor</a>
+        <a href="#graph">Graph</a>
+        <a href="#ledger">Ledger</a>
         <a href="{{operations}}" data-en="Operations">Operationen</a>
         <a href="#docs" data-en="Documentation">Dokumentation</a>
         <a href="{{research}}" data-en="Research">Forschung</a>
@@ -43,7 +44,7 @@
       </nav>
       <div class="tools">
         {{switch}}
-        <a class="btn small github" href="https://github.com/fabus961/kern" aria-label="GitHub"><svg><use href="#git"/></svg><span>GitHub</span></a>
+        <a class="btn small editor-link" href="{{editor}}">Editor<svg aria-hidden="true"><use href="#console"/></svg></a>
         <button id="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menü" data-label="Menu"><svg><use href="#menu"/></svg></button>
       </div>
     </div>
@@ -52,30 +53,50 @@
     <section id="overview">
       <div class="wrap hero">
         <div class="intro">
-          <div class="versionline"><a href="https://github.com/fabus961/kern/blob/{{commit}}/CHANGELOG.md" id="version">v{{version}}</a><span>Open Source</span></div>
           <h1><span data-en="Trace the logic.">Logik verfolgen.</span> <br><em data-en="Test the change.">Änderungen testen.</em></h1>
-          <p data-en="Kern is a typed dataflow language. You connect inputs, calculations and outputs in a JSON graph. Kern checks that the types match before the program runs.">Kern ist eine typisierte Datenflusssprache. Du verbindest Eingaben, Berechnungen und Ausgaben in einem JSON-Graphen. Kern prüft vor dem Start, ob die Typen zusammenpassen.</p>
-          <div class="actions">
-            <a class="btn primary" href="#playground"><svg><use href="#play"/></svg><span data-en="Try Kern">Jetzt ausprobieren</span></a>
-            <a class="btn" href="#docs"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></a>
-          </div>
-          <div class="install-line">
-            <button class="install-copy" data-copy="install" aria-label="npm-Befehl kopieren" data-label="Copy npm command"><span aria-hidden="true">$</span><code>npm install kern-graph</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
-            <a href="{{npmUrl}}" class="npm-link">npm <span class="npm-number">v{{npmVersion}}</span> <span aria-hidden="true">↗</span></a>
-          </div>
+          <p data-en="Kern is a typed dataflow language.">Kern ist eine typisierte Datenflusssprache.</p>
         </div>
-        <div class="art" aria-hidden="true">
-          <img src="/assets/core.webp" width="1402" height="1122" fetchpriority="high" alt="">
-          <div class="tag graph">Graph</div><div class="tag byte">Bytecode</div><div class="tag vm">VM</div>
+        <div class="products">
+          <article aria-labelledby="graph-title">
+            <div class="art"><img src="/assets/core.webp" width="1402" height="1122" fetchpriority="high" alt=""></div>
+            <div class="product-title">
+              <h2 id="graph-title">Kern Graph</h2>
+              <a class="npm-link" href="{{npmUrl}}" aria-label="kern-graph auf npm, Version {{npmVersion}}" data-label="kern-graph on npm, version {{npmVersion}}">npm v{{npmVersion}}</a>
+            </div>
+            <p data-en="Connect inputs and rules in a JSON graph. Check types, run tests and trace each result.">Verbinde Eingaben und Regeln im JSON-Graphen. Teste, wie eine Änderung das Ergebnis beeinflusst.</p>
+            <div class="actions">
+              <a class="btn primary" href="#playground"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Try Graph">Graph ausprobieren</span></a>
+              <a class="btn repo" href="https://github.com/fabus961/kern" aria-label="Kern Graph – GitHub"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+            </div>
+            <div class="install-line">
+              <button class="install-copy" data-copy="install" aria-label="Graph-Installation kopieren" data-label="Copy Graph installation"><span aria-hidden="true">$</span><code>npm install kern-graph</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            </div>
+          </article>
+          <article aria-labelledby="ledger-title">
+            <div class="art"><img src="/assets/ledger.webp" width="1536" height="1024" fetchpriority="high" alt=""></div>
+            <div class="product-title">
+              <h2 id="ledger-title">Kern Ledger</h2>
+              <a class="npm-link" href="{{ledgerNpmUrl}}" aria-label="kern-ledger auf npm, Version {{ledgerNpmVersion}}" data-label="kern-ledger on npm, version {{ledgerNpmVersion}}">npm v{{ledgerNpmVersion}}</a>
+            </div>
+            <p data-en="Keep an encrypted history of changes and tests. Compare revisions and restore an earlier rule.">Speichere Änderungen und Tests verschlüsselt. Vergleiche Versionen und stelle frühere Regeln wieder her.</p>
+            <div class="actions">
+              <a class="btn primary" href="#ledger"><svg aria-hidden="true"><use href="#history"/></svg><span data-en="View history">Verlauf ansehen</span></a>
+              <a class="btn repo" id="ledger-source" href="https://github.com/fabus961/kern-ledger" aria-label="Kern Ledger – GitHub"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+            </div>
+            <div class="install-line">
+              <button class="install-copy" data-copy="ledger" aria-label="Ledger-Installation kopieren" data-label="Copy Ledger installation"><span aria-hidden="true">$</span><code>npm install kern-ledger</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <div id="graph">
     <section id="playground" class="band">
       <div class="wrap">
         <div class="section-top">
-          <div><div class="eyebrow"><svg><use href="#console"/></svg>Playground</div>
-          <h2 data-en="Kern in action">Kern in Aktion</h2></div>
+          <div><div class="eyebrow"><svg><use href="#nodes"/></svg>Kern Graph</div>
+          <h2>Playground</h2></div>
           <div class="segments" id="samples" role="group" aria-label="Beispiel" data-label="Example">
             <button data-example="stock" aria-pressed="true" data-en="Restocking">Nachbestellung</button>
             <button data-example="support" aria-pressed="false" data-en="IT support">IT-Support</button>
@@ -128,43 +149,44 @@
 
     <section id="patch" class="band"><div class="wrap split">
       <div>
-        <div class="eyebrow"><svg><use href="#nodes"/></svg>Graph Patches</div>
+        <div class="eyebrow"><svg><use href="#nodes"/></svg>Kern Graph · Patch</div>
         <h2 data-en="One node changes the decision.">Ein Knoten ändert die Entscheidung.</h2>
         <p data-en="The planner splits files over 50 MB. Which changes would alter the result at 50 or 50.25 MB? Test each comparison against the same six cases.">Der Planer teilt Dateien über 50 MB auf. Welche Änderungen wirken sich bei 50 oder 50,25 MB aus? Prüfe jeden Vergleich an denselben sechs Fällen.</p>
       </div>
       <div class="patch-demo">
         <div class="patch-title"><svg><use href="#nodes"/></svg>upload.kern.json <span>/let/chunked</span></div>
         <div class="diff"><code id="old"></code><code id="new"></code></div>
-        <div class="patch-actions"><button class="btn small" data-patch="ge" aria-pressed="true" data-en="50 MB or more">Ab 50 MB</button><button class="btn small" data-patch="shift" aria-pressed="false" data-en="Over 50.5 MB">Über 50,5 MB</button><button class="btn small" data-patch="lt" aria-pressed="false" data-en="Over 50 MB">Über 50 MB</button></div>
+        {{comparisons}}
         <p id="verdict" aria-live="polite"></p>
-        <a id="try-patch" href="{{editor}}" data-en="Review this patch in the editor →">Diesen Patch im Editor prüfen →</a>
+        <a id="try-patch" href="{{editor}}" data-en="Review this patch in the editor">Diesen Patch im Editor prüfen</a>
       </div>
     </div></section>
+    </div>
 
     <section id="ledger" class="band"><div class="wrap split">
       <div>
-        <div class="eyebrow"><svg><use href="#nodes"/></svg>Kern Ledger</div>
+        <div class="eyebrow"><svg><use href="#history"/></svg>Kern Ledger</div>
         <h2 data-en="Which rule survived the review?">Welche Regel blieb nach dem Test?</h2>
-        <p data-en="The sample history follows the patch above. Select another comparison to see which version would remain active.">Der Beispielverlauf zeigt den Patch von oben. Wähle dort einen anderen Vergleich und sieh nach, welche Version gelten würde.</p>
-        <p data-en="Open Ledger in the editor and keep the key separate. Autosave skips Ledger tabs. Export the encrypted history and check the download before closing. Restoring a revision adds a new entry.">Öffne Ledger im Editor und bewahre den Schlüssel separat auf. Autosave lässt Ledger-Tabs aus. Exportiere den verschlüsselten Verlauf und prüfe den Download vor dem Schließen. Beim Wiederherstellen kommt ein neuer Eintrag dazu.</p>
-        <div class="actions"><a id="ledger-editor" class="btn primary" href="{{editor}}" data-en="Try it in the editor">Im Editor ausprobieren</a><a href="#patch" data-en="Change the patch ↑">Patch wechseln ↑</a></div>
-        <div id="ledger-install">
-          <div class="install-line">
-            <button class="install-copy" data-copy="ledger" aria-label="Ledger-Installation kopieren" data-label="Copy Ledger installation"><span aria-hidden="true">$</span><code>npm install kern-ledger</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
-            <a href="{{ledgerNpmUrl}}" class="npm-link">npm v{{ledgerNpmVersion}} <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="ledger-links"><code>npx kern-ledger --help</code><a href="{{ledgerReleaseUrl}}" data-en="Release">Release</a><a href="{{ledgerChangesUrl}}" data-en="Changelog">Änderungen</a></div>
+        <p data-en="The upload planner splits files over 50 MB. Choose a comparison to see which patch passes all six tests and which rule stays active.">Der Upload-Planer teilt Dateien über 50 MB auf. Wähle einen Vergleich und sieh nach, welcher Vorschlag alle sechs Tests besteht und welche Regel aktiv bleibt.</p>
+        <noscript><p data-en="The proposed rule would split exactly 50 MB. One test fails, so the original rule stays active. Enable JavaScript to try the other comparisons.">Der Vorschlag würde bereits 50 MB aufteilen. Ein Test schlägt fehl, die ursprüngliche Regel bleibt aktiv. Aktiviere JavaScript für weitere Vergleiche.</p></noscript>
+        <p data-en="To keep your own history, enable Ledger in the editor. Back up the key separately. Export and check your encrypted history before closing. Autosave skips Ledger tabs.">Für einen eigenen Verlauf aktiviere Ledger im Editor. Sichere den Schlüssel separat. Exportiere und prüfe den verschlüsselten Verlauf vor dem Schließen. Autosave lässt Ledger-Tabs aus.</p>
+        <div class="actions"><a id="ledger-editor" class="btn primary" href="{{editor}}" data-en="Try it in the editor">Im Editor ausprobieren</a><a href="#vault" data-en="Estimate storage costs">Speicherkosten schätzen</a></div>
+        <div class="ledger-guides">
+          <a href="#ledger-install" data-en="Install Ledger">Ledger installieren</a>
+          <a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/decisions/ledger-assurance.md" data-en="Security checks">Sicherheitsprüfungen</a>
+          <a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/decisions/ADR-008-ledger.md" data-en="Design and limits">Aufbau und Grenzen</a>
         </div>
       </div>
       <div class="patch-demo ledger-demo">
-        <div class="patch-title"><svg><use href="#console"/></svg>kern ledger log <span data-en="Example">Beispiel</span></div>
-        <ol aria-live="polite">
+        <div class="patch-title"><svg><use href="#console"/></svg>kern-ledger log <span data-en="Example">Beispiel</span></div>
+        {{comparisons}}
+        <ol aria-live="polite" aria-atomic="true">
           <li><b data-en="Original rule">Ausgangsregel</b><code>sizeMB &gt; 50</code></li>
           <li><b id="ledger-status"></b><code id="ledger-proposal"></code></li>
           <li><b data-en="Active after review">Nach der Prüfung aktiv</b><code id="ledger-current"></code></li>
         </ol>
         <p data-en="This example saves nothing. To detect a replaced history, keep a signed checkpoint separately.">Dieses Beispiel speichert nichts. Um einen ausgetauschten Verlauf zu erkennen, bewahre einen signierten Prüfpunkt separat auf.</p>
-        <a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/ledger.md" data-en="CLI, backups and signatures →">CLI, Sicherungen und Signaturen →</a>
+        <a href="#patch" data-en="Inspect the change in Graph">Änderung in Graph ansehen</a>
       </div>
     </div></section>
 
@@ -174,10 +196,10 @@
         <h2 data-en="How much does a year of history cost?">Was kostet ein Jahr Verlauf?</h2>
         <p data-en="Bundle changes into signed, encrypted archives. With S3 Object Lock, the CLI can protect each version from deletion until a date you approve. A receipt lets you retrieve that exact version.">Fasse Änderungen in signierten, verschlüsselten Archiven zusammen. Mit S3 Object Lock kann die CLI jede Version bis zu deinem Stichtag vor dem Löschen schützen. Mit dem Beleg holst du genau diese Version zurück.</p>
         <p data-en="Try 30 days instead of 365. Glacier Instant Retrieval bills at least 90 days and 128 KiB per archive. Bundling small changes can save space and requests.">Teste 30 statt 365 Tage. Bei Glacier Instant Retrieval zahlst du pro Archiv für mindestens 90 Tage und 128 KiB. Wenn du kleine Änderungen bündelst, kannst du Speicher und Anfragen sparen.</p>
-        <div class="actions"><a class="btn" href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/vault.md" data-en="Plan and recover an archive →">Archiv planen und wiederherstellen →</a></div>
+        <div class="actions"><a class="btn" href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/vault.md" data-en="Plan and recover an archive">Archiv planen und wiederherstellen</a></div>
       </div>
       <div class="patch-demo vault-demo">
-        <div class="patch-title"><svg><use href="#console"/></svg>kern ledger vault plan</div>
+        <div class="patch-title"><svg><use href="#console"/></svg>kern-ledger vault plan</div>
         <div class="vault-fields">
           <label><span data-en="Archives">Archive</span><input id="vault-count" type="number" value="1000" required min="1" max="1000000" step="1" inputmode="numeric"></label>
           <label><span data-en="KiB each">KiB je Archiv</span><input id="vault-size" type="number" value="64" required min="1" max="131072" step="1" inputmode="numeric"></label>
@@ -218,21 +240,31 @@
 
     <section id="docs" class="band"><div class="wrap split">
       <div><div class="eyebrow"><svg><use href="#book"/></svg><span data-en="Documentation">Dokumentation</span></div>
-        <h2 data-en="Start with Kern">Einstieg in Kern</h2>
+        <h2 data-en="Which package do I need?">Welches Paket brauche ich?</h2>
+        <p><span data-en="One package is enough. Graph includes the command">Ein Paket genügt. Graph enthält den Befehl</span> <code>kern ledger</code>. <span data-en="For the dedicated Ledger CLI, choose">Für die separate Ledger-CLI wähle</span> <code>kern-ledger</code>. <span data-en="It includes a compatible Graph runtime.">Die passende Graph-Laufzeit wird mitinstalliert.</span></p>
         <div class="terminal" id="install">
-          <div class="terminal-heading"><span><svg aria-hidden="true"><use href="#console"/></svg>Node.js 20+</span><a href="{{npmUrl}}">kern-graph@{{npmVersion}} ↗</a></div>
-          <button data-copy="install" aria-label="Installation kopieren" data-label="Copy installation"><span aria-hidden="true">$</span><code>npm install kern-graph</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <div class="terminal-heading"><span><svg aria-hidden="true"><use href="#console"/></svg>Node.js 20+</span><a href="{{npmUrl}}">kern-graph@{{npmVersion}}</a></div>
+          <button data-copy="install" aria-label="Graph-Installation kopieren" data-label="Copy Graph installation"><span aria-hidden="true">$</span><code>npm install kern-graph</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
           <button data-copy="example" aria-label="Testbefehl kopieren" data-label="Copy test command"><span aria-hidden="true">$</span><code>npx kern ops round | npx kern test -</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
           <p data-en="Run these commands in your project. The second runs three rounding tests.">Installiere Kern in deinem Projekt. Der zweite Befehl prüft drei Beispiele zum Runden.</p>
         </div>
         <div class="package-links"><a href="{{releaseUrl}}" data-en="Release notes">Versionshinweise</a><a href="{{changesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern/tree/v{{npmVersion}}#javascript-api" data-en="JavaScript API">JavaScript-API</a></div>
-        <p class="offline-info" data-en="Take the editor offline as a single HTML file. Use EN or DE to switch languages.">Der komplette Editor passt in eine HTML-Datei. Lade ihn einmal herunter und programmiere auch offline.</p>
+        <div class="terminal" id="ledger-install">
+          <div class="terminal-heading"><span><svg aria-hidden="true"><use href="#console"/></svg>Node.js 20+</span><a href="{{ledgerNpmUrl}}">kern-ledger@{{ledgerNpmVersion}}</a></div>
+          <button data-copy="ledger" aria-label="Ledger-Installation kopieren" data-label="Copy Ledger installation"><span aria-hidden="true">$</span><code>npm install kern-ledger</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <button data-copy="ledger-help" aria-label="Ledger-Hilfebefehl kopieren" data-label="Copy Ledger help command"><span aria-hidden="true">$</span><code>npx kern-ledger --help</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <p data-en="List the commands for recording changes, comparing revisions and verifying a history.">Der zweite Befehl zeigt, wie du Änderungen erfasst, Versionen vergleichst und den Verlauf prüfst.</p>
+        </div>
+        <div class="package-links"><a href="{{ledgerReleaseUrl}}" data-en="Release notes">Versionshinweise</a><a href="{{ledgerChangesUrl}}">Changelog</a><a href="https://github.com/fabus961/kern-ledger/tree/v{{ledgerNpmVersion}}#javascript" data-en="JavaScript API">JavaScript-API</a></div>
+        <p class="offline-info"><span data-en="The offline editor includes Graph and Ledger. Runtime">Der Offline-Editor enthält Graph und Ledger. Laufzeit</span> <a href="https://github.com/fabus961/kern/blob/{{commit}}/CHANGELOG.md" id="version">v{{version}}</a></p>
         <a href="/kern/editor.txt?rev={{commit}}" download="Kern.html" class="btn"><svg><use href="#download"/></svg><span data-en="Download offline editor">Offline-Editor herunterladen</span></a>
       </div>
       <div class="resource-list">
         <a href="{{learn}}"><svg><use href="#console"/></svg><div><h3 data-en="Learn Kern">Kern lernen</h3><span data-en="Build and test an upload planner step by step">Schritt für Schritt einen Upload-Planer testen</span></div></a>
         <a href="{{operations}}"><svg><use href="#nodes"/></svg><div><h3 data-en="Operations">Operationen</h3><span data-en="Explore all 30 operations with live examples">Alle 30 Operationen am Beispiel ausprobieren</span></div></a>
         <a href="https://github.com/fabus961/kern/blob/main/docs/users/README.md"><svg><use href="#book"/></svg><div><h3 data-en="User guide">Benutzerhandbuch</h3><span data-en="First program, editor and command line">Erstes Programm, Editor und Kommandozeile</span></div></a>
+        <a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/ledger.md"><svg><use href="#history"/></svg><div><h3>Kern Ledger</h3><span data-en="CLI, encrypted backups and signed checkpoints">CLI, verschlüsselte Sicherungen und signierte Prüfpunkte</span></div></a>
+        <a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/vault.md"><svg><use href="#download"/></svg><div><h3>Ledger Vault</h3><span data-en="Cost, retention and recovery">Kosten, Aufbewahrung und Wiederherstellung</span></div></a>
         <a href="https://github.com/fabus961/kern/blob/main/docs/ai/README.md"><svg><use href="#nodes"/></svg><div><h3 data-en="AI documentation">KI-Dokumentation</h3><span data-en="Model context, prompts and safe edits">Modellkontext, Prompts und Änderungen prüfen</span></div></a>
         <a href="https://github.com/fabus961/kern/blob/main/BYTECODE.md"><svg><use href="#chip"/></svg><div><h3 data-en="Bytecode and runtime">Bytecode und Laufzeit</h3><span data-en="Binary format and virtual machine">Binärformat und virtuelle Maschine</span></div></a>
         <a href="{{brand}}"><svg><use href="#mark"/></svg><div><h3 data-en="Brand and press kit">Marke und Presse</h3><span data-en="Brand guidelines, logos and press resources">Markenhandbuch, Logos und Vorlagen</span></div></a>
@@ -245,13 +277,10 @@
       <div class="eyebrow">Roadmap</div>
       <h2 data-en="Where does Kern help?">Wann hilft Kern?</h2>
       <p><span data-en="Can you spot a faulty change more quickly with Kern? Our first 24 model runs leave that question open. So far, we have tested the scoring with 64 simulated decisions.">Entdeckst du eine falsche Änderung mit Kern schneller? Die ersten 24 Modellläufe lassen diese Frage offen. Die Auswertung haben wir bisher mit 64 simulierten Entscheidungen geprüft.</span> <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-status.md" data-en="Findings so far">Zum Zwischenstand</a></p>
-      <p><a id="ledger-source" href="https://github.com/fabus961/kern-ledger" data-en="Kern Ledger · Source and tests on GitHub">Kern Ledger · Quellcode und Tests auf GitHub</a></p>
-      <p><a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/users/vault.md" data-en="Ledger Vault · Cost, retention and recovery">Ledger Vault · Kosten, Aufbewahrung und Wiederherstellung</a></p>
-      <p><a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/decisions/ledger-assurance.md" data-en="Ledger · Security checks and scope">Ledger · Sicherheitsprüfungen und Grenzen</a></p>
-      <p><a href="https://github.com/fabus961/kern-ledger/blob/{{ledgerCommit}}/docs/decisions/ADR-008-ledger.md" data-en="Kern Ledger · Design and limits">Kern Ledger · Aufbau und Grenzen</a></p>
       <p class="study-links"><a href="{{review}}" data-en="Try a review">Prüfübung starten</a> · <a href="/kern/review.txt?rev={{commit}}" download="Kern-Review.html" data-en="Save offline">Offline speichern</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/needs.md" data-en="Interview guide">Gesprächsleitfaden</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-plan.md" data-en="Study plan">Prüfplan</a> · <a href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-service.md" data-en="Data collection plan">Erhebungsplan</a></p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span data-en="View roadmap">Zur Roadmap</span></a>
+        <a class="btn primary" href="https://github.com/fabus961/kern/blob/main/ROADMAP.md"><svg><use href="#nodes"/></svg><span data-en="Graph roadmap">Graph-Roadmap</span></a>
+        <a class="btn" href="https://github.com/fabus961/kern-ledger/blob/main/ROADMAP.md"><svg><use href="#history"/></svg><span data-en="Ledger roadmap">Ledger-Roadmap</span></a>
         <a class="btn" href="https://github.com/fabus961/kern/blob/{{commit}}/docs/decisions/research-review.md"><span data-en="Research review">Forschungsreview</span></a>
         <a class="btn" href="https://github.com/fabus961/kern/blob/main/CONTRIBUTING.md"><svg><use href="#git"/></svg><span data-en="Contribute on GitHub">Auf GitHub mitmachen</span></a>
       </div>
@@ -264,7 +293,8 @@
     <a href="https://github.com/fabus961/kern/blob/main/LICENSE" data-en="MIT License">MIT-Lizenz</a>
     <a href="https://github.com/fabus961/kern/blob/main/SECURITY.md" data-en="Security">Sicherheit</a>
     <a href="https://github.com/fabus961/kern-website" data-en="Website source">Website-Code</a>
-    <a href="https://github.com/fabus961/kern" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+    <a href="https://github.com/fabus961/kern" class="repo" aria-label="Kern Graph – GitHub"><svg aria-hidden="true"><use href="#git"/></svg>Graph</a>
+    <a href="https://github.com/fabus961/kern-ledger" class="repo" aria-label="Kern Ledger – GitHub"><svg aria-hidden="true"><use href="#git"/></svg>Ledger</a>
   </div></footer>
   <div id="toast" role="status"></div>
 </body>

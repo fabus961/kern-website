@@ -6,14 +6,14 @@
 
 [![Verify website](https://github.com/fabus961/kern-website/actions/workflows/verify.yml/badge.svg)](https://github.com/fabus961/kern-website/actions/workflows/verify.yml)
 
-[Kern](https://github.com/fabus961/kern) is a typed dataflow language. On this bilingual site the playground executes five programs in the browser. The three highlighted values come from the inputs and the VM trace. Their types come from the checked program.
+[Kern](https://github.com/fabus961/kern) is a typed dataflow language. The homepage pairs [Kern Graph](https://kern-artificial.dev/en/#graph) with [Kern Ledger](https://kern-artificial.dev/en/#ledger). Each has its own npm release, install command, demo and repository. On this bilingual site the playground executes five programs in the browser. The three highlighted values come from the inputs and the VM trace. Their types come from the checked program.
 
 - [Restocking](https://kern-artificial.dev/en/?example=stock#playground) · Change the stock on hand from 57 to 56. Falling one unit short triggers a full carton of twelve.
 - [IT support](https://kern-artificial.dev/en/?example=support#playground) · Toggle the workaround. See how a count (`num`) affects a decision (`bool`) and a queue name (`str`). The trace shows which branches ran.
 - [Upload](https://kern-artificial.dev/en/?example=upload#playground) · Change the file size from 50 to 50.25 MB. The trace shows why the planner now produces six chunks. Propose a threshold of 50.5 MB. Test four of six prevents the patch from being applied.
 - [File batch](https://kern-artificial.dev/en/?example=batch#playground) and [API monitor](https://kern-artificial.dev/en/?example=monitor#playground) · Try an empty list or a latency threshold equal to the sample mean.
 
-The [Ledger example](https://kern-artificial.dev/en/#ledger) reflects the proposed upload comparison and the six real tests. The public example stores no events. For a real local history open the editor, choose **Ledger**, save the generated key separately, then review and apply the patch. Export before closing. The [manual](https://github.com/fabus961/kern/blob/main/docs/users/ledger.md) explains the CLI, signatures, retention and trust boundary. Never commit an archive or a key to this repository.
+Choose an upload comparison in [Graph](https://kern-artificial.dev/en/#patch) or [Ledger](https://kern-artificial.dev/en/#ledger). Both views use the same six tests. Ledger shows which rule remains active. The public example stores no events. For a real local history open the editor, choose **Ledger**, save the generated key separately, then review and apply the patch. Export before closing. The [manual](https://github.com/fabus961/kern-ledger/blob/main/docs/users/ledger.md) explains the CLI, signatures, retention and trust boundary. Never commit an archive or a key to this repository.
 
 The two practical lessons come from `web/lessons.json` in the pinned Kern revision. The other three programs come from `examples/`. The editor receives the selected example and current typed inputs locally. Only the example name goes into the page URL.
 
@@ -31,6 +31,10 @@ python3 -m http.server 8080 --directory dist
 
 The homepage download saves a self-contained `Kern.html` with runtime, tests, examples and both languages. The [download source](dist/kern/editor.txt) uses a text extension to keep host-injected scripts out of the offline file. The [online editor](dist/editor.html) has its own metadata. Compare the download with `cmp Kern.html ../kern/Kern.html`.
 
+## Choose a package
+
+Use [Graph](https://www.npmjs.com/package/kern-graph) for the runtime, tests and bundled `kern ledger` command. For the dedicated CLI, [install Ledger](https://kern-artificial.dev/en/#ledger-install) with `npm install kern-ledger` and run `npx kern-ledger --help`. It includes a compatible Graph runtime. [Ledger release metadata](src/npm-ledger.json) updates independently. A Ledger-only release keeps the embedded editor and its manuals pinned.
+
 ## Install Kern from npm
 
 Use Node.js 20 or later. Run in an empty project. The rounding example should pass three tests.
@@ -43,9 +47,9 @@ npx kern ops round | npx kern test -
 
 The [installation section](https://kern-artificial.dev/en/#install) links to [npm](https://www.npmjs.com/package/kern-graph), the release, changelog and JavaScript API. The package version comes from a [verified snapshot](src/npm.json) with name, version, commit and integrity. The editor revision is shown separately. The build works offline.
 
-[One release per feature](https://github.com/fabus961/kern/blob/main/docs/maintainers/README.md) starts in the language repository. One English `feat:` commit on main triggers a minor release, `fix:` and `perf:` a patch. For breaking changes include `!` and the migration footer. Documentation and tooling alone do not trigger publication.
+[Graph](https://github.com/fabus961/kern/blob/main/docs/maintainers/README.md) and [Ledger](https://github.com/fabus961/kern-ledger/blob/main/RELEASING.md) each release one feature at a time. One English `feat:` commit on main triggers a minor release, `fix:` and `perf:` a patch. For breaking changes include `!` and the migration footer. Documentation and tooling alone do not trigger publication.
 
-The [website workflow](.github/workflows/npm.yml) checks twice an hour and on manual dispatch. The [verifier](tools/npm-release.mjs) compares the public npm archive and integrity with the stable GitHub release, annotated tag and checksums. A new verified version updates both languages, guides, playground, examples and editor. The workflow tests the pages and browser behavior, rechecks the public package before pushing and checks the primary deployment. When the package is unchanged, a manual or workflow check rebuilds from the editor revision in `dist/kern/data.js` and verifies that the generated files stay identical. This preserves example and documentation updates made after the last package release. A new package selects the verified release commit for both the editor and the package. No change means no commit. The separate Sites mirror needs its own build and publication.
+The [website workflow](.github/workflows/npm.yml) checks twice an hour and on manual dispatch. The [verifier](tools/npm-release.mjs) compares the public npm archive and integrity with the stable GitHub release, annotated tag and checksums. A new verified Graph version updates both languages, guides, playground, examples and editor. Each home page advertises the two releases separately in HTML and structured data. The workflow tests the pages and browser behavior, rechecks the public package before pushing and checks the primary deployment. When the package is unchanged, a manual or workflow check rebuilds from the editor revision in `dist/kern/data.js` and verifies that the generated files stay identical. This preserves example and documentation updates made after the last package release. A new Graph version selects the verified release commit for both the editor and Graph. No change means no commit. The separate Sites mirror needs its own build and publication.
 
 If versions or checksums disagree, keep the last verified snapshot. Check the [release workflow](https://github.com/fabus961/kern/actions/workflows/verify.yml). After a concurrent push, synchronize from the latest website commit. After a successful push, compare the deployed commit with main.
 

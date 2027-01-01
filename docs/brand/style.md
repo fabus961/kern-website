@@ -41,7 +41,7 @@ Mint on Ink achieves 15.11 to 1. Pine on Chalk achieves 6.52 to 1. Avoid using M
 | Use Case | Family and Weight | Reference Value on Desktop |
 | --- | --- | --- |
 | Logo in Navigation | Manrope 800 | 29 px, Letter Spacing −0.047 em |
-| Homepage title | Manrope 700 | German up to 70 px, English up to 85 px, line height 1.09, letter spacing −0.055 em |
+| Homepage title | Manrope 700 | Both languages up to 76 px, line height 1.06, letter spacing −0.055 em |
 | Section Title | Manrope 700 | 38 to 57 px, Line Height 1.13 |
 | Reading Paragraph | Manrope 500 | 18 px, Line Height 1.65 |
 | Button | Manrope 700 | 16 px, Line Height 1.3 |

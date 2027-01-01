@@ -4,6 +4,10 @@
 
 Kern is an open-source, typed dataflow language. A JSON graph connects inputs, calculations and outputs. Each node names a calculation. People and AI agents can propose a focused change, inspect its effects and run embedded tests before accepting it. The CLI, local editor and JavaScript library are three ways to work with the same program.
 
+## Graph and Ledger
+
+Use **Kern** for the language. **Kern Graph** (`kern-graph`) runs typed JSON graphs and checks proposed edits. **Kern Ledger** (`kern-ledger`) records an encrypted history when enabled. The Graph package also includes the `kern ledger` command. The dedicated Ledger package brings a compatible Graph runtime. Keep both versions independently linked. The shared example demonstrates a failed test and its effect on the active rule. The example records no history.
+
 ## Tagline
 
 **Trace the logic. Test the change.** The German website uses **Logik verfolgen. Änderungen testen.**
