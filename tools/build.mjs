@@ -14,6 +14,7 @@ import { faq } from './faq.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const template = readFileSync(join(root, 'src/home.html'), 'utf8')
 const npm = npmRelease(JSON.parse(readFileSync(join(root, 'src/npm.json'), 'utf8')))
+const ledgerNpm = npmRelease(JSON.parse(readFileSync(join(root, 'src/npm-ledger.json'), 'utf8')), 'kern-ledger')
 const check = process.argv.includes('--check')
 function output(path, body) {
   const file = join(root, 'dist', path)
@@ -137,6 +138,10 @@ for (const page of [...pages, ...trials]) {
           .replace('{{metadata}}', metadata(page))
           .replace('{{switch}}', language(page))
           .replace('{{version}}', version)
+          .replaceAll('{{ledgerNpmVersion}}', ledgerNpm.version)
+          .replaceAll('{{ledgerNpmUrl}}', ledgerNpm.url)
+          .replaceAll('{{ledgerReleaseUrl}}', ledgerNpm.release)
+          .replaceAll('{{ledgerChangesUrl}}', ledgerNpm.changes)
           .replaceAll('{{npmVersion}}', npm.version)
           .replaceAll('{{npmUrl}}', npm.url)
           .replaceAll('{{releaseUrl}}', npm.release)
@@ -176,6 +181,8 @@ output(
 
 - [npm · kern-graph ${npm.version}](${npm.url}) · Node.js 20+ · \`npm install kern-graph\` · \`npx kern --version\`
 - [Release notes and packaged downloads](${npm.release}) · [Changelog](${npm.changes})
+- [npm · kern-ledger ${ledgerNpm.version}](${ledgerNpm.url}) · \`npm install kern-ledger\` · \`npx kern-ledger --help\`
+- [Ledger release](${ledgerNpm.release}) · [Ledger changelog](${ledgerNpm.changes})
 
 - [English overview and browser playground](${origin}/en/)
 - [Deutsch und interaktiver Playground](${origin}/)

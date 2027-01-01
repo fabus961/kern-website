@@ -148,6 +148,13 @@
         <p data-en="The sample history follows the patch above. Select another comparison to see which version would remain active.">Der Beispielverlauf zeigt den Patch von oben. Wähle dort einen anderen Vergleich und sieh nach, welche Version gelten würde.</p>
         <p data-en="Open Ledger in the editor and keep the key separate. Autosave skips Ledger tabs. Export the encrypted history and check the download before closing. Restoring a revision adds a new entry.">Öffne Ledger im Editor und bewahre den Schlüssel separat auf. Autosave lässt Ledger-Tabs aus. Exportiere den verschlüsselten Verlauf und prüfe den Download vor dem Schließen. Beim Wiederherstellen kommt ein neuer Eintrag dazu.</p>
         <div class="actions"><a id="ledger-editor" class="btn primary" href="{{editor}}" data-en="Try it in the editor">Im Editor ausprobieren</a><a href="#patch" data-en="Change the patch ↑">Patch wechseln ↑</a></div>
+        <div id="ledger-install">
+          <div class="install-line">
+            <button class="install-copy" data-copy="ledger" aria-label="Ledger-Installation kopieren" data-label="Copy Ledger installation"><span aria-hidden="true">$</span><code>npm install kern-ledger</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <a href="{{ledgerNpmUrl}}" class="npm-link">npm v{{ledgerNpmVersion}} <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="ledger-links"><code>npx kern-ledger --help</code><a href="{{ledgerReleaseUrl}}" data-en="Release">Release</a><a href="{{ledgerChangesUrl}}" data-en="Changelog">Änderungen</a></div>
+        </div>
       </div>
       <div class="patch-demo ledger-demo">
         <div class="patch-title"><svg><use href="#console"/></svg>kern ledger log <span data-en="Example">Beispiel</span></div>

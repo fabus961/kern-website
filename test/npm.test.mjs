@@ -74,3 +74,30 @@ test('npm · keep newer lessons for an unchanged release and advance both pins o
   assert.throws(() => editorRevision(sample, false, source.replace(sample.version, '1.8.0')))
   assert.throws(() => editorRevision({ ...sample, commit: 'main' }, true, source))
 })
+
+test('Ledger installs and updates independently without changing the bundled runtime', () => {
+  const name = 'kern-ledger'
+  const pin = JSON.parse(read('src/npm-ledger.json'))
+  const links = npmRelease(pin, name)
+  assert.throws(() => npmRelease(current, name))
+  assert.throws(() => npmRelease(pin))
+  const candidatePackage = { ...pkg, name, repository: { url: 'git+' + repo + '-ledger.git' } }
+  const ledgerRelease = { ...release, html_url: repo + '-ledger/releases/tag/v' + sample.version }
+  assert.deepEqual(
+    candidate(candidatePackage, ledgerRelease, sample.commit, { ...sample, name }, name),
+    { ...sample, name },
+  )
+  assert.throws(() => candidate(candidatePackage, release, sample.commit, { ...sample, name }, name))
+  assert.throws(() => candidate(pkg, ledgerRelease, sample.commit, { ...sample, name }, name))
+  for (const file of ['dist/index.html', 'dist/en/index.html', 'dist/llms.txt']) {
+    const page = read(file)
+    for (const value of [
+      'npm install kern-ledger',
+      'npx kern-ledger --help',
+      links.url,
+      links.changes,
+      links.release,
+    ])
+      assert.ok(page.includes(value), file + ' · ' + value)
+  }
+})

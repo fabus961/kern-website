@@ -1,4 +1,4 @@
-name: Sync the stable Kern release
+name: Sync stable Kern and Ledger releases
 on:
   schedule:
     - cron: '17,47 * * * *'
@@ -22,6 +22,7 @@ jobs:
     outputs:
       revision: ${{ steps.package.outputs.sha }}
       release: ${{ steps.package.outputs.release }}
+      ledger: ${{ steps.package.outputs.ledger }}
       changed: ${{ steps.package.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -40,10 +41,13 @@ jobs:
           import { execFileSync } from 'node:child_process'
           import { editorRevision } from './tools/npm-release.mjs'
           const stable = JSON.parse(readFileSync('src/npm.json', 'utf8'))
-          const changed = execFileSync('git', ['diff', '--name-only', '--', 'src/npm.json']).length > 0
+          const ledger = JSON.parse(readFileSync('src/npm-ledger.json', 'utf8'))
+          const files = execFileSync('git', ['diff', '--name-only', '--', 'src/npm.json', 'src/npm-ledger.json'], { encoding: 'utf8' }).trim().split('\n')
+          const changed = files.includes('src/npm.json')
+          console.log('ledger=' + ledger.commit)
           const revision = editorRevision(stable, changed, readFileSync('dist/kern/data.js', 'utf8'))
           console.log('release=' + stable.commit)
-          console.log('changed=' + changed)
+          console.log('changed=' + (changed || files.includes('src/npm-ledger.json')))
           console.log('sha=' + revision)
           JS
 
@@ -76,9 +80,11 @@ jobs:
         env:
           EDITOR_SHA: ${{ needs.inspect.outputs.revision }}
           RELEASE_SHA: ${{ needs.inspect.outputs.release }}
+          LEDGER_SHA: ${{ needs.inspect.outputs.ledger }}
           CHANGED: ${{ needs.inspect.outputs.changed }}
         run: |
           npm run sync:npm
+          test "$(node -p "require('./src/npm-ledger.json').commit")" = "$LEDGER_SHA"
           test "$(git -C ../kern rev-parse HEAD)" = "$EDITOR_SHA"
           test "$(node -p "require('./src/npm.json').commit")" = "$RELEASE_SHA"
           test "$(node -p "require('../kern/package.json').version")" = "$(node -p "require('./src/npm.json').version")"
@@ -108,9 +114,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -u -- src/npm.json src/operations.json dist
+          git add -u -- src/npm.json src/npm-ledger.json src/operations.json dist
           git diff --cached --check
-          git commit -m "Sync kern-graph@$(node -p "require('./src/npm.json').version")"
+          git commit -m "Sync kern-graph@$(node -p "require('./src/npm.json').version") and kern-ledger@$(node -p "require('./src/npm-ledger.json').version")"
           git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:main
       - name: Confirm the deployment on the primary domain
         if: needs.inspect.outputs.changed == 'true'

@@ -9,8 +9,13 @@ const { chromium, firefox } = createRequire(
 )('playwright')
 const origin = new URL(process.argv[2] || 'http://127.0.0.1:8080').origin
 const links = npmRelease(JSON.parse(readFileSync(new URL('../src/npm.json', import.meta.url))))
+const ledger = npmRelease(
+  JSON.parse(readFileSync(new URL('../src/npm-ledger.json', import.meta.url))),
+  'kern-ledger',
+)
 const commands = [
-  ['.install-copy', 'npm install kern-graph'],
+  ['.install-copy[data-copy="install"]', 'npm install kern-graph'],
+  ['#ledger-install [data-copy="ledger"]', 'npm install kern-ledger'],
   ['#install [data-copy="install"]', 'npm install kern-graph'],
   ['#install [data-copy="example"]', 'npx kern ops round | npx kern test -'],
 ]
@@ -35,9 +40,11 @@ for (const engine of [chromium, firefox]) {
       await page.evaluate(() => document.fonts.ready)
       for (const width of [320, 375, 840, 841, 1280, 1440, 1920]) {
         await page.setViewportSize({ width, height: 800 })
-        const lines = await page.locator('.intro h1').evaluate((heading) =>
-          Math.round(heading.offsetHeight / parseFloat(getComputedStyle(heading).lineHeight)),
-        )
+        const lines = await page
+          .locator('.intro h1')
+          .evaluate((heading) =>
+            Math.round(heading.offsetHeight / parseFloat(getComputedStyle(heading).lineHeight)),
+          )
         assert.equal(lines, 2, 'Tagline at ' + width + 'px in ' + (en ? 'English' : 'German'))
       }
       await page.setViewportSize({ width: 1280, height: 800 })
@@ -45,7 +52,12 @@ for (const engine of [chromium, firefox]) {
         () => typeof document.querySelector('.install-copy')?.onclick === 'function',
       )
       await page.evaluate(() => document.fonts.ready)
-      assert.equal(await page.locator('.npm-link').getAttribute('href'), links.url)
+      assert.equal(await page.locator('.npm-link').first().getAttribute('href'), links.url)
+      assert.equal(await page.locator('#ledger-install .npm-link').getAttribute('href'), ledger.url)
+      assert.equal(
+        await page.locator('#ledger-install .ledger-links a').first().getAttribute('href'),
+        ledger.release,
+      )
       assert.equal(
         await page.locator('.terminal-heading a').textContent(),
         'kern-graph@' + links.version + ' ↗',
@@ -95,6 +107,8 @@ for (const engine of [chromium, firefox]) {
         origin +
         ' · kern-graph@' +
         links.version +
+        ' · kern-ledger@' +
+        ledger.version +
         ' · DE/EN · 320–1920 px · tagline, links, copy + fallback',
     )
   } finally {

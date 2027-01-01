@@ -1765,3 +1765,14 @@ body:has(.editor-dialog[open]) { overflow: hidden }
 #vault .split > div:first-child p + p { margin-top: 16px; max-width: 45ch }
 #vault .actions { margin-top: 24px }
 #vault .actions a { white-space: normal; text-align: center; height: auto; min-height: 48px; padding-block: 10px }
+
+#ledger .actions { margin-top: 21px }
+#ledger-install { border-top: 1px solid var(--rim); margin-top: 24px; padding-top: 12px }
+#ledger-install .install-line { justify-content: flex-start }
+#ledger-install .ledger-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px;
+  color: var(--muted); font-size: 14px; line-height: 1.65;
+}
+#ledger-install .ledger-links code { font: 13px/1.65 var(--mono) }
+#ledger-install .ledger-links a { color: var(--mint); padding-block: 4px }
+#ledger-install .ledger-links a:hover { text-decoration: underline }

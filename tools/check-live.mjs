@@ -34,6 +34,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   assert.ok(['primary', 'sites'].includes(target), 'Use primary or sites')
   const host = target === 'sites' ? mirror : primary
   const npm = npmRelease(JSON.parse(readFileSync(new URL('../src/npm.json', import.meta.url))))
+  const ledger = npmRelease(JSON.parse(readFileSync(new URL('../src/npm-ledger.json', import.meta.url))), 'kern-ledger')
   const links = checkMap(host, await get(host + '/sitemap.xml'), await get(host + '/robots.txt'))
   for (const url of links) {
     const html = await get(url)
@@ -44,7 +45,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     if (url === host + '/' || url === host + '/en/') {
       checkLedgerPage(html)
       assert.ok(html.includes('/blob/' + commit + '/'), url)
-      for (const href of [npm.url, npm.release, npm.changes]) assert.ok(html.includes('href="' + href + '"'), url + ' · ' + href)
+      for (const href of [npm.url, npm.release, npm.changes, ledger.url, ledger.release, ledger.changes]) assert.ok(html.includes('href="' + href + '"'), url + ' · ' + href)
     }
     if (url === host + '/editor.html' || url === host + '/editor') checkLedgerPage(html, true)
     console.log('200', url)

@@ -117,6 +117,10 @@ The [website](LICENSE) and [embedded runtime](dist/kern/LICENSE.txt) use the MIT
 | Manrope | [Manrope 6.0.0](https://www.npmjs.com/package/@fontsource-variable/manrope/v/6.0.0) | [OFL](dist/assets/fonts/manrope-OFL.txt) |
 | JetBrains Mono | [JetBrains Mono 6.0.1](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/6.0.1) | [OFL](dist/assets/fonts/mono-OFL.txt) |
 
+## Standalone npm package
+
+The [Ledger section](https://kern-artificial.dev/en/#ledger) has a copyable `npm install kern-ledger` command. `src/npm-ledger.json` tracks the standalone release. The editor embeds the Ledger revision from Kern's lockfile and can advance independently. `npm run sync:npm` checks both packages against their own repository, annotated tag, changelog link, published tarball, npm integrity and GitHub asset digest. Only write snapshots after both checks pass. The scheduled job preserves the editor revision for a Ledger-only release. Run `npm run verify:npm` and `node tools/npm-browser.mjs` with the local site running to confirm both languages and both copy buttons.
+
 ## Ledger source and Vault
 
 The [Ledger project](https://github.com/fabus961/kern-ledger) owns Ledger and Vault. Kern includes a verified snapshot so the editor, CLI and public npm package remain compatible. The website imports `ledgerCommit` from the pinned Kern revision's `tools/ledger.lock.json`. The source link opens the repository and manual links use that exact Ledger revision. Keep both language routes, the live check and `llms.txt` in sync. The cost module must match the pinned digest.
