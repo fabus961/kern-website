@@ -32,10 +32,13 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Compare npm with both GitHub releases
+        env:
+          KERN_RELEASES_TOKEN: ${{ github.token }}
+        run: node tools/npm-release.mjs --update
       - id: package
-        name: Compare npm latest with the GitHub tag, release and archived package
+        name: Choose the editor revision for this pair of packages
         run: |
-          npm run sync:npm
           node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
           import { readFileSync } from 'node:fs'
           import { execFileSync } from 'node:child_process'
@@ -76,6 +79,10 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Recheck both releases before rebuilding
+        env:
+          KERN_RELEASES_TOKEN: ${{ github.token }}
+        run: node tools/npm-release.mjs --update
       - name: Rebuild the editor and examples at the selected revision and recheck the package
         env:
           EDITOR_SHA: ${{ needs.inspect.outputs.revision }}
@@ -83,7 +90,6 @@ jobs:
           LEDGER_SHA: ${{ needs.inspect.outputs.ledger }}
           CHANGED: ${{ needs.inspect.outputs.changed }}
         run: |
-          npm run sync:npm
           test "$(node -p "require('./src/npm-ledger.json').commit")" = "$LEDGER_SHA"
           test "$(git -C ../kern rev-parse HEAD)" = "$EDITOR_SHA"
           test "$(node -p "require('./src/npm.json').commit")" = "$RELEASE_SHA"
@@ -106,7 +112,10 @@ jobs:
           node ../kern/tools/browser/site.mjs
           node ../kern/tools/browser/review.mjs http://127.0.0.1:8080
           node tools/research-browser.mjs
-          npm run verify:npm
+      - name: Confirm both releases after browser checks
+        env:
+          KERN_RELEASES_TOKEN: ${{ github.token }}
+        run: node tools/npm-release.mjs
       - name: Push only a new verified release without overwriting concurrent changes
         if: needs.inspect.outputs.changed == 'true'
         env:

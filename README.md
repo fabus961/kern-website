@@ -119,7 +119,7 @@ The [website](LICENSE) and [embedded runtime](dist/kern/LICENSE.txt) use the MIT
 
 ## Standalone npm package
 
-The [Ledger section](https://kern-artificial.dev/en/#ledger) has a copyable `npm install kern-ledger` command. `src/npm-ledger.json` tracks the standalone release. The editor embeds the Ledger revision from Kern's lockfile and can advance independently. `npm run sync:npm` checks both packages against their own repository, annotated tag, changelog link, published tarball, npm integrity and GitHub asset digest. Only write snapshots after both checks pass. The scheduled job preserves the editor revision for a Ledger-only release. Run `npm run verify:npm` and `node tools/npm-browser.mjs` with the local site running to confirm both languages and both copy buttons.
+The [Ledger section](https://kern-artificial.dev/en/#ledger) has a copyable `npm install kern-ledger` command. `src/npm-ledger.json` tracks the standalone release. The editor embeds the Ledger revision from Kern's lockfile and can advance independently. `npm run sync:npm` checks both packages against their own repository, annotated tag, changelog link, published tarball, npm integrity and GitHub asset digest. Only write snapshots after both checks pass. The workflow sends its job credential only to the two GitHub release API URLs. The npm registry and tarball requests remain anonymous. The scheduled job preserves the editor revision for a Ledger-only release. Run `npm run verify:npm` and `node tools/npm-browser.mjs` with the local site running to confirm both languages and both copy buttons.
 
 ## Ledger source and Vault
 

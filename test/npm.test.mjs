@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { candidate, editorRevision, npmRelease } from '../tools/npm-release.mjs'
+import { candidate, editorRevision, npmRelease, releaseHeaders } from '../tools/npm-release.mjs'
 
 const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 const current = JSON.parse(read('src/npm.json'))
@@ -100,4 +100,20 @@ test('Ledger installs and updates independently without changing the bundled run
     ])
       assert.ok(page.includes(value), file + ' · ' + value)
   }
+})
+
+test('The release credential stays on the two exact GitHub API requests', () => {
+  const url = 'https://api.github.com/repos/fabus961/kern/releases/latest'
+  for (const target of [url, url.replace('kern/', 'kern-ledger/')]) {
+    assert.deepEqual(releaseHeaders(target, 'example'), { authorization: 'Bearer example' })
+    assert.deepEqual(releaseHeaders(target), {})
+  }
+  for (const target of [
+    'https://registry.npmjs.org/kern-ledger/latest',
+    'https://registry.npmjs.org/kern-ledger/-/kern-ledger-1.5.0.tgz',
+    url.replace('/kern/', '/other/'),
+    url.replace('api.github.com', 'example.org'),
+    url + '?query',
+  ])
+    assert.deepEqual(releaseHeaders(target, 'example'), {})
 })

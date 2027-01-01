@@ -35,9 +35,22 @@ export function editorRevision(stable, changed, source) {
   return commit
 }
 
+// CI shares the anonymous GitHub API quota with other runners. Restrict its
+// job credential to the two exact release requests, never the npm archive.
+export function releaseHeaders(url, token) {
+  const releases = ['kern', 'kern-ledger'].map(
+    repo => 'https://api.github.com/repos/fabus961/' + repo + '/releases/latest',
+  )
+  if (!token || !releases.includes(url)) return {}
+  return { authorization: 'Bearer ' + token }
+}
 async function get(url) {
-  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20000) })
-  assert.ok(response.ok, 'HTTP ' + response.status)
+  const response = await fetch(url, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(20000),
+    headers: releaseHeaders(url, process.env.KERN_RELEASES_TOKEN),
+  })
+  assert.ok(response.ok, url + ' · HTTP ' + response.status)
   return response
 }
 
