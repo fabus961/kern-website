@@ -4,7 +4,7 @@
 
 Keep **Dependency graph**, **Dependabot alerts** and **Dependabot security updates** enabled under **Settings → Advanced Security**. A [security update](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates) can open as soon as GitHub matches an advisory with a fix. These settings are independent of the [version update schedule](dependabot.yml).
 
-Dependabot checks npm, GitHub Actions and the Python export requirements at **05:17 and 17:17 UTC every day**, including weekends. GitHub may delay scheduled work. The [Dependency security workflow](workflows/dependencies.yml) also runs at those times, on changes to the policy or npm locks on main, and on manual dispatch from main. The read-only audit runs `npm audit --package-lock-only --include=dev --ignore-scripts --audit-level=low` in `tools/`. A finding or registry failure fails the audit. Review the run and the repository's Dependabot alerts. An audit failure on main does not block a verified repair.
+Dependabot checks npm, GitHub Actions and the Python export requirements for routine versions at **05:17 UTC daily** including weekends. GitHub enforces a 24-hour minimum for these checks. GitHub may delay scheduled work. The [Dependency security workflow](workflows/dependencies.yml) audits npm and retries verified fixes **twice daily at 05:17 and 17:17 UTC**, on changes to the policy or npm locks on main, and on manual dispatch from main. The read-only audit runs `npm audit --package-lock-only --include=dev --ignore-scripts --audit-level=low` in `tools/`. A finding or registry failure fails the audit. Review the run and the repository's Dependabot alerts. An audit failure on main does not block a verified repair.
 
 ## Automatic merges
 
