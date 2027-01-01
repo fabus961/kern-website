@@ -1,7 +1,7 @@
 // Only load this policy from trusted main. Read candidate files as data, never execute a PR.
 import assert from 'node:assert/strict'
 import { isDeepStrictEqual as same } from 'node:util'
-import { readFileSync } from 'node:fs'
+import { appendFileSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const policies = { 'fabus961/kern-website': ['tools/'] }
@@ -184,7 +184,7 @@ export async function sweep(repo, base, event, request) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const { GITHUB_REPOSITORY, GITHUB_SHA, GITHUB_EVENT_PATH, GITHUB_REF, GH_TOKEN } = process.env
   assert.ok(GH_TOKEN && GITHUB_REF === 'refs/heads/main')
-  await sweep(GITHUB_REPOSITORY, GITHUB_SHA, JSON.parse(readFileSync(GITHUB_EVENT_PATH)), async (path, body) => {
+  const merged = await sweep(GITHUB_REPOSITORY, GITHUB_SHA, JSON.parse(readFileSync(GITHUB_EVENT_PATH)), async (path, body) => {
     const response = await fetch('https://api.github.com/' + path, {
       method: body ? 'PUT' : 'GET',
       redirect: 'error',
@@ -195,4 +195,5 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     assert.ok(response.ok, 'GitHub HTTP ' + response.status)
     return response.json()
   })
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'merged=' + merged + '\n')
 }

@@ -117,3 +117,15 @@ test('Mirror · only verified main pushes and dispatches request the publication
   assert.ok(mirror.includes('id-token: write') && !mirror.includes('contents: write'))
   assert.ok(mirror.includes('node tools/mirror/publish.mjs'))
 })
+
+test('Mirror · bot merges and npm commits dispatch the same protected workflow', async () => {
+  const { readFileSync } = await import('node:fs')
+  const read = name => readFileSync(new URL('../.github/workflows/' + name + '.yml', import.meta.url), 'utf8')
+  for (const [workflow, flag] of [['dependencies', 'needs.merge.outputs.merged'], ['npm', 'needs.update.outputs.pushed']]) {
+    const source = read(workflow)
+    assert.ok(source.includes(flag + " == 'true'"))
+    assert.ok(source.includes('gh workflow run verify.yml --ref main'))
+    assert.ok(!source.includes('id-token: write'))
+  }
+  assert.ok(read('npm').includes('node tools/mirror/publish.mjs --pending'))
+})

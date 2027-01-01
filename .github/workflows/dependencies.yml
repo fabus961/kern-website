@@ -51,6 +51,8 @@ jobs:
       (startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/') || startsWith(github.event.workflow_run.head_branch, 'dependabot/pip/'))))
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      merged: ${{ steps.review.outputs.merged }}
     permissions:
       actions: read
       contents: write
@@ -62,7 +64,23 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - run: node --test .github/dependabot-policy.test.mjs
-      - name: Inspect manifests as data and merge only the verified revision
+      - id: review
+        name: Inspect manifests as data and merge only the verified revision
         env:
           GH_TOKEN: ${{ github.token }}
         run: node .github/dependabot-merge.mjs
+
+  # Bot merges do not fire push workflows.
+  publish-merge:
+    needs: merge
+    if: needs.merge.outputs.merged == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Run the website checks and Sites publication on current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run verify.yml --ref main

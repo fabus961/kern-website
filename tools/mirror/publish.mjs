@@ -57,6 +57,11 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const commit = process.env.GITHUB_SHA
   assert.ok(process.env.GITHUB_REPOSITORY === repository && process.env.GITHUB_REF === 'refs/heads/main')
   assert.equal(git('rev-parse', 'HEAD'), commit)
+  if (process.argv[2] === '--pending') {
+    const live = await readStatus()
+    console.log('pending=' + (live.commit !== commit || live.revision === 'bootstrap'))
+    process.exit(0)
+  }
   const outcome = await deliver(commit, files(), {
     read: readStatus,
     latest: () => git('ls-remote', 'https://github.com/' + repository + '.git', 'refs/heads/main').split('\t')[0],

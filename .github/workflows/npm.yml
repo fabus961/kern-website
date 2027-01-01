@@ -24,6 +24,7 @@ jobs:
       release: ${{ steps.package.outputs.release }}
       ledger: ${{ steps.package.outputs.ledger }}
       changed: ${{ steps.package.outputs.changed }}
+      pending: ${{ steps.mirror.outputs.pending }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -54,8 +55,15 @@ jobs:
           console.log('sha=' + revision)
           JS
 
+      - id: mirror
+        name: Check for a missed push when npm has no changes
+        if: github.event_name == 'schedule' && steps.package.outputs.changed == 'false'
+        run: node tools/mirror/publish.mjs --pending >> "$GITHUB_OUTPUT"
+
   update:
     needs: inspect
+    outputs:
+      pushed: ${{ steps.publish.outputs.pushed }}
     if: needs.inspect.outputs.changed == 'true' || github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -116,7 +124,8 @@ jobs:
         env:
           KERN_RELEASES_TOKEN: ${{ github.token }}
         run: node tools/npm-release.mjs
-      - name: Push only a new verified release without overwriting concurrent changes
+      - id: publish
+        name: Push only a new verified release without overwriting concurrent changes
         if: needs.inspect.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -127,6 +136,7 @@ jobs:
           git diff --cached --check
           git commit -m "Sync kern-graph@$(node -p "require('./src/npm.json').version") and kern-ledger@$(node -p "require('./src/npm-ledger.json').version")"
           git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
       - name: Confirm the deployment on the primary domain
         if: needs.inspect.outputs.changed == 'true'
         run: |
@@ -138,3 +148,20 @@ jobs:
             sleep 10
           done
           exit 1
+
+  # Explicitly dispatch after a bot push even if the primary deployment check failed.
+  publish-mirror:
+    needs: [inspect, update]
+    if: >-
+      always() && github.repository == 'fabus961/kern-website' && github.ref == 'refs/heads/main' &&
+      (needs.update.outputs.pushed == 'true' || needs.inspect.outputs.pending == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Run the website checks and Sites publication on current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run verify.yml --ref main
