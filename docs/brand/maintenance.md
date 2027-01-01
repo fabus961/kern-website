@@ -46,6 +46,7 @@ On Windows the interpreter is `.venv/Scripts/python.exe`. The ZIP tool uses the 
 - Use the keyboard and pointer to try navigation, color controls and downloads at narrow and wide widths. Compare terminology with the [voice guide](voice.md).
 - Inspect the ZIP and PDF. Exclude private operator records, contact details and local configuration.
 - Copy a changed `dist/assets/brand/repository.jpg` unchanged to `docs/assets/kern-banner.jpg` in Kern. Check the wordmark in the data flow diagram. Run `npm run docs:sync` and `npm run verify` there.
+- Copy a changed `dist/assets/brand/ledger-repository.jpg` unchanged to `docs/assets/kern-ledger-banner.jpg` in [Kern Ledger](https://github.com/fabus961/kern-ledger). Run its documentation checks and verify that the banner uses a relative URL for the npm builder.
 - After deployment, open the [German](https://kern-artificial.dev/marke/) and [English](https://kern-artificial.dev/en/brand/) pages without signing in. Compare the downloaded PDF and ZIP with the approved files.
 
 ## Editions

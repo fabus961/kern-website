@@ -97,7 +97,11 @@ export function brand(en) {
    <h2>${t('Material für deinen Beitrag', 'Resources for contributors')}</h2>
    <img class="media-preview" loading="lazy" src="${assets}repository.jpg" width="1600" height="460" alt="${t('Kern – Logik verfolgen. Änderungen testen.', 'Kern – Trace the logic. Test the change.')}">
    <div class="file-list">
-     ${file('repository.jpg', 'GitHub · 1600 × 460')}
+     ${file('repository.jpg', 'Kern Graph · 1600 × 460')}
+   </div>
+   <img class="media-preview" loading="lazy" src="${assets}ledger-repository.jpg" width="1600" height="460" alt="${t('Kern Ledger – Verschlüsselter Programmverlauf', 'Kern Ledger – Encrypted program history')}">
+   <div class="file-list">
+     ${file('ledger-repository.jpg', 'Kern Ledger · 1600 × 460')}
      <a href="/assets/share.jpg" download>Social · 1200 × 630</a>
      ${file('kern-avatar.png', 'Avatar · 1024 × 1024')}
    </div>

@@ -10,6 +10,12 @@ The [original motif](../../dist/assets/core.webp) shows three separate glass pan
 
 Place the illustration on Ink and keep bright edges away from the text. On broad areas, the text stands on the left, and the glowing center point is on the right. For a narrow excerpt, one of the outer panels may be cropped as long as the center remains readable. On smartphones, the motif moves under the action options. A light print page prefers the light logo variant and a concrete example.
 
+## Ledger
+
+[![Kern Ledger — Encrypted program history](../../dist/assets/brand/ledger-repository.jpg)](https://github.com/fabus961/kern-ledger)
+
+The [Ledger illustration](../../dist/assets/ledger.webp) shows linked glass records. Keep all three visible, including the check mark on the first. The motif identifies the history tool. It makes no claim that a particular record has been verified. Use the English banner at 1600 × 460 px for the Ledger README. Keep essential information available as text below it.
+
 ## Formats
 
 | Medium | Template | Image Layout |

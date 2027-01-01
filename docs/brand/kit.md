@@ -14,7 +14,9 @@
 | `kern-mark-*.svg` | Standalone mint, black and white marks in familiar contexts |
 | `kern-avatar.svg` and `kern-avatar.png` | Square and circular profile images |
 | `repository.jpg` and `share.jpg` | English README banner and social preview |
-| `core.webp` | Three glass layers for the home page illustration |
+| `ledger-repository.jpg` | English Kern Ledger README banner |
+| `core.webp` | Three glass layers for Kern Graph |
+| `ledger.webp` | Three connected records for Kern Ledger |
 | `tokens.json` and `tokens.css` | Color, type, spacing and other interface values |
 | `manrope.woff2` and `mono.woff2` | Variable web fonts for text and code |
 

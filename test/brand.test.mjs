@@ -28,6 +28,11 @@ test('Brandbook · alle Kapitel sind verlinkt, lokale Ziele und Downloads vorhan
     const links = [...page.matchAll(/kern-website\/blob\/main\/docs\/brand\/([a-z]+\.md)/g)]
     assert.ok(links.length >= 9)
     for (const [, name] of links) assert.ok(docs.includes(name), name)
+    for (const banner of ['repository.jpg', 'ledger-repository.jpg']) {
+      assert.ok(page.includes('src="/assets/brand/' + banner + '" width="1600" height="460"'))
+      assert.ok(page.includes('href="/assets/brand/' + banner + '" download'))
+      assert.ok(bytes(dir + banner).length > 10000)
+    }
     assert.ok(page.includes('kern-brand-kit.zip') && page.includes('Kern-Brandbook.pdf'))
   }
 })

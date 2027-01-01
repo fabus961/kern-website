@@ -16,9 +16,9 @@ SOURCES = {
         "kern-dark.svg", "kern-light.svg", "kern-black.svg", "kern-white.svg",
         "kern-mark-mint.svg", "kern-mark-black.svg", "kern-mark-white.svg",
         "kern-dark.png", "kern-light.png", "kern-avatar.png", "kern-avatar.svg",
-        "tokens.json", "tokens.css", "repository.jpg",
+        "tokens.json", "tokens.css", "repository.jpg", "ledger-repository.jpg",
     )},
-    **{name: ASSETS / name for name in ("share.jpg", "core.webp")},
+    **{name: ASSETS / name for name in ("share.jpg", "core.webp", "ledger.webp")},
     **{name: ASSETS / "fonts" / name for name in (
         "manrope.woff2", "mono.woff2", "manrope-OFL.txt", "mono-OFL.txt",
     )},

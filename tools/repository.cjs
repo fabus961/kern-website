@@ -27,7 +27,7 @@ async function svg(context, markup, x, y, w, h) {
   context.drawImage(await loadImage(image), x, y, w, h);
 }
 
-async function backdrop(ctx) {
+async function backdrop(ctx, ledger) {
   await svg(ctx, `
     <defs>
       <radialGradient id="glow">
@@ -48,7 +48,7 @@ async function backdrop(ctx) {
     <rect width="100%" height="100%" fill="url(#fade)"/>
   `, 0, 0, width, height);
 
-  const img = await loadImage(await sharp(asset('core.webp'))
+  const img = await loadImage(await sharp(asset(ledger ? 'ledger.webp' : 'core.webp'))
     .modulate({ hue: 15, saturation: 0.89 }).png().toBuffer());
   const layer = createCanvas(img.width, img.height);
   const art = layer.getContext('2d');
@@ -62,20 +62,20 @@ async function backdrop(ctx) {
   art.fillStyle = mask;
   art.fillRect(0, 0, img.width, img.height);
 
-  const coreWidth = 1000, coreHeight = coreWidth * img.height / img.width;
+  const coreWidth = ledger ? 858 : 1000, coreHeight = coreWidth * img.height / img.width;
   ctx.globalCompositeOperation = 'screen';
-  ctx.drawImage(layer, 1190 - coreWidth / 2, 230 - coreHeight * 0.516, coreWidth, coreHeight);
+  ctx.drawImage(layer, (ledger ? 1160 : 1190) - coreWidth / 2, 230 - coreHeight * (ledger ? 0.49 : 0.516), coreWidth, coreHeight);
   ctx.globalCompositeOperation = 'source-over';
 }
 
-async function wordmark(ctx) {
+async function wordmark(ctx, ledger) {
   // Übernimm das vollständige Signet inklusive Pfad und Punkt aus dem Header.
   const mark = home.match(/<symbol id="mark" viewBox="([^"]+)">([\s\S]*?)<\/symbol>/);
   if (!mark) throw Error('Das Kern-Signet fehlt in src/home.html.');
-  const size = 184;
+  const size = ledger ? 106 : 184;
   await svg(ctx, `<svg width="${size}" height="${size}" viewBox="${mark[1]}"
     fill="none" color="${mint}" stroke="currentColor"
-    stroke-linejoin="round" stroke-linecap="round">${mark[2]}</svg>`, 106, 81, size, size);
+    stroke-linejoin="round" stroke-linecap="round">${mark[2]}</svg>`, 106, ledger ? 126 : 81, size, size);
 
   if (!GlobalFonts.register(readFileSync(asset('fonts/manrope.woff2')), 'RepositoryManrope')) {
     throw Error('Manrope konnte nicht geladen werden.');
@@ -90,6 +90,12 @@ async function wordmark(ctx) {
     ctx.fillText(text, x, y);
     return end;
   }
+  if (ledger) {
+    const end = line('Kern', 220, 217, 108, 800, -0.047, ink);
+    line('Ledger', end + 28, 217, 108, 700, -0.047, mint);
+    line('Encrypted program history', 111, 323, 48, 620, -0.034, ink);
+    return;
+  }
   line('Kern', 304, 241, 190, 800, -0.047, ink);
   const x = line('Trace the logic. ', 111, 350, 48, 680, -0.043, ink);
   const shade = ctx.createLinearGradient(x, 314, x + 250, 350);
@@ -98,20 +104,21 @@ async function wordmark(ctx) {
   line('Test the change.', x, 350, 48, 700, -0.043, shade);
 }
 
-async function render() {
+async function render(ledger) {
+  const name = ledger ? 'ledger-repository.jpg' : 'repository.jpg';
   const canvas = createCanvas(width * scale, height * scale);
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
-  await backdrop(ctx);
-  await wordmark(ctx);
+  await backdrop(ctx, ledger);
+  await wordmark(ctx, ledger);
   mkdirSync(asset('brand'), { recursive: true });
   const result = await sharp(canvas.toBuffer('image/png')).resize(width, height)
     .jpeg({ quality: 91, mozjpeg: true, chromaSubsampling: '4:4:4' })
-    .toFile(asset('brand/repository.jpg'));
-  console.log(`repository.jpg · ${result.width} × ${result.height} · ${result.size} Bytes`);
+    .toFile(asset('brand/' + name));
+  console.log(`${name} · ${result.width} × ${result.height} · ${result.size} Bytes`);
 }
 
-render().catch(error => {
+render(false).then(() => render(true)).catch(error => {
   console.error(error.message);
   process.exitCode = 1;
 });
